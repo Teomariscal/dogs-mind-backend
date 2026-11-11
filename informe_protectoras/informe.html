@@ -85,7 +85,7 @@ code{ font-family:"SF Mono",Menlo,Consolas,monospace; font-size:8.8pt;
   conclusiones son revisables y los puntos donde la evidencia es contestada se
   señalan como tales.<br>
   <b>Nota sobre las fuentes:</b> toda afirmación empírica va acompañada de su
-  referencia completa en el apartado 11, de modo que cada punto pueda
+  referencia completa en el apartado 12, de modo que cada punto pueda
   comprobarse en origen.
 </div>
 
@@ -94,12 +94,13 @@ code{ font-family:"SF Mono",Menlo,Consolas,monospace; font-size:8.8pt;
 <p>La propuesta recibida plantea un sistema de tres capas —ficha de ingreso,
 Scheda IDA y ficha de adoptante con matriz de emparejamiento— más una línea de
 seguimiento post-adopción a 72 horas, 7, 30 y 90 días. El objeto de este informe
-es cuádruple: valorar qué resuelve bien, precisar <strong>dónde el enfoque
+es quíntuple: valorar qué resuelve bien, precisar <strong>dónde el enfoque
 cognitivo-relacional y el análisis de la conducta son metodológicamente
 incompatibles y dónde no lo son</strong>, exponer las dificultades técnicas
 específicas que aparecen al llevar una integración mixta a un sistema
-automatizado, y proponer una arquitectura que permita integrar ambos enfoques sin
-que ninguno quede desvirtuado.</p>
+automatizado, <strong>recomendar de forma razonada cuál de las dos vías debe
+sostener el motor de análisis</strong>, y proponer una arquitectura que permita
+integrar ambos enfoques sin que ninguno quede desvirtuado.</p>
 
 <p>El informe no es una objeción de escuela. La pregunta que lo organiza es
 operativa: qué puede sostener un instrumento de este tipo ante una decisión que
@@ -108,6 +109,19 @@ sostener. Se añade una segunda condición que no es menor: el sistema está
 destinado a funcionar dentro de una aplicación con inteligencia artificial, y
 eso impone restricciones propias que no existirían si el instrumento fuera a
 usarse sólo en papel.</p>
+
+<div class="note">
+<p><strong>Lo que este informe no es.</strong> No es una posición en contra del
+enfoque cognitivo-relacional. Aplicado por un profesional con formación,
+recorrido y criterio, es un procedimiento válido que produce buenos análisis y
+buenas decisiones, y nada de lo que sigue lo discute.</p>
+<p>Lo que se examina es otra cosa: qué ocurre cuando ese procedimiento deja de
+ejecutarlo una persona y pasa a ejecutarlo un sistema automatizado, que no
+hereda experiencia ni criterio y sólo dispone de datos, bibliografía y registros
+verificables. Varias de las objeciones de los apartados 4, 5 y 8 no son
+objeciones al marco: son objeciones a automatizarlo. La distinción se desarrolla
+en el apartado 8.5 y condiciona la recomendación final.</p>
+</div>
 
 <h2>2. Lo que la propuesta resuelve bien</h2>
 
@@ -266,7 +280,7 @@ archivado en la ficha es el sistema y no el verbo. Se recoge conducta y se
 conserva constructo.</p>
 
 <p>La conclusión que de aquí se sigue es constructiva y es la base del apartado
-8: la compatibilidad no se consigue traduciendo términos, se consigue
+9: la compatibilidad no se consigue traduciendo términos, se consigue
 <strong>separando las capas</strong> y conservando el registro observable
 completo, que es lo único que ambos marcos pueden suscribir sin reservas.</p>
 
@@ -301,7 +315,7 @@ cuánto tiempo, a qué distancia, ni cuál es el criterio de exclusión.</p>
 <p>La consecuencia práctica es más grave que la imprecisión. Un número de rasgo
 <strong>no permite demostrar que el animal haya mejorado</strong>, porque no
 tiene unidad ni línea base. Pasar de 2 a 3 no es un resultado: es un cambio de
-apreciación. El apartado 9 muestra cómo se convierte uno de estos parámetros sin
+apreciación. El apartado 10 muestra cómo se convierte uno de estos parámetros sin
 perder nada de su contenido clínico.</p>
 
 <h3>5.2 No hay análisis funcional, y es el nivel donde se decide la intervención</h3>
@@ -380,7 +394,7 @@ falla precisamente el día en que más importa que no falle.</p>
 presupone que el emparejamiento mejora el resultado de la convivencia. Es una
 hipótesis razonable, pero <strong>ningún algoritmo de emparejamiento publicado ha
 demostrado validez predictiva</strong>, y es la afirmación de mayor riesgo del
-documento. En el apartado 8 se propone conservar la función reorientando su
+documento. En el apartado 9 se propone conservar la función reorientando su
 salida.</p>
 
 <h3>5.8 Afirmaciones que requieren fuente</h3>
@@ -399,7 +413,7 @@ explícito.</p>
 <tr><td class="k">Dos contextos y dos evaluadores bastan para confianza alta</td>
 <td>El coeficiente de fiabilidad que se alcanza con ese diseño. Sin él, el umbral es convencional.</td></tr>
 <tr><td class="k">Los diecisiete sistemas motivacionales son categorías válidas y mutuamente distinguibles en la observación</td>
-<td>Referencias de fiabilidad y validez del modelo <em>empleado como instrumento de medida</em>. Es la petición principal del apartado 10.</td></tr>
+<td>Referencias de fiabilidad y validez del modelo <em>empleado como instrumento de medida</em>. Es la petición principal del apartado 11.</td></tr>
 <tr><td class="k">La matriz de matching mejora el resultado de la convivencia</td>
 <td>Evidencia de validez predictiva. No se localiza para ningún sistema publicado.</td></tr>
 <tr><td class="k">Las ventanas de 72 h, 7, 30 y 90 días son las adecuadas</td>
@@ -635,7 +649,7 @@ no auditable no puede sostener una decisión.</li>
 existan las dos lecturas, se presentan en paralelo y atribuidas. El sistema no
 concilia.</li>
 <li><strong>La capa que decide no lee el corpus interpretativo.</strong> Es la
-traducción técnica de la arquitectura del apartado siguiente.</li>
+traducción técnica de la arquitectura del apartado 9.</li>
 <li><strong>Los eventos críticos viven fuera del lenguaje natural.</strong> Una
 mordedura registrada debe ser un campo estructurado que ningún paso de
 generación pueda omitir. Si sólo existe dentro de un texto, un resumen
@@ -661,12 +675,309 @@ para un animal con mordedura registrada. Basta una. Es la razón de la quinta
 condición del apartado anterior: no puede depender de que un modelo redacte bien,
 tiene que ser imposible por estructura.</p>
 
-<h2>8. Propuesta: cuatro capas separadas</h2>
+<h2 class="pb">8. Las dos vías posibles: comparación y recomendación</h2>
+
+<p>Llegados aquí la decisión no es de estilo ni de preferencia de escuela. Hay
+dos vías posibles para el motor de este sistema —una base conductual medible o
+una base cognitivo-relacional— y conducen a dos productos distintos, con datos
+distintos y con modos de fallo distintos. Este apartado las compara y emite una
+recomendación.</p>
+
+<h3>8.1 Principio previo: un solo motor de análisis, y la dirección no es reversible</h3>
+
+<p>Antes de comparar conviene fijar un principio, porque ordena todo lo demás y
+porque resuelve el problema del apartado 7 de raíz:</p>
+
+<blockquote>
+<p><strong>El motor del análisis es uno solo. La traducción a otro vocabulario,
+si hace falta, es una operación posterior y terminal, nunca un paso previo.</strong></p>
+</blockquote>
+
+<p>La cuestión terminológica, por sí sola, no es el problema. Que un informe se
+exprese en el vocabulario con el que cada profesional está cómodo es legítimo y
+no tiene coste: traducir una salida ya calculada no altera el cálculo, ni el
+plan, ni la decisión. Lo que no admite discusión es la <strong>dirección</strong>
+de la operación, y el motivo es de información, no de doctrina:</p>
+
+<table>
+<thead><tr><th style="width:38%">Dirección</th><th>Qué ocurre con la información</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:38%">Medir primero, interpretar después<br><span style="font-weight:400">(registro → lectura)</span></td>
+<td><span class="yes">Reversible.</span> El registro se conserva íntegro. Cualquier
+profesional puede releerlo con sus propias categorías, discrepar de la lectura
+anterior y proponer otra. No se ha perdido nada.</td></tr>
+<tr><td class="k">Interpretar primero, medir después<br><span style="font-weight:400">(lectura → registro)</span></td>
+<td><span class="no">Irreversible.</span> De «sistema posesivo activo» no se puede
+recuperar la frecuencia, la latencia, el antecedente ni la consecuencia: esa
+información no se ha perdido por el camino, es que nunca llegó a existir. Lo que
+se destruye en el primer paso no lo repone ningún paso posterior.</td></tr>
+</tbody>
+</table>
+
+<p>De aquí se sigue que el modelo inverso —traducir o interpretar primero y
+analizar después— queda descartado desde el principio, y no por una preferencia
+de marco: porque el material que se entregaría al motor sería <strong>heterogéneo
+entre evaluadores y no verificable</strong>. Es la misma objeción del apartado 5.1,
+llevada a su consecuencia: dos profesionales competentes y de buena fe pueden
+puntuar 2 y 4 el mismo ítem y estar los dos bien hechos, porque no hay ningún
+hecho contra el que comprobarlo. Un motor alimentado con ese material produce
+resultados que varían según quién rellenó la ficha, y eso, como herramienta, no
+es utilizable.</p>
+
+<h4>Tres precisiones necesarias</h4>
+
+<p>El principio anterior es correcto, y conviene enunciarlo sin exagerarlo en
+tres puntos, porque exagerarlo lo haría vulnerable:</p>
+
+<ol>
+<li><strong>La discrepancia entre observadores no desaparece con el registro
+conductual.</strong> También ocurre: hay deriva del observador y hay definiciones
+mal escritas. La diferencia no es que no se produzca, es que <strong>se puede
+medir y se puede corregir</strong> —se calcula el acuerdo, se localiza la
+definición ambigua y se reescribe—. Discrepar sobre un recuento es un problema
+resoluble; discrepar sobre un constructo no lo es, porque no hay nada contra lo
+que dirimirlo.</li>
+<li><strong>La traducción es inocua sólo si es terminal.</strong> En un sistema
+automatizado esto exige una cautela concreta: el texto traducido no puede
+guardarse como dato, ni indexarse, ni servir de entrada al paso siguiente. Si un
+informe reinterpretado se archiva y más adelante se recupera, se ha convertido
+en entrada, y entonces el modelo inverso ha vuelto a colarse por la puerta de
+atrás. La traducción se emite y no se reingiere.</li>
+<li><strong>Traducir y añadir son dos operaciones distintas.</strong> Una lectura
+cognitivo-relacional no siempre reformula lo que el motor ha calculado: a veces
+aporta contenido que no está en la base. Es legítimo, pero debe quedar marcado
+como añadido y no derivado, para que quien lo lea distinga qué procede de un dato
+y qué de una interpretación. Mezclarlos sin marca es, otra vez, el falso acuerdo
+del apartado 7.2.</li>
+</ol>
+
+<h3>8.2 Los dos marcos, valorados por lo que cada uno aporta</h3>
+
+<p>La comparación se hace entre los dos cuerpos de referencia efectivos: el
+enfoque cognitivo-zooantropológico de Marchesini, que es el que sostiene la
+sección 4.2 de la propuesta<sup>37</sup>, y la modificación de conducta y el
+análisis aplicado de la conducta en su formulación de manual —Miltenberger,
+Cooper, Heron y Heward<sup>30,38</sup>.</p>
+
+<table>
+<thead><tr><th style="width:9%"></th><th style="width:45%">Enfoque cognitivo-zooantropológico</th><th>Análisis aplicado de la conducta</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:9%">Aporta</td>
+<td>Trata al animal como sujeto con perspectiva propia y no como emisor de
+respuestas. Atiende a la <strong>relación</strong>, que es justamente lo que una
+adopción es. Describe la individualidad con una riqueza que un registro
+topográfico no alcanza. Es generativo: sugiere hipótesis que un análisis centrado
+en la forma de la respuesta puede no plantear.</td>
+<td>Definiciones operativas, medición directa, evaluación funcional y
+procedimientos con condiciones especificadas. Un cuerpo amplio de evidencia de
+eficacia. Y una propiedad que ningún otro marco de los dos tiene:
+<strong>incluye los medios para detectar su propio fallo</strong>.</td></tr>
+<tr><td class="k">No aporta</td>
+<td>Unidad de medida, criterio de acuerdo entre observadores, línea base ni
+criterio de cierre. No se ha localizado validación de sus categorías como
+instrumento de evaluación —apartado 5.8.</td>
+<td>La lectura del vínculo y del sentido relacional del caso. Un registro de
+conductas, por completo que sea, no agota lo que un profesional experimentado ve
+en un animal.</td></tr>
+</tbody>
+</table>
+
+<p>Las dos columnas son reales. La elección no consiste en decidir cuál de los
+dos marcos es mejor en abstracto, sino cuál puede sostener un motor
+<strong>automatizado</strong>, que es una pregunta distinta y más estrecha.</p>
+
+<h3>8.3 Qué exige un motor automatizado, y cómo responde cada vía</h3>
+
+<table>
+<thead><tr><th style="width:46%">Requisito del sistema</th><th style="width:19%">Cognitivo-relacional</th><th style="width:19%">Conductual</th></tr></thead>
+<tbody>
+<tr><td style="width:46%">Representable como dato estructurado (campos, números, fechas)</td><td><span class="no">No</span></td><td><span class="yes">Sí</span></td></tr>
+<tr><td>El registro sigue sirviendo cuando llega información nueva</td><td><span class="no">No</span> — lo archivado es la inferencia, no el dato</td><td><span class="yes">Sí</span> — el dato se vuelve a procesar</td></tr>
+<tr><td>El sistema puede detectar que se ha equivocado</td><td><span class="no">No</span></td><td><span class="yes">Sí</span></td></tr>
+<tr><td>Transmisible a personal sin formación especializada</td><td><span class="no">No</span> — requiere la formación del lector</td><td><span class="yes">Sí</span> — son instrucciones</td></tr>
+<tr><td>Permite demostrar que el animal ha mejorado</td><td><span class="no">No</span></td><td><span class="yes">Sí</span></td></tr>
+<tr><td>Resiste la fluidez del modelo de lenguaje</td><td><span class="no">No</span> — ver 8.4</td><td><span class="yes">Sí</span> — los campos acotan</td></tr>
+<tr><td>La recuperación documental devuelve algo ejecutable</td><td><span class="no">No</span> — devuelve interpretación</td><td><span class="yes">Sí</span> — devuelve procedimiento</td></tr>
+<tr><td>Auditable ante un incidente</td><td><span class="no">No</span></td><td><span class="yes">Sí</span></td></tr>
+<tr><td>Riqueza descriptiva del individuo</td><td><span class="yes">Sí</span></td><td><span class="part">Parcial</span></td></tr>
+<tr><td>Encaje con la formación de buena parte del profesional italiano</td><td><span class="yes">Sí</span></td><td><span class="part">Variable</span></td></tr>
+</tbody>
+</table>
+
+<h3>8.4 El punto que decide: el sistema tiene que poder equivocarse de forma detectable</h3>
+
+<p>De todas las filas anteriores hay una que por sí sola inclina la decisión, y
+conviene desarrollarla porque es específica de la inteligencia artificial y no se
+plantea cuando el instrumento lo maneja una persona.</p>
+
+<p>Un modelo de lenguaje es fluido por construcción. Alimentado con un vocabulario
+de constructos y sin ninguna medida asociada, producirá indefinidamente texto
+verosímil, internamente coherente y <strong>que nada de lo que el sistema observa
+podrá jamás contradecir</strong>. No es que vaya a equivocarse más: es que no
+existe ningún mecanismo por el que su error pueda hacerse visible. El informe
+siempre parecerá bueno.</p>
+
+<p>Con medidas operativas ocurre lo contrario: el propio sistema lleva encima su
+refutación. La conducta objetivo bajó o no bajó; el criterio se alcanzó o no se
+alcanzó; el acuerdo entre observadores fue suficiente o no lo fue. Una hipótesis
+equivocada aflora en los datos en cuestión de semanas, y aflora sola.</p>
+
+<p>Conviene decir con claridad lo que esto <strong>no</strong> significa, porque
+sería fácil reclamar de más: no significa que el enfoque conductual prediga mejor
+la adoptabilidad. No hay evidencia de que lo haga, y todo el apartado 6 se le
+aplica igual. Significa que es <strong>auditable</strong>. Y en un sistema que va
+a resolver miles de casos sin que nadie revise cada uno, la auditabilidad es la
+propiedad que impide la degradación silenciosa.</p>
+
+<p>Dicho de la forma más breve posible: el riesgo de un marco no falsable no es
+que se equivoque, es que no se le puede demostrar que se ha equivocado.</p>
+
+<h3>8.5 Lo que no se automatiza es el criterio</h3>
+
+<p>Conviene detenerse aquí, porque todo lo anterior puede leerse —
+equivocadamente— como un juicio sobre el valor del enfoque cognitivo-relacional,
+y no lo es.</p>
+
+<p>Aplicado por un profesional con formación, recorrido y criterio, el enfoque
+produce buenos análisis y buenas decisiones. Eso no está en discusión y este
+informe no lo discute. La pregunta que se está respondiendo es otra y es más
+estrecha: qué ocurre cuando ese mismo procedimiento lo ejecuta una máquina.</p>
+
+<p>Y ahí la respuesta cambia, por un motivo que no tiene que ver con el mérito
+de la teoría: <strong>buena parte de lo que sostiene un análisis
+cognitivo-relacional es el criterio de quien lo hace</strong> — la experiencia
+acumulada, la sensibilidad clínica, saber cuándo una lectura se aplica y cuándo
+no se aplica. Ese criterio es real y es valioso. Es también, exactamente, lo que
+no se transfiere.</p>
+
+<p>Un sistema automatizado no hereda experiencia. Lo que tiene es datos,
+bibliografía y registros verificables, y su trabajo consiste en combinarlos para
+aproximarse a las decisiones que tomaría un profesional. Todo aquello que no
+pueda encontrar en esa forma, sencillamente no lo tiene.</p>
+
+<h4>El punto concreto: atribuir intención no es lo mismo que predecir lenguaje</h4>
+
+<p>Hay además una razón específica, y es la más técnica de todo el informe. Una
+lectura cognitivo-relacional atribuye intención, y con frecuencia una intención
+que el animal todavía no ha manifestado: se está infiriendo un estado interno no
+observado. En manos de un profesional, esa inferencia está respaldada por años de
+casos y se corrige sola cuando no encaja.</p>
+
+<p>Un modelo de lenguaje es un sistema que predice <strong>lenguaje</strong>, no
+intenciones. Pedirle una atribución de este tipo no le hace inferir nada: le hace
+producir <em>la forma lingüística</em> de una atribución — fluida, bien
+construida y, en apariencia, indistinguible de la que escribiría un profesional
+experimentado— sin que detrás haya nada parecido al juicio clínico que en una
+persona la justificaba. La salida se parecerá a la de un experto. No lo será. Y
+no habrá en el sistema ningún elemento capaz de notar la diferencia.</p>
+
+<p>Lo que una máquina sí hace razonablemente bien es lo contrario: combinar datos
+verificables y producir de ellos lecturas pragmáticas y comprobables. No
+interpretar de forma metafórica ni subjetiva — para eso no tiene medios, y en
+cambio tiene todos los medios para hacerlo de manera convincente, que es peor.</p>
+
+<p>De modo que la conclusión no es que el enfoque cognitivo-relacional sea
+inválido. Es más precisa, y es ésta:</p>
+
+<blockquote>
+<p>Su validez descansa en un componente —el criterio de quien lo aplica— que un
+sistema automatizado no puede reproducir y cuya ausencia, además, tampoco puede
+detectar.</p>
+</blockquote>
+
+<p>Obsérvese cómo se combina esto con el apartado 8.4. Con un motor basado en
+medidas, lo que a la máquina le falta de criterio lo compensa en parte el propio
+dato, que la corrige cuando se desvía. Con un motor basado en constructos no hay
+corrección posible, porque no hay medida. Los dos déficits no se cancelan: se
+multiplican.</p>
+
+<p>Y de aquí se sigue, por fin, la razón de fondo por la que la recomendación del
+apartado siguiente <strong>conserva</strong> la capa interpretativa en lugar de
+suprimirla. No se conserva por cortesía. Se conserva porque el criterio
+profesional sigue haciendo falta, y la conclusión de este apartado es que lo
+aporta la persona y no la máquina: el sistema entrega un registro completo y
+verificable, y es el profesional quien lee sobre él con sus propias categorías.
+Lo que el sistema no puede hacer es aplicar ese criterio en su lugar.</p>
+
+<h3>8.6 Las tres opciones, evaluadas</h3>
+
+<table>
+<thead><tr><th style="width:8%"></th><th style="width:28%">Opción</th><th>Valoración</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:8%">A</td><td class="k" style="width:28%">Base conductual, se prescinde por completo de la lectura cognitivo-relacional</td>
+<td><span class="part">Viable, pero empobrecida sin necesidad.</span> Satisface
+todos los requisitos técnicos. Pierde la descripción del individuo y pierde el
+lenguaje con el que trabaja una parte importante del profesional al que va
+dirigido. Un instrumento correcto que el operador no reconoce como suyo se usa
+poco y se usa mal.</td></tr>
+<tr><td class="k">B</td><td class="k">Base cognitivo-relacional, asumiendo que no habrá fiabilidad medida</td>
+<td><span class="no">No admisible como motor automatizado.</span> Nada de lo que
+produzca podrá comprobarse, el sistema no podrá corregirse, y el problema de
+recuperación del apartado 7 queda sin gestionar. A ello se añade lo del apartado
+8.5: sin el criterio profesional que es justamente lo que sostiene este enfoque,
+la máquina reproduce su forma y no su fundamento. En el uso concreto que nos
+ocupa —si un animal entra en adopción y con qué familia— un juicio no falsable
+con consecuencias sobre un hogar no es defendible. <strong>Conviene subrayar que
+esto no descalifica la vía</strong>: sigue siendo plenamente admisible como
+lectura profesional, que es el lugar que le reserva la opción C.</td></tr>
+<tr><td class="k">C</td><td class="k"><strong>Motor conductual medible, más capa interpretativa declarada</strong></td>
+<td><span class="yes">Recomendada.</span> No es un híbrido en el sentido
+problemático: las capas no se mezclan porque no calculan juntas. El motor y la
+decisión viven en el registro medible; la lectura cognitivo-relacional se
+conserva entera, firmada y visible, y no entra en el cálculo. Se conserva lo
+mejor de cada columna del apartado 8.2.</td></tr>
+</tbody>
+</table>
+
+<h3>8.7 Recomendación</h3>
+
+<div class="note">
+<p><strong>Opción C.</strong> El motor de análisis es uno y es conductual y
+medible, porque es el único que un sistema automatizado puede auditar y corregir.
+La lectura cognitivo-relacional se conserva íntegra, atribuida y visible para
+quien la quiera, y no decide. La traducción de vocabulario, cuando convenga, se
+hace al final y no se reingiere.</p>
+<p>La elección es además <strong>reversible en una sola dirección</strong>, lo
+que la hace prudente: si aparece la bibliografía de fiabilidad y validez que se
+solicita en el apartado 11, la capa interpretativa puede ascender a capa de
+cálculo sin rehacer nada, porque el registro medible seguirá estando completo. Al
+revés no se puede: si se empieza por la interpretación, el dato que haría falta
+para validarla no se habrá recogido nunca.</p>
+</div>
+
+<p>Una última observación, para que la recomendación quede en su sitio. Esto no
+es un juicio sobre el valor relativo de las dos escuelas en manos de un
+profesional. En una consulta presencial la lectura hermenéutica del caso puede
+ser la parte más valiosa del trabajo, y nada de lo anterior lo discute. La
+restricción viene del medio —un motor automatizado que opera sin supervisión caso
+por caso— y no de la teoría.</p>
+
+<h3>8.8 Qué implica para la propuesta recibida</h3>
+
+<p>Conviene verlo en concreto, porque la recomendación conserva mucho más de lo
+que modifica:</p>
+
+<table>
+<thead><tr><th style="width:34%">Elemento de la propuesta</th><th>Destino</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:34%">Scheda d'Ingresso</td><td><span class="yes">Se queda y se refuerza.</span> Pasa de trámite a capa con peso propio, en forma de episodios concretos.</td></tr>
+<tr><td class="k">Los diez parámetros de la IDA</td><td><span class="part">Se conservan los nombres y el contenido clínico; se operacionalizan</span> según el modelo del apartado 10.1.</td></tr>
+<tr><td class="k">Sez. 3, sociabilidad desdoblada</td><td><span class="yes">Se queda tal cual.</span></td></tr>
+<tr><td class="k">Sez. 4.2, mapa de sistemas motivacionales</td><td><span class="part">Pasa a la capa interpretativa.</span> Se conserva completo; deja de entrar en el cálculo. Los predicados de acción visibles sí se registran como conducta en la capa 1.</td></tr>
+<tr><td class="k">Sez. 5, pruebas situacionales</td><td><span class="part">Se conservan como sondas</span>, con protocolo temporal fijado y sin valor de pronóstico.</td></tr>
+<tr><td class="k">Sez. 6, eventos críticos y No-Mediación</td><td><span class="yes">Se queda, y asciende:</span> pasa de regla escrita a campo estructurado que el sistema no puede omitir.</td></tr>
+<tr><td class="k">Matriz de matching</td><td><span class="part">Se reorienta</span>: de índice de compatibilidad a gestión de expectativas —apartado 10.4.</td></tr>
+<tr><td class="k">Línea de seguimiento post-adopción</td><td><span class="yes">Se queda</span>, anclando las ventanas en la literatura.</td></tr>
+<tr><td class="k">—</td><td><strong>Se añade</strong> la capa funcional y el plan de trabajo, que es lo único que no existe hoy en la propuesta.</td></tr>
+</tbody>
+</table>
+
+<h2>9. Propuesta: cuatro capas separadas</h2>
 
 <p>La propuesta conserva la estructura de tres fichas y los aciertos del
 apartado 2, y modifica tres ejes y la arquitectura interna.</p>
 
-<h3>8.1 Tres cambios de eje</h3>
+<h3>9.1 Tres cambios de eje</h3>
 
 <table>
 <thead><tr><th style="width:24%">De</th><th style="width:28%">A</th><th>Motivo</th></tr></thead>
@@ -685,7 +996,7 @@ repetida en la rutina lo estabiliza y detecta antes los problemas<sup>22</sup>.<
 </tbody>
 </table>
 
-<h3>8.2 La arquitectura</h3>
+<h3>9.2 La arquitectura</h3>
 
 <p>Cuatro capas, con una regla de circulación entre ellas. Es lo que resuelve el
 problema del apartado 4 sin pedir a nadie que abandone su marco.</p>
@@ -722,7 +1033,7 @@ cognitivo-relacional deja de estar sometida a un requisito de validación que
 —por su propia naturaleza— no está en condiciones de satisfacer. Cada cosa
 queda en el terreno donde es fuerte.</p>
 
-<h3>8.3 Cuatro restricciones de diseño</h3>
+<h3>9.3 Cuatro restricciones de diseño</h3>
 
 <ol>
 <li><strong>No existe la salida «no adoptable».</strong> Existen condiciones
@@ -737,9 +1048,9 @@ futura.</li>
 con umbral explícito y aviso automático.</li>
 </ol>
 
-<h2>9. Cómo se hace</h2>
+<h2>10. Cómo se hace</h2>
 
-<h3>9.1 Ejemplo trabajado: operacionalizar un parámetro sin perder contenido</h3>
+<h3>10.1 Ejemplo trabajado: operacionalizar un parámetro sin perder contenido</h3>
 
 <p>Es la objeción más frecuente a lo anterior —que operacionalizar empobrece— y
 conviene responderla con un caso concreto. Tomando <em>tolerancia a la
@@ -761,7 +1072,7 @@ la frustración en ese perfil. Lo que se gana es que la lectura ahora descansa
 sobre un dato que otro profesional puede verificar, que admite línea base y que
 permite demostrar el cambio.</p>
 
-<h3>9.2 El registro longitudinal, dimensionado para una protectora real</h3>
+<h3>10.2 El registro longitudinal, dimensionado para una protectora real</h3>
 
 <p>La observación repetida no requiere más personal si se diseña a la escala
 correcta: un registro de <strong>60 a 90 segundos por turno</strong>, con cuatro
@@ -776,7 +1087,7 @@ real que esto supone en un centro concreto. Es la primera cosa que habría que
 medir antes de fijar el diseño, y debería medirse con un centro colaborador, no
 estimarse.</p>
 
-<h3>9.3 El análisis funcional es viable en protectora: hay precedente</h3>
+<h3>10.3 El análisis funcional es viable en protectora: hay precedente</h3>
 
 <p>La objeción previsible es que el análisis funcional exige condiciones
 experimentales inviables en un refugio. La literatura disponible indica lo
@@ -809,7 +1120,7 @@ adoptabilidad</strong>. Los cuatro trabajos citados tratan de intervención, no 
 elegibilidad. Lo que aquí se propone no tiene precedente directo, y debe
 plantearse como desarrollo a validar y no como práctica establecida.</p>
 
-<h3>9.4 El emparejamiento, reorientado</h3>
+<h3>10.4 El emparejamiento, reorientado</h3>
 
 <p>Dado que no hay validez predictiva demostrada para ningún sistema de
 emparejamiento, la salida no puede ser un índice de compatibilidad. Sí puede ser
@@ -818,11 +1129,11 @@ en las primeras semanas, y qué no se sabe. La evidencia sobre devoluciones apun
 a que el desajuste de expectativas explica una parte considerable de los
 retornos<sup>31,32,33</sup>, y sobre ese desajuste sí se puede actuar.</p>
 
-<h3>9.5 Orden de trabajo propuesto</h3>
+<h3>10.5 Orden de trabajo propuesto</h3>
 
 <ol>
 <li>Operacionalizar los diez parámetros, conservando su contenido, según el
-modelo de 9.1. Es el trabajo más laborioso y el que condiciona todo lo demás.</li>
+modelo de 10.1. Es el trabajo más laborioso y el que condiciona todo lo demás.</li>
 <li>Fijar el protocolo temporal: cuándo se administra cada cosa respecto al
 ingreso.</li>
 <li>Establecer el procedimiento de acuerdo inter-observador y medirlo en un
@@ -833,14 +1144,14 @@ centro real.</li>
 <li>Mantener la capa interpretativa documentada y separada.</li>
 </ol>
 
-<h2>10. Qué se solicita</h2>
+<h2>11. Qué se solicita</h2>
 
 <table>
 <thead><tr><th style="width:42%">Petición</th><th>Motivo</th></tr></thead>
 <tbody>
 <tr><td class="k" style="width:42%">Bibliografía de los sistemas motivacionales <em>como instrumento de evaluación</em>: fiabilidad entre observadores, validez, estudios de aplicación</td>
 <td>Es la petición principal. No se ha localizado en la búsqueda realizada, y es
-el punto que más modificaría la valoración de los apartados 4 y 8.2. Se formula
+el punto que más modificaría la valoración de los apartados 4 y 9.2. Se formula
 como solicitud de material, no como conclusión.</td></tr>
 <tr><td class="k">Origen de los diez parámetros de la IDA</td>
 <td>Si proceden de derivación empírica, de una fuente publicada o de la práctica
@@ -857,7 +1168,7 @@ primer plano. Y en los dos supuestos hay que resolver qué recibe el personal de
 protectora sin formación especializada, que es quien aplica el plan la mayoría
 de los días.</td></tr>
 <tr><td class="k">Un centro colaborador dispuesto a medir carga de trabajo</td>
-<td>Sin ese dato, la viabilidad de 9.2 es una estimación.</td></tr>
+<td>Sin ese dato, la viabilidad de 10.2 es una estimación.</td></tr>
 </tbody>
 </table>
 
@@ -874,9 +1185,14 @@ añadida para resolverlo así y no de otro modo: en un sistema automatizado, la
 compatibilidad aparente del vocabulario deja de ser una comodidad y se convierte
 en el mecanismo por el que los dos marcos se funden en salidas que ninguna de
 las dos escuelas firmaría —apartado 7.</p>
+<p>La recomendación que de todo ello se sigue, enunciada en una frase:
+<strong>un solo motor de análisis, conductual y medible, porque es el único que
+el sistema puede auditar; la lectura cognitivo-relacional conservada entera,
+atribuida y sin capacidad decisoria; y la traducción de vocabulario al final del
+proceso y nunca al principio</strong> —apartado 8.</p>
 </div>
 
-<h2 class="pb">11. Bibliografía</h2>
+<h2 class="pb">12. Bibliografía</h2>
 
 <div class="refs">
 
@@ -1024,11 +1340,17 @@ dogs? An analysis of data for one year from three Australian shelters.
 <span class="j">Journal of Applied Animal Welfare Science</span> 7:27–47.</li>
 </ol>
 
-<h4>Marco interpretativo</h4>
+<h4>Los dos marcos de referencia</h4>
 <ol start="36">
 <li>Bussolini, J., Buchanan, B. &amp; Chrulew, M. (eds.) (2018).
 <span class="j">The Philosophical Ethology of Roberto Marchesini.</span>
 Routledge.</li>
+<li>Marchesini, R. <span class="j">Pedagogia cinofila. Introduzione
+all'approccio cognitivo zooantropologico.</span> Perdisa Editore. (Obra de
+referencia del enfoque que sostiene la sección 4.2 de la propuesta; el autor
+dirige la Scuola di Interazione Uomo-Animale.)</li>
+<li>Miltenberger, R.G. <span class="j">Behavior Modification: Principles and
+Procedures.</span> 7.ª ed., Cengage, ©2024. ISBN 9780357796375.</li>
 </ol>
 
 </div>

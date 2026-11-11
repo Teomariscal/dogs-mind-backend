@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe técnico — Sistema de evaluación de adoptabilidad en protectoras</title>
+<style>
+@page { size: A4; margin: 22mm 20mm 20mm 20mm; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body{
+  font-family: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  font-size: 10.4pt; line-height: 1.52; color:#1b1b1b; margin:0;
+  hyphens:auto; -webkit-hyphens:auto;
+}
+h1,h2,h3,h4{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:#14302a; }
+h1{ font-size:19pt; line-height:1.22; margin:0 0 2mm 0; letter-spacing:-.2px; }
+.sub{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:11.5pt;
+      color:#3d5a52; line-height:1.35; margin:0 0 6mm 0; font-weight:400; }
+h2{ font-size:12.6pt; margin:9mm 0 2.5mm 0; padding-bottom:1.6mm;
+    border-bottom:.6pt solid #c6d4cf; page-break-after:avoid; }
+h3{ font-size:10.8pt; margin:6mm 0 1.6mm 0; page-break-after:avoid; }
+h4{ font-size:10pt; margin:4.5mm 0 1.2mm 0; color:#2a4a42; page-break-after:avoid;}
+p{ margin:0 0 2.6mm 0; text-align:justify; }
+ul,ol{ margin:0 0 2.8mm 0; padding-left:5.5mm; }
+li{ margin-bottom:1.3mm; text-align:justify; }
+
+.cover{ border-top:2.2pt solid #14302a; padding-top:5mm; margin-bottom:4mm; }
+.meta{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:8.6pt;
+       color:#5d6b66; line-height:1.6; margin-bottom:7mm; }
+.meta b{ color:#30453f; font-weight:600; }
+
+table{ border-collapse:collapse; width:100%; margin:2.5mm 0 4mm 0;
+       font-size:9.1pt; }
+/* Las tablas largas pueden partirse entre paginas: la cabecera se repite y
+   ninguna fila se corta por la mitad. Prohibir el corte dejaba paginas casi
+   en blanco cuando una tabla no cabia en el hueco restante. */
+thead{ display:table-header-group; }
+tr{ page-break-inside:avoid; }
+th,td{ border:.5pt solid #ccd8d4; padding:1.7mm 2.2mm; vertical-align:top;
+       text-align:left; line-height:1.4; }
+th{ background:#eef3f1; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:8.5pt; font-weight:600; color:#1d3b34; text-transform:uppercase;
+    letter-spacing:.3px; }
+tbody tr:nth-child(even) td{ background:#fafbfb; }
+td.k{ font-weight:600; color:#1d3b34; width:26%; }
+.yes{ color:#1d6a4f; font-weight:600; }
+.no{ color:#9a2f1f; font-weight:600; }
+.part{ color:#8a6a10; font-weight:600; }
+
+blockquote{ margin:2.5mm 0 3mm 0; padding:2.4mm 4mm; background:#f4f7f6;
+            border-left:2pt solid #6f9389; font-size:9.6pt; }
+blockquote p{ margin:0; }
+
+.note{ font-size:9.1pt; background:#fbf9f2; border:.5pt solid #e0d6b8;
+       padding:2.6mm 3.4mm; margin:3mm 0; }
+.note p{ margin:0 0 1.6mm 0; } .note p:last-child{ margin:0; }
+
+.refs{ font-size:8.8pt; line-height:1.42; }
+.refs ol{ padding-left:6mm; } .refs li{ margin-bottom:1.5mm; }
+.refs .j{ font-style:italic; }
+
+footer{ margin-top:9mm; padding-top:2.5mm; border-top:.5pt solid #c6d4cf;
+        font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+        font-size:8pt; color:#6b7975; }
+.pb{ page-break-before:always; }
+.tight{ margin-bottom:1mm; }
+code{ font-family:"SF Mono",Menlo,Consolas,monospace; font-size:8.8pt;
+      background:#f1f4f3; padding:.3mm 1mm; border-radius:2px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Sistema de evaluación de adoptabilidad para protectoras</h1>
+  <p class="sub">Informe técnico sobre la propuesta recibida: marco metodológico,
+  compatibilidad entre enfoques, evidencia publicada y propuesta de integración</p>
+</div>
+
+<div class="meta">
+  <b>Fecha:</b> 11 de noviembre de 2026<br>
+  <b>Documentos valorados:</b> Propuesta arquitectónica · Scheda d'Ingresso ·
+  Scheda IDA (Indice di Adottabilità) · Scheda Adottante y matriz de matching
+  (14 folios)<br>
+  <b>Naturaleza del documento:</b> informe técnico para discusión. Las
+  conclusiones son revisables y los puntos donde la evidencia es contestada se
+  señalan como tales.<br>
+  <b>Nota sobre las fuentes:</b> toda afirmación empírica va acompañada de su
+  referencia completa en el apartado 11, de modo que cada punto pueda
+  comprobarse en origen.
+</div>
+
+<h2>1. Objeto</h2>
+
+<p>La propuesta recibida plantea un sistema de tres capas —ficha de ingreso,
+Scheda IDA y ficha de adoptante con matriz de emparejamiento— más una línea de
+seguimiento post-adopción a 72 horas, 7, 30 y 90 días. El objeto de este informe
+es cuádruple: valorar qué resuelve bien, precisar <strong>dónde el enfoque
+cognitivo-relacional y el análisis de la conducta son metodológicamente
+incompatibles y dónde no lo son</strong>, exponer las dificultades técnicas
+específicas que aparecen al llevar una integración mixta a un sistema
+automatizado, y proponer una arquitectura que permita integrar ambos enfoques sin
+que ninguno quede desvirtuado.</p>
+
+<p>El informe no es una objeción de escuela. La pregunta que lo organiza es
+operativa: qué puede sostener un instrumento de este tipo ante una decisión que
+afecta a la vida de un animal y a la seguridad de una familia, y qué no puede
+sostener. Se añade una segunda condición que no es menor: el sistema está
+destinado a funcionar dentro de una aplicación con inteligencia artificial, y
+eso impone restricciones propias que no existirían si el instrumento fuera a
+usarse sólo en papel.</p>
+
+<h2>2. Lo que la propuesta resuelve bien</h2>
+
+<p>Hay en estos documentos cuatro decisiones de diseño por encima de la media
+del sector, y conviene fijarlas antes de entrar en lo demás porque la propuesta
+que se formula más adelante las conserva.</p>
+
+<table>
+<thead><tr><th style="width:27%">Decisión</th><th>Valor</th></tr></thead>
+<tbody>
+<tr><td class="k">Anclas descriptivas por nivel</td>
+<td>Cada punto de la escala lleva una descripción de lo que se ve, no un
+adjetivo abstracto. El evaluador elige una frase en lugar de puntuar por
+impresión. Reduce la deriva entre operadores, aunque —apartado 5.1— todavía no
+la elimina.</td></tr>
+<tr><td class="k">Regla de No-Mediación</td>
+<td>Que un evento crítico no se promedie con el resto de parámetros es la
+decisión más importante del documento. Promediar una mordedura con ocho
+parámetros favorables la hace desaparecer del resultado. Que esté explícitamente
+prohibido es correcto.</td></tr>
+<tr><td class="k">Sociabilidad desdoblada (personas / otros perros)</td>
+<td>Correcto también empíricamente: son dimensiones distintas, con predictores
+distintos, y agregarlas pierde información clínica relevante.</td></tr>
+<tr><td class="k">Observación en varios contextos y de forma repetida</td>
+<td>La intuición es acertada y coincide con lo que la literatura reciente
+reclama. Lo que falta no es el criterio, es el instrumento que lo haga medible
+—apartado 5.3.</td></tr>
+</tbody>
+</table>
+
+<p>A esto se añade un elemento cuyo valor la propia propuesta parece
+infravalorar. La <strong>Scheda d'Ingresso</strong>, con la historia aportada
+por quien entrega al animal, es probablemente la capa con más contenido
+informativo del sistema: la evidencia disponible sugiere que la información
+estructurada del entregante es al menos tan informativa como una prueba
+administrada en el refugio, y en el caso específico de la custodia de recursos
+ninguna de las dos resulta satisfactoria pero la prueba no mejora al
+historial<sup>12,15</sup>. En la arquitectura actual el peso recae sobre la capa
+2, que es la más frágil, mientras la capa 1 queda como trámite de entrada.</p>
+
+<h2>3. Qué se le exige a un instrumento de evaluación</h2>
+
+<p>Antes de comparar enfoques conviene fijar el criterio, porque es común a
+ambos y no pertenece a ninguno. Un instrumento que vaya a informar decisiones
+necesita cuatro cosas:</p>
+
+<ol>
+<li><strong>Definiciones operativas:</strong> cada categoría registrada debe
+poder identificarse sin recurrir al juicio del observador, con criterios de
+inclusión y de exclusión.</li>
+<li><strong>Unidad de medida:</strong> frecuencia, latencia, duración,
+intensidad o porcentaje de ensayos. Sin unidad no hay línea base, y sin línea
+base no se puede demostrar que nada haya cambiado.</li>
+<li><strong>Fiabilidad calculada:</strong> acuerdo entre observadores
+independientes sobre los mismos episodios, expresado en un coeficiente.</li>
+<li><strong>Validez delimitada:</strong> una afirmación explícita de qué predice
+el instrumento, con qué margen, y qué no predice.</li>
+</ol>
+
+<p>Los cuatro requisitos son anteriores a la elección de marco teórico. Un
+instrumento cognitivo-relacional y un instrumento conductual pueden ser ambos
+rigurosos o ambos deficientes respecto a esta lista.</p>
+
+<h2 class="pb">4. Incompatibilidades entre el enfoque cognitivo-relacional y el análisis de la conducta</h2>
+
+<p>La propuesta declara que utiliza términos compatibles con el fin de mantener
+plena compatibilidad entre ambos enfoques. La intención es la correcta y el
+objetivo es alcanzable, pero no por esa vía: la incompatibilidad no está en los
+términos, está en las operaciones. Dos marcos pueden usar la misma palabra y
+hacer con ella cosas que no se pueden sumar.</p>
+
+<h3>4.1 Dónde son incompatibles, dimensión por dimensión</h3>
+
+<table>
+<thead><tr>
+<th style="width:17%">Dimensión</th>
+<th style="width:27%">Enfoque cognitivo-relacional</th>
+<th style="width:27%">Análisis de la conducta</th>
+<th style="width:29%">Compatibilidad</th>
+</tr></thead>
+<tbody>
+<tr>
+<td class="k">Qué cuenta como dato</td>
+<td>La lectura del evaluador sobre lo que el animal está haciendo en sentido
+intencional o relacional.</td>
+<td>La respuesta observable, definida operativamente y cuantificada.</td>
+<td><span class="no">Incompatible.</span> Uno admite inferencia dentro del dato;
+el otro la excluye por definición. No se pueden registrar en la misma casilla.</td>
+</tr>
+<tr>
+<td class="k">Explicación</td>
+<td>Activación de sistemas o motivaciones internas que el sujeto posee.</td>
+<td>Relación funcional con el ambiente: qué antecede a la respuesta y qué la
+sigue.</td>
+<td><span class="no">Incompatible.</span> Una explica por estructura interna, la
+otra por historia de contingencias. Son dos respuestas a la misma pregunta, no
+dos partes de una respuesta.</td>
+</tr>
+<tr>
+<td class="k">Causalidad</td>
+<td>Disposicional: la conducta expresa una propiedad del sujeto.</td>
+<td>Selección por consecuencias: la conducta se mantiene por su efecto.</td>
+<td><span class="no">Incompatible.</span> Y con consecuencia práctica directa:
+una disposición no se interviene, una contingencia sí.</td>
+</tr>
+<tr>
+<td class="k">Unidad de medida</td>
+<td>Escalas ordinales de rasgo (0–5).</td>
+<td>Tasa por unidad de tiempo, latencia, duración, intensidad, porcentaje de
+ensayos.</td>
+<td><span class="no">Incompatible.</span> No existe conversión entre ambas. Y
+los niveles de una escala ordinal de rasgo no son equidistantes, por lo que
+promediarlos o sumarlos no es legítimo.</td>
+</tr>
+<tr>
+<td class="k">Fiabilidad</td>
+<td>Juicio experto y consenso entre profesionales.</td>
+<td>Acuerdo inter-observador calculado sobre registro independiente y
+simultáneo.</td>
+<td><span class="part">Compatible sólo si se añade el cálculo.</span> El
+consenso entre expertos no es un coeficiente de acuerdo.</td>
+</tr>
+<tr>
+<td class="k">Objeto de la intervención</td>
+<td>Reorganizar la relación y ampliar las competencias del sujeto.</td>
+<td>Modificar antecedentes y consecuencias de respuestas definidas.</td>
+<td><span class="yes">Ampliamente compatible en la práctica.</span> Muchos
+procedimientos concretos coinciden en lo que se hace; divergen en cómo se
+justifica y en cómo se mide.</td>
+</tr>
+<tr>
+<td class="k">Criterio de éxito</td>
+<td>Mejora cualitativa de la relación y del bienestar.</td>
+<td>Cambio medido respecto a línea base, con criterio fijado de antemano.</td>
+<td><span class="part">Compatible si se añade medida.</span> Sin criterio
+previo, el cierre de un caso queda a juicio del evaluador.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>4.2 Dónde convergen: existe una capa común, y es amplia</h3>
+
+<p>Lo relevante de la tabla anterior no es la lista de incompatibilidades. Es
+que todas ellas aparecen <strong>a partir del momento en que se pregunta por
+qué</strong>. Antes de ese momento hay una capa en la que los dos marcos pueden
+firmar el mismo registro: lo que el animal ha hecho, cuándo, ante qué, cuántas
+veces y durante cuánto tiempo.</p>
+
+<p>Esa convergencia no es teórica, y la propia propuesta la demuestra. La
+sección 4.2 de la Scheda IDA pide marcar los sistemas motivacionales
+<em>basándose en los predicados de acción visibles</em>, y los enumera:
+proteger, esconder, coger, apuntar, perseguir, agarrar. Son verbos observables y
+su elección es metodológicamente correcta. El problema no está en el verbo: está
+en que el verbo se usa inmediatamente para inferir el sistema, y lo que queda
+archivado en la ficha es el sistema y no el verbo. Se recoge conducta y se
+conserva constructo.</p>
+
+<p>La conclusión que de aquí se sigue es constructiva y es la base del apartado
+8: la compatibilidad no se consigue traduciendo términos, se consigue
+<strong>separando las capas</strong> y conservando el registro observable
+completo, que es lo único que ambos marcos pueden suscribir sin reservas.</p>
+
+<h3>4.3 Por qué un glosario de equivalencias no resuelve el problema</h3>
+
+<p>Una tabla de términos compatibles hace que los dos marcos suenen conciliados
+y deja intacta la incompatibilidad operativa. Dos consecuencias concretas:</p>
+
+<ul>
+<li><strong>Agrega lo que no es agregable.</strong> Si una puntuación procede de
+una inferencia disposicional y otra de un recuento observable, el resultado
+compuesto no significa nada: no se sabe qué parte del número es dato y qué parte
+es lectura.</li>
+<li><strong>Impide revisar.</strong> Cuando el expediente conserva la etiqueta y
+no el registro, un segundo profesional no puede reinterpretar el caso: sólo
+puede aceptar o rechazar la lectura del primero. Con el registro conservado, un
+cognitivista y un analista de conducta pueden leer el mismo dato y discutir
+sobre algo.</li>
+</ul>
+
+<h2>5. Puntos que requieren revisión</h2>
+
+<h3>5.1 Los diez parámetros miden constructos y carecen de unidad</h3>
+
+<p>Tolerancia a la frustración, sociabilidad, gestión emocional o capacidad de
+recuperación se puntúan como cantidades de una propiedad que el animal posee y
+transporta. Dos operadores formados y de buena fe pueden puntuar 2 y 4 al mismo
+animal sin que ninguno se equivoque, porque <em>búsqueda de contacto
+moderada</em> orienta pero no define: no especifica cuántas aproximaciones, en
+cuánto tiempo, a qué distancia, ni cuál es el criterio de exclusión.</p>
+
+<p>La consecuencia práctica es más grave que la imprecisión. Un número de rasgo
+<strong>no permite demostrar que el animal haya mejorado</strong>, porque no
+tiene unidad ni línea base. Pasar de 2 a 3 no es un resultado: es un cambio de
+apreciación. El apartado 9 muestra cómo se convierte uno de estos parámetros sin
+perder nada de su contenido clínico.</p>
+
+<h3>5.2 No hay análisis funcional, y es el nivel donde se decide la intervención</h3>
+
+<p>En los 14 folios no aparece la secuencia antecedente – conducta –
+consecuencia, ni la pregunta por la función que la conducta cumple para el
+animal. El sistema puede informar de cuánto presenta un animal de una dimensión;
+no de por qué la presenta.</p>
+
+<p>Esto no es una exigencia doctrinal: es la diferencia entre dos planes
+opuestos. Dos animales que gruñen junto al comedero con idéntica puntuación IDA
+pueden requerir protocolos contrarios —uno pierde el recurso cada vez que una
+mano se acerca, al otro se le aproxima atención social precisamente cuando
+gruñe—. Sin hipótesis funcional, la ficha describe el fenómeno y deja la
+decisión terapéutica fuera del instrumento.</p>
+
+<h3>5.3 El Índice de Confianza necesita un coeficiente</h3>
+
+<p>Exigir dos contextos y dos evaluadores es un criterio razonable, pero no es
+acuerdo inter-observador. El acuerdo inter-observador requiere que dos personas
+registren <strong>los mismos episodios, de forma independiente y
+simultánea</strong>, y que se calcule un índice de coincidencia. Dos personas que
+observan al animal en días distintos y comparan impresiones producen otra cosa:
+dos observaciones, no una medida de fiabilidad.</p>
+
+<p>Tal como está, el índice etiqueta <em>confianza alta</em> sin que exista
+detrás ningún coeficiente ni banda de error. Es una buena intuición a la que
+falta instrumento. Y conviene señalarlo porque la revisión más completa
+publicada sobre estas evaluaciones hace constar que ningún estudio ha reportado
+fiabilidad entre centros distintos<sup>2</sup>.</p>
+
+<p>Hay además un efecto operativo que puede inutilizar el índice: una protectora
+pequeña, con un solo voluntario disponible, obtendrá <em>confianza baja</em> en
+el cien por cien de sus fichas. Un indicador que siempre marca lo mismo deja de
+informar, y un indicador que se ignora ya no protege de nada.</p>
+
+<h3>5.4 El momento de la evaluación no está especificado y condiciona el resultado</h3>
+
+<p>La propuesta no fija cuándo se administra la IDA. La literatura indica que esa
+decisión altera el resultado de forma sustantiva: los animales mostraron
+<strong>más agresión evaluados dos semanas después del ingreso que en las
+primeras 24–48 horas</strong><sup>20</sup>, y la misma prueba administrada al
+ingreso y tras tres días de aclimatación arroja resultados
+distintos<sup>21</sup>.</p>
+
+<p>El mecanismo está documentado y es contraintuitivo: el estrés agudo de los
+primeros días puede empujar al animal a inhibición, evitación o apaciguamiento en
+lugar de a la respuesta que la prueba busca provocar<sup>3</sup>. Es decir, puede
+hacer que un animal <em>supere</em> la evaluación por estar peor, no por estar
+mejor. Sin protocolo temporal, las puntuaciones de dos animales no son
+comparables entre sí.</p>
+
+<h3>5.5 Se puntúa el estado y no la trayectoria</h3>
+
+<p>Están previstas evaluaciones periódicas, pero no hay ninguna regla sobre la
+pendiente. Un animal que desciende de 4 a 2 en ocho semanas constituye una
+urgencia clínica y de bienestar aunque 2 siga figurando como aceptable. Y
+<em>burnout da canile / sovraccarico</em> aparece como opción marcable del estado
+emocional, sin ningún mecanismo que la vigile ni que se active con ella. Siendo
+el deterioro asociado a la estancia prolongada uno de los problemas mejor
+documentados del sector<sup>16,18,19</sup>, es la omisión más llamativa del
+diseño.</p>
+
+<h3>5.6 La No-Mediación debe ser una restricción estructural</h3>
+
+<p>Está enunciada en prosa, y en prosa es una recomendación. En un sistema real
+—y con más razón si se informatiza— tiene que ser una restricción que el sistema
+no pueda incumplir: si existe un evento crítico registrado, ninguna salida puede
+presentarse como limpia, ni por un error de agregación, ni por una revisión
+apresurada, ni porque un resumen automático decida omitirlo. Una recomendación
+falla precisamente el día en que más importa que no falle.</p>
+
+<h3>5.7 El emparejamiento promete más de lo que puede cumplir</h3>
+
+<p>La matriz de cuatro niveles con salida favorable, condicionada o red flag
+presupone que el emparejamiento mejora el resultado de la convivencia. Es una
+hipótesis razonable, pero <strong>ningún algoritmo de emparejamiento publicado ha
+demostrado validez predictiva</strong>, y es la afirmación de mayor riesgo del
+documento. En el apartado 8 se propone conservar la función reorientando su
+salida.</p>
+
+<h3>5.8 Afirmaciones que requieren fuente</h3>
+
+<p>No se afirma que sean incorrectas. Se señalan porque un instrumento
+destinado a informar decisiones no puede sostener afirmaciones sin respaldo
+explícito.</p>
+
+<table>
+<thead><tr><th style="width:46%">Afirmación implícita</th><th>Qué haría falta</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:46%">Los diez parámetros son las dimensiones relevantes de la adoptabilidad</td>
+<td>Justificación de por qué diez y por qué estos: derivación empírica, análisis factorial o fuente.</td></tr>
+<tr><td class="k">La escala 0–5 tiene niveles equidistantes</td>
+<td>Se agregan como si lo fueran. Siendo ordinales, promediarlos requiere justificación o un cambio de método.</td></tr>
+<tr><td class="k">Dos contextos y dos evaluadores bastan para confianza alta</td>
+<td>El coeficiente de fiabilidad que se alcanza con ese diseño. Sin él, el umbral es convencional.</td></tr>
+<tr><td class="k">Los diecisiete sistemas motivacionales son categorías válidas y mutuamente distinguibles en la observación</td>
+<td>Referencias de fiabilidad y validez del modelo <em>empleado como instrumento de medida</em>. Es la petición principal del apartado 10.</td></tr>
+<tr><td class="k">La matriz de matching mejora el resultado de la convivencia</td>
+<td>Evidencia de validez predictiva. No se localiza para ningún sistema publicado.</td></tr>
+<tr><td class="k">Las ventanas de 72 h, 7, 30 y 90 días son las adecuadas</td>
+<td>Son razonables, pero existe literatura sobre cuándo se concentran las devoluciones y conviene anclarlas en ella.</td></tr>
+<tr><td class="k">Las pruebas situacionales informan sobre la conducta futura en el hogar</td>
+<td>Es exactamente el supuesto que la evidencia de la última década ha delimitado. Apartado 6.</td></tr>
+</tbody>
+</table>
+
+<h2>6. Lo que dice la evidencia publicada</h2>
+
+<p>Este apartado importa porque fija qué se le puede pedir al instrumento. El
+estado de la cuestión no es favorable ni desfavorable en bloque: es específico
+por dimensión, y esa especificidad es lo más útil que ofrece.</p>
+
+<h3>6.1 El argumento de la base de incidencia, y qué dice realmente</h3>
+
+<p>El trabajo más citado en contra de estas evaluaciones<sup>1</sup> no es un
+estudio empírico de ninguna prueba concreta: es un modelo estadístico que aplica
+el cálculo del valor predictivo positivo a la detección de un suceso poco
+frecuente, partiendo de los supuestos más favorables disponibles para los tests.
+Su conclusión es que, con una incidencia baja del suceso que se quiere detectar,
+la mayoría de los positivos serán falsos positivos.</p>
+
+<p>Conviene precisar dos cosas, porque el título del artículo se cita a menudo
+con más alcance del que tiene:</p>
+
+<ul>
+<li>El azar tiene un valor predictivo positivo <em>igual a la prevalencia</em>.
+Una prueba con un valor predictivo del 50 % sobre una prevalencia del 5 %
+discrimina un orden de magnitud mejor que el azar. La formulación del título es
+retórica y no describe el número que el propio modelo calcula.</li>
+<li>Lo que sí se sostiene, y es lo determinante: <strong>un valor predictivo de
+ese orden no autoriza una decisión irreversible</strong>. Para orientar el manejo
+puede ser suficiente; para cerrar la adopción, no. Y el mecanismo es general: se
+aplica a cualquier instrumento, incluido cualquiera que se construya de nuevo.
+No se corrige con un diseño mejor; se corrige no pidiéndole al instrumento una
+decisión que no puede soportar.</li>
+</ul>
+
+<p>Se hace constar, para que la ponderación sea completa, que los autores
+declaran vinculación retribuida con la entidad que difunde este trabajo, y que
+existe una réplica publicada por otro grupo<sup>4</sup> que defiende usos
+legítimos de estas evaluaciones. Ninguna de las dos circunstancias afecta al
+álgebra; ambas aconsejan no apoyarse en una fuente única.</p>
+
+<h3>6.2 El dato empírico: qué predice y qué no</h3>
+
+<p>El estudio más directo sobre la cuestión<sup>3</sup> siguió a 123 animales
+evaluados en refugio y encuestó a sus adoptantes un mes después:</p>
+
+<table>
+<thead><tr><th style="width:46%">Dimensión evaluada en el refugio</th><th>¿Predijo la conducta en el hogar?</th></tr></thead>
+<tbody>
+<tr><td style="width:46%">Sociabilidad / conducta amistosa</td><td><span class="yes">Sí, significativo</span></td></tr>
+<tr><td>Miedo</td><td><span class="yes">Sí, significativo</span></td></tr>
+<tr><td>Ansiedad</td><td><span class="yes">Sí, significativo</span></td></tr>
+<tr><td>Agresión</td><td><span class="no">No</span></td></tr>
+<tr><td>Custodia de recursos (comida)</td><td><span class="no">No</span></td></tr>
+<tr><td>Conducta ligada a la separación</td><td><span class="no">No</span></td></tr>
+<tr><td>Las otras trece conductas registradas post-adopción</td><td><span class="no">No</span></td></tr>
+</tbody>
+</table>
+
+<p>Dos observaciones de los propios autores pesan más que la tabla. La primera
+es una limitación estructural de toda esta literatura: la validez para la
+agresión <strong>no es medible</strong> con estos diseños, porque los animales
+que muestran agresión no se realojan y por tanto nunca se sabe qué habría
+ocurrido. La segunda es una conclusión explícita suya: la creencia de que puede
+evaluarse a un animal y diagnosticarlo como agresivo es incorrecta y no debería
+hacerse. Es el mismo grupo que al año siguiente firmó la defensa de estas
+evaluaciones<sup>4</sup>, lo que da a la afirmación un valor particular.</p>
+
+<p>Sobre la custodia de recursos la evidencia es especialmente clara y
+especialmente incómoda: al <strong>retirar</strong> la prueba de guarda de comida
+de una evaluación estandarizada, los resultados de adopción no
+empeoraron<sup>14</sup>; y más de la mitad de los animales señalados como
+guardadores —por la prueba o por el entregante— no manifestaron guarda alguna en
+el hogar<sup>15</sup>. Existe además el error contrario, documentado: animales
+que superaron una prueba de temperamento y manifestaron agresión
+posteriormente<sup>9</sup>. Los dos errores existen, en direcciones opuestas, y
+los dos son graves.</p>
+
+<h3>6.3 Hacia dónde se está moviendo el estado de la cuestión</h3>
+
+<p>La revisión más reciente disponible<sup>16</sup>, publicada en septiembre de
+2026, formula tres conclusiones que resultan directamente aplicables a esta
+propuesta:</p>
+
+<blockquote>
+<p>La mayoría de las evaluaciones conductuales en protectora persiguen predecir
+la conducta futura en el hogar <strong>sin apenas evidencia de éxito</strong>,
+probablemente por el efecto del estrés del refugio sobre la expresión
+conductual. Existen muy pocos instrumentos que midan el bienestar en el estado
+actual del animal, y los que existen detectan signos de estrés sin informar
+sobre las necesidades del individuo. Desarrollar evaluaciones centradas en la
+<strong>capacidad de afrontamiento</strong> permitiría ajustar intervenciones y
+asignar recursos con más eficacia.</p>
+</blockquote>
+
+<p>Dicho de otro modo: el instrumento que el sector necesita y que todavía no
+existe no es una predicción mejor, es una <strong>medida del presente que guíe
+la intervención</strong>. Ahí es donde esta propuesta puede aportar algo
+original, y es la dirección que se plantea a continuación.</p>
+
+<h2 class="pb">7. Dificultades técnicas de una integración mixta en un sistema automatizado</h2>
+
+<p>Este apartado es necesario porque el sistema no va a vivir en papel: va a
+funcionar dentro de una aplicación con inteligencia artificial y recuperación de
+información sobre un corpus documental. Eso cambia el problema. Una ficha de
+papel con vocabulario mezclado produce una ficha confusa, y el daño termina
+ahí. La misma mezcla dentro de un sistema automatizado produce respuestas
+incorrectas <strong>en casos que no tienen ninguna relación con la mezcla</strong>,
+de forma silenciosa y difícil de revertir.</p>
+
+<h3>7.1 Cómo funciona la recuperación, y por qué esto importa</h3>
+
+<p>Un sistema de recuperación aumentada busca por <strong>proximidad
+semántica</strong>, no por marco teórico. No sabe —no puede saber— si un
+fragmento procede de un protocolo conductual o de una lectura
+cognitivo-relacional: recupera lo que se parece a la consulta y lo entrega al
+modelo, que redacta con todo ello una respuesta única.</p>
+
+<p>La consecuencia es contraintuitiva: <strong>los términos que parecen
+equivalentes son los que más daño hacen</strong>. Palabras como motivación,
+competencia, relación, refuerzo o gestión existen en los dos vocabularios con
+referentes distintos. Precisamente por parecerse, obtienen puntuaciones de
+similitud altas entre sí, y son los fragmentos con más probabilidad de ser
+recuperados juntos y fundidos en el mismo párrafo. La compatibilidad aparente
+del vocabulario, que en papel es una comodidad, aquí es el mecanismo de avería.</p>
+
+<h3>7.2 Las cuatro averías concretas</h3>
+
+<table>
+<thead><tr><th style="width:21%">Avería</th><th style="width:38%">Cómo se produce</th><th>Qué se observa</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:21%">Fusión de marcos</td>
+<td>La recuperación trae fragmentos de los dos corpus para la misma consulta y
+el modelo los integra.</td>
+<td>Un plan que justifica la conducta por una disposición interna y acto seguido
+propone un procedimiento operante, sin criterio de medida ni criterio de cierre.
+Se lee bien y no se puede ejecutar.</td></tr>
+<tr><td class="k">Deriva terminológica</td>
+<td>El modelo adopta el vocabulario dominante en el corpus, con independencia de
+la vía por la que haya entrado la consulta.</td>
+<td>La vía conductual empieza a emitir lenguaje de sistemas motivacionales, o la
+cognitivo-relacional empieza a hablar de contingencias. Las dos direcciones son
+fallos; la primera es más grave, porque introduce constructos no validados en
+una salida que se va a usar clínicamente.</td></tr>
+<tr><td class="k">Pérdida de trazabilidad</td>
+<td>El texto generado sustituye al registro: lo que queda archivado es la
+redacción del sistema, no la observación.</td>
+<td>No se puede determinar qué parte de una conclusión procede de un dato medido
+y qué parte de una interpretación. Clínica y legalmente, es la avería seria.</td></tr>
+<tr><td class="k">Falso acuerdo</td>
+<td>Si se le pide al sistema que concilie dos marcos, concilia: produce una
+síntesis fluida y segura de sí misma.</td>
+<td>Un texto que ningún profesional de ninguna de las dos escuelas firmaría, con
+la apariencia de consenso entre ambas. Es la salida más peligrosa de las cuatro,
+porque no parece un error.</td></tr>
+</tbody>
+</table>
+
+<p>Ninguna de las cuatro emite un aviso. No hay mensaje de error, no hay
+excepción, no hay nada que se caiga. El resultado es siempre un texto correcto
+en su forma, y por eso el problema se detecta tarde o no se detecta.</p>
+
+<h3>7.3 Por qué una tabla de equivalencias terminológicas agrava el problema</h3>
+
+<p>En papel, un glosario de términos equivalentes es una ayuda a la lectura. En
+un sistema de recuperación es otra cosa: es una <strong>instrucción para
+aproximar dos referentes distintos</strong>. Eleva la similitud entre fragmentos
+que deberían permanecer separados y, con ello, la probabilidad de la primera
+avería de la tabla anterior. Es, de todos los cambios posibles, el que más
+directamente provoca la fusión que se pretende evitar.</p>
+
+<h3>7.4 Quién va a operar el sistema: la pregunta que condiciona el diseño</h3>
+
+<p>Una misma salida no puede servir a un profesional de formación conductual y a
+uno de formación cognitivo-relacional. No por preferencia estilística, sino
+porque el contenido que cada uno necesita para actuar es distinto: el primero
+necesita antecedente, consecuencia y criterio de medida; el segundo necesita la
+lectura relacional del caso. Una salida que intente satisfacer a los dos a la
+vez satisface a ninguno, y es exactamente el punto donde aparece el falso
+acuerdo.</p>
+
+<p>En la práctica habrá tres poblaciones de usuarios, y la tercera es la más
+numerosa:</p>
+
+<table>
+<thead><tr><th style="width:31%">Perfil</th><th>Qué necesita en la salida</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:31%">Profesional de orientación conductual</td>
+<td>Hipótesis funcional, antecedentes y consecuencias identificados, unidad de
+medida, línea base y criterio de cierre.</td></tr>
+<tr><td class="k">Profesional de orientación cognitivo-relacional</td>
+<td>Lectura del caso en términos de relación, competencias y contexto, con el
+registro observable disponible para sostenerla.</td></tr>
+<tr><td class="k">Personal de protectora sin formación especializada, con turnos rotativos</td>
+<td>Instrucciones ejecutables y un criterio para saber si funciona. No necesita
+marco teórico: necesita saber qué hace hoy y qué anota.</td></tr>
+</tbody>
+</table>
+
+<p>De aquí se sigue la decisión de diseño más importante de todo el documento, y
+es lo que permite que ambos enfoques convivan sin Frankenstein:</p>
+
+<blockquote>
+<p><strong>Dato común, presentación diferenciada. Nunca dato diferenciado.</strong>
+Un único registro observable, un único expediente auditable, y varias
+presentaciones construidas sobre él según quién lo lea. Lo que se separa es la
+lectura, no la realidad registrada.</p>
+</blockquote>
+
+<p>Esto conserva íntegras las dos escuelas —cada una lee el mismo dato con sus
+propias categorías—, mantiene una sola fuente de verdad revisable, y es además
+la única forma de atender al tercer perfil, que es quien va a aplicar el plan la
+mayor parte de los días.</p>
+
+<h3>7.5 Separación técnica requerida</h3>
+
+<p>Seis condiciones. Son implementables y ninguna es opcional si el sistema va a
+informar decisiones:</p>
+
+<ol>
+<li><strong>Corpus segmentado por marco.</strong> Índices separados. Ninguna
+consulta recupera de los dos a la vez. Una consulta que mezcle ambos corpus es
+un error de diseño, no una función.</li>
+<li><strong>Etiquetado de procedencia por fragmento:</strong> marco, fuente y
+nivel de evidencia. Sin procedencia no se puede auditar una salida, y una salida
+no auditable no puede sostener una decisión.</li>
+<li><strong>Prohibición explícita de síntesis entre marcos.</strong> Cuando
+existan las dos lecturas, se presentan en paralelo y atribuidas. El sistema no
+concilia.</li>
+<li><strong>La capa que decide no lee el corpus interpretativo.</strong> Es la
+traducción técnica de la arquitectura del apartado siguiente.</li>
+<li><strong>Los eventos críticos viven fuera del lenguaje natural.</strong> Una
+mordedura registrada debe ser un campo estructurado que ningún paso de
+generación pueda omitir. Si sólo existe dentro de un texto, un resumen
+automático puede perderla, y ese es el fallo que no se puede permitir.</li>
+<li><strong>Registro inmutable de lo observado.</strong> El texto generado se
+añade; nunca sustituye al dato.</li>
+</ol>
+
+<h3>7.6 Los dos riesgos asimétricos</h3>
+
+<p>Conviene nombrarlos porque determinan el orden del trabajo.</p>
+
+<p><strong>El primero es de calidad, y es difuso.</strong> Un corpus contaminado
+no falla de forma visible: degrada la calidad de las respuestas en todos los
+casos, incluidos los que no tienen nada que ver con protectoras. Y es caro de
+deshacer: una vez indexados los fragmentos mezclados y producidas salidas con
+ellos, no se puede determinar retrospectivamente qué conclusiones quedaron
+afectadas. El coste de separar al principio es una fracción del coste de separar
+después.</p>
+
+<p><strong>El segundo es de seguridad, y es puntual.</strong> Una salida limpia
+para un animal con mordedura registrada. Basta una. Es la razón de la quinta
+condición del apartado anterior: no puede depender de que un modelo redacte bien,
+tiene que ser imposible por estructura.</p>
+
+<h2>8. Propuesta: cuatro capas separadas</h2>
+
+<p>La propuesta conserva la estructura de tres fichas y los aciertos del
+apartado 2, y modifica tres ejes y la arquitectura interna.</p>
+
+<h3>8.1 Tres cambios de eje</h3>
+
+<table>
+<thead><tr><th style="width:24%">De</th><th style="width:28%">A</th><th>Motivo</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:24%">Predecir la conducta futura</td>
+<td>Describir el presente y medir capacidad de afrontamiento</td>
+<td>Es la única pretensión que la evidencia sostiene, y es el hueco que la
+revisión de 2026 identifica como no cubierto<sup>16</sup>.</td></tr>
+<tr><td class="k">Puntuar constructos</td>
+<td>Registrar función y conducta con unidad de medida</td>
+<td>Es lo que permite intervenir y lo que permite demostrar mejora.</td></tr>
+<tr><td class="k">Prueba puntual</td>
+<td>Observación longitudinal integrada en la rutina</td>
+<td>El momento de la prueba altera el resultado<sup>20,21</sup>; la observación
+repetida en la rutina lo estabiliza y detecta antes los problemas<sup>22</sup>.</td></tr>
+</tbody>
+</table>
+
+<h3>8.2 La arquitectura</h3>
+
+<p>Cuatro capas, con una regla de circulación entre ellas. Es lo que resuelve el
+problema del apartado 4 sin pedir a nadie que abandone su marco.</p>
+
+<table>
+<thead><tr><th style="width:9%">Capa</th><th style="width:25%">Contenido</th><th>Función y regla</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:9%">1</td><td class="k" style="width:25%">Registro observable común</td>
+<td>Conducta operacionalizada con unidad de medida, más la historia estructurada
+del entregante en términos de episodios concretos y no de rasgos.
+<strong>Es la capa que ambos marcos suscriben</strong> y la que se conserva
+íntegra en el expediente, de modo que cualquier profesional posterior pueda
+reinterpretarla.</td></tr>
+<tr><td class="k">2</td><td class="k">Análisis funcional</td>
+<td>Hipótesis de función a partir de antecedentes y consecuencias, plan de
+trabajo derivado de ella y criterio de cierre fijado antes de empezar. Se
+alimenta exclusivamente de la capa 1.</td></tr>
+<tr><td class="k">3</td><td class="k">Lectura interpretativa</td>
+<td>Es el lugar del mapa de sistemas motivacionales y de la lectura
+cognitivo-relacional del caso. Se conserva, se firma y se discute. <strong>No
+entra en ningún cálculo ni en ninguna salida que determine el destino del
+animal</strong>, por la razón del apartado 4.1: no es conmensurable con la
+capa 1.</td></tr>
+<tr><td class="k">4</td><td class="k">Decisión y emparejamiento</td>
+<td>Lee las capas 1 y 2 y el registro de eventos críticos. Nunca la capa 3. Su
+salida no es un pronóstico: son condiciones, necesidades y lo que se desconoce.</td></tr>
+</tbody>
+</table>
+
+<p>El coste de esta separación es que la lectura interpretativa pierde capacidad
+decisoria. El beneficio es doble y conviene enunciarlo con claridad: el
+instrumento se vuelve defendible ante cualquier revisión externa, y la lectura
+cognitivo-relacional deja de estar sometida a un requisito de validación que
+—por su propia naturaleza— no está en condiciones de satisfacer. Cada cosa
+queda en el terreno donde es fuerte.</p>
+
+<h3>8.3 Cuatro restricciones de diseño</h3>
+
+<ol>
+<li><strong>No existe la salida «no adoptable».</strong> Existen condiciones
+pendientes de cumplir. La diferencia no es de estilo: un veredicto negativo
+emitido por un instrumento sin validez establecida puede condenar a un animal a
+permanecer en el box indefinidamente.</li>
+<li><strong>La No-Mediación es estructural</strong>, no una recomendación
+escrita.</li>
+<li><strong>Ninguna salida se formula como predicción</strong> de conducta
+futura.</li>
+<li><strong>Regla de deterioro longitudinal activa desde el ingreso</strong>,
+con umbral explícito y aviso automático.</li>
+</ol>
+
+<h2>9. Cómo se hace</h2>
+
+<h3>9.1 Ejemplo trabajado: operacionalizar un parámetro sin perder contenido</h3>
+
+<p>Es la objeción más frecuente a lo anterior —que operacionalizar empobrece— y
+conviene responderla con un caso concreto. Tomando <em>tolerancia a la
+frustración</em>:</p>
+
+<table>
+<thead><tr><th style="width:30%">Elemento</th><th>Especificación</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:30%">Situación</td><td>Retirada del comedero a los 20 s de iniciado el consumo, por el operador habitual, en el box, sin otros animales presentes.</td></tr>
+<tr><td class="k">Respuestas registradas</td><td>Latencia a la primera vocalización · nº de vocalizaciones en 60 s · nº de contactos físicos con la mano del operador · duración del contacto mantenido con el comedero · presencia o ausencia de inmovilidad superior a 3 s.</td></tr>
+<tr><td class="k">Diseño</td><td>Tres ensayos en tres días distintos, siempre a la misma hora respecto a la rutina de alimentación.</td></tr>
+<tr><td class="k">Fiabilidad</td><td>Segundo observador independiente y simultáneo en al menos el 30 % de los ensayos; se calcula y se registra el acuerdo.</td></tr>
+<tr><td class="k">Resultado</td><td>Un perfil de cinco medidas con su acuerdo, no un número. Se puede comparar con el mismo animal seis semanas después y con otros animales del centro.</td></tr>
+</tbody>
+</table>
+
+<p>El contenido clínico no se pierde: el profesional sigue leyendo tolerancia a
+la frustración en ese perfil. Lo que se gana es que la lectura ahora descansa
+sobre un dato que otro profesional puede verificar, que admite línea base y que
+permite demostrar el cambio.</p>
+
+<h3>9.2 El registro longitudinal, dimensionado para una protectora real</h3>
+
+<p>La observación repetida no requiere más personal si se diseña a la escala
+correcta: un registro de <strong>60 a 90 segundos por turno</strong>, con cuatro
+o cinco categorías marcables, en lugar de una prueba de una hora. Es más barato,
+produce más datos, resiste la rotación de personal —que es la verdadera
+diferencia operativa de una protectora frente a un hogar, más que el espacio— y
+hay precedente publicado de que la monitorización en box tras el ingreso detecta
+problemas de forma temprana<sup>22</sup>.</p>
+
+<p>Se señala una reserva honesta: no se ha evaluado todavía la carga de trabajo
+real que esto supone en un centro concreto. Es la primera cosa que habría que
+medir antes de fijar el diseño, y debería medirse con un centro colaborador, no
+estimarse.</p>
+
+<h3>9.3 El análisis funcional es viable en protectora: hay precedente</h3>
+
+<p>La objeción previsible es que el análisis funcional exige condiciones
+experimentales inviables en un refugio. La literatura disponible indica lo
+contrario, en cuatro pasos:</p>
+
+<table>
+<thead><tr><th style="width:30%">Evidencia</th><th>Qué demuestra</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:30%">Análisis funcional con tres animales de protectora<sup>24</sup></td>
+<td>Se identificó función en los tres casos —agresión en box y tracción de
+correa—: escape de otros animales, control múltiple y refuerzo automático. Es
+aplicable en el entorno real.</td></tr>
+<tr><td class="k">Análisis funcional y tratamiento operante de guarda de comida<sup>25</sup></td>
+<td>Precisamente la conducta que las pruebas de refugio no predicen (6.2) sí
+admite identificación funcional y tratamiento.</td></tr>
+<tr><td class="k">Análisis funcional implementado por los propios cuidadores<sup>28</sup></td>
+<td>El procedimiento puede ejecutarlo personal no especialista con guía
+estructurada. Es la condición necesaria para que funcione con personal
+rotativo.</td></tr>
+<tr><td class="k">Análisis funcional por ensayos<sup>26</sup></td>
+<td>Variante con condiciones insertadas en el entorno natural: coincidió con el
+análisis estándar en todos los sujetos, y sus autores señalan explícitamente su
+viabilidad para animales al cuidado de protectoras.</td></tr>
+</tbody>
+</table>
+
+<p>Se hace constar un límite real de esta propuesta: <strong>no se ha localizado
+literatura que aplique el análisis funcional a decisiones de
+adoptabilidad</strong>. Los cuatro trabajos citados tratan de intervención, no de
+elegibilidad. Lo que aquí se propone no tiene precedente directo, y debe
+plantearse como desarrollo a validar y no como práctica establecida.</p>
+
+<h3>9.4 El emparejamiento, reorientado</h3>
+
+<p>Dado que no hay validez predictiva demostrada para ningún sistema de
+emparejamiento, la salida no puede ser un índice de compatibilidad. Sí puede ser
+—y es más útil— esto: qué hace este animal hoy, qué va a necesitar del adoptante
+en las primeras semanas, y qué no se sabe. La evidencia sobre devoluciones apunta
+a que el desajuste de expectativas explica una parte considerable de los
+retornos<sup>31,32,33</sup>, y sobre ese desajuste sí se puede actuar.</p>
+
+<h3>9.5 Orden de trabajo propuesto</h3>
+
+<ol>
+<li>Operacionalizar los diez parámetros, conservando su contenido, según el
+modelo de 9.1. Es el trabajo más laborioso y el que condiciona todo lo demás.</li>
+<li>Fijar el protocolo temporal: cuándo se administra cada cosa respecto al
+ingreso.</li>
+<li>Establecer el procedimiento de acuerdo inter-observador y medirlo en un
+centro real.</li>
+<li>Definir la regla de deterioro longitudinal y su umbral.</li>
+<li>Incorporar la capa funcional y el plan de trabajo derivado.</li>
+<li>Reorientar la salida de emparejamiento.</li>
+<li>Mantener la capa interpretativa documentada y separada.</li>
+</ol>
+
+<h2>10. Qué se solicita</h2>
+
+<table>
+<thead><tr><th style="width:42%">Petición</th><th>Motivo</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:42%">Bibliografía de los sistemas motivacionales <em>como instrumento de evaluación</em>: fiabilidad entre observadores, validez, estudios de aplicación</td>
+<td>Es la petición principal. No se ha localizado en la búsqueda realizada, y es
+el punto que más modificaría la valoración de los apartados 4 y 8.2. Se formula
+como solicitud de material, no como conclusión.</td></tr>
+<tr><td class="k">Origen de los diez parámetros de la IDA</td>
+<td>Si proceden de derivación empírica, de una fuente publicada o de la práctica
+acumulada. Cambia cómo se documentan y cómo se defienden.</td></tr>
+<tr><td class="k">Cualquier dato de acuerdo entre evaluadores que exista, aunque sea informal</td>
+<td>Si existe, el apartado 5.3 se resuelve en gran medida.</td></tr>
+<tr><td class="k">Criterio de las ventanas de seguimiento post-adopción</td>
+<td>Para anclarlas o ajustarlas a la literatura sobre devoluciones.</td></tr>
+<tr><td class="k">Perfil formativo de los profesionales que van a operar el sistema, y en qué proporción</td>
+<td>Es la pregunta del apartado 7.4 y condiciona el diseño de las salidas. Si la
+mayoría tiene orientación conductual, la presentación por defecto debe ser
+funcional y medible; si es cognitivo-relacional, la lectura del caso pasa a
+primer plano. Y en los dos supuestos hay que resolver qué recibe el personal de
+protectora sin formación especializada, que es quien aplica el plan la mayoría
+de los días.</td></tr>
+<tr><td class="k">Un centro colaborador dispuesto a medir carga de trabajo</td>
+<td>Sin ese dato, la viabilidad de 9.2 es una estimación.</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<p><strong>Resumen en una línea.</strong> La propuesta contiene el esqueleto
+correcto de lo que hace falta —anclas descriptivas, no mediación de eventos
+críticos, sociabilidad desdoblada, observación repetida— y le faltan tres cosas
+que la evidencia señala como determinantes: unidad de medida con fiabilidad
+calculada, hipótesis de función que convierta la descripción en plan de trabajo,
+y un encuadre que no prometa predicción. Las incompatibilidades entre los dos
+enfoques son reales y están en el apartado 4, pero se resuelven separando capas
+y conservando el registro observable, no traduciendo términos. Y hay una razón
+añadida para resolverlo así y no de otro modo: en un sistema automatizado, la
+compatibilidad aparente del vocabulario deja de ser una comodidad y se convierte
+en el mecanismo por el que los dos marcos se funden en salidas que ninguna de
+las dos escuelas firmaría —apartado 7.</p>
+</div>
+
+<h2 class="pb">11. Bibliografía</h2>
+
+<div class="refs">
+
+<h4>Validez y límites de las evaluaciones conductuales en protectora</h4>
+<ol>
+<li>Patronek, G.J. &amp; Bradley, J. (2016). No better than flipping a coin:
+Reconsidering canine behavior evaluations in animal shelters.
+<span class="j">Journal of Veterinary Behavior</span> 15:66–77.</li>
+<li>Patronek, G.J., Bradley, J. &amp; Arps, E. (2019). What is the evidence for
+reliability and validity of behavior evaluations for shelter dogs? A prequel to
+"No better than flipping a coin." <span class="j">Journal of Veterinary
+Behavior</span> 31:43–58.</li>
+<li>Clay, L., Paterson, M.B.A., Bennett, P., Perry, G. &amp; Phillips, C.C.J.
+(2020). Do behaviour assessments in a shelter predict the behaviour of dogs
+post-adoption? <span class="j">Animals</span> 10(7):1225.
+doi:10.3390/ani10071225</li>
+<li>Paterson, M.B.A., Phillips, C.J.C., Clay, L., Perry, G., Rohlf, V. &amp;
+Bennett, P.C. (2020). In defense of canine behavioral assessments in shelters:
+Outlining their positive applications. <span class="j">Journal of Veterinary
+Behavior</span> 38:74–81.</li>
+<li>Mornement, K.M., Coleman, G.J., Toukhsati, S. &amp; Bennett, P.C. (2014).
+Development of the Behavioural Assessment for Re-homing K9's (B.A.R.K.)
+protocol. <span class="j">Applied Animal Behaviour Science</span> 151:75–83.</li>
+<li>Mornement, K., Coleman, G., Toukhsati, S. &amp; Bennett, P.C. (2015).
+Evaluation of the predictive validity of the B.A.R.K. protocol and owner
+satisfaction with adopted dogs. <span class="j">Applied Animal Behaviour
+Science</span> 167:35–42.</li>
+<li>Van der Borg, J.A.M., Netto, W.J. &amp; Planta, D.J.U. (1991). Behavioural
+testing of dogs in animal shelters to predict problem behaviour.
+<span class="j">Applied Animal Behaviour Science</span> 32:237–251.</li>
+<li>Van der Borg, J.A.M., Beerda, B., Ooms, M., de Souza, A.S., van Hagen, M.
+&amp; Kemp, B. (2010). Evaluation of behaviour testing for human directed
+aggression in dogs. <span class="j">Applied Animal Behaviour Science</span>
+128:78–90.</li>
+<li>Christensen, E., Scarlett, J., Campagna, M. &amp; Houpt, K.A. (2007).
+Aggressive behavior in adopted dogs that passed a temperament test.
+<span class="j">Applied Animal Behaviour Science</span> 106:85–95.</li>
+<li>Diederich, C. &amp; Giffroy, J.-M. (2006). Behavioural testing in dogs: a
+review of methodology in search for standardisation. <span class="j">Applied
+Animal Behaviour Science</span> 97:51–72.</li>
+<li>ASPCA. <span class="j">Position Statement on Shelter Dog Behavior
+Assessments.</span></li>
+</ol>
+
+<h4>Custodia de recursos: el caso mejor documentado</h4>
+<ol start="12">
+<li>Marder, A.R., Shabelansky, A., Patronek, G.J., Dowling-Guyer, S. &amp;
+D'Arpino, S.S. (2013). Food-related aggression in shelter dogs: a comparison of
+behavior identified by a behavior evaluation in the shelter and owner reports
+after adoption. <span class="j">Applied Animal Behaviour Science</span>
+148:150–156.</li>
+<li>Mohan-Gibbons, H., Weiss, E. &amp; Slater, M. (2012). Preliminary
+investigation of food guarding behavior in shelter dogs in the United States.
+<span class="j">Animals</span> 2:331–346.</li>
+<li>Mohan-Gibbons, H., Dolan, D.E., Reid, P., Slater, R.M., Mulligan, H. &amp;
+Weiss, E. (2018). The impact of excluding food guarding from a standardized
+behavioral canine assessment in animal shelters. <span class="j">Animals</span>
+8:27.</li>
+<li>Mohan-Gibbons, H. et al. (2020). Abilities of canine shelter behavioral
+evaluations and owner surrender profiles to predict resource guarding in
+adoptive homes. <span class="j">Animals</span> 10(9):1702.
+doi:10.3390/ani10091702</li>
+<li>Jacobs, J.A., Coe, J.B., Widowski, T.M., Pearl, D.L. &amp; Niel, L. (2018).
+Defining and clarifying the terms canine possessive aggression and resource
+guarding: a study of expert opinion. <span class="j">Frontiers in Veterinary
+Science</span> 5:115.</li>
+</ol>
+
+<h4>Estrés, bienestar y momento de la evaluación</h4>
+<ol start="16">
+<li>Breithaupt, A. &amp; Jacobs, J. (2026). Welfare under transient pressure:
+rethinking behavioral assessments and stress mitigation for shelter dogs.
+<span class="j">Animals</span> 16(18):2820. doi:10.3390/ani16182820</li>
+<li>Protopopova, A. (2016). Effects of sheltering on physiology, immune
+function, behavior, and the welfare of dogs. <span class="j">Physiology &amp;
+Behavior</span> 159:95–103.</li>
+<li>Polgár, Z., Blackwell, E.J. &amp; Rooney, N.J. (2019). Assessing the welfare
+of kennelled dogs: a review of animal-based measures. <span class="j">Applied
+Animal Behaviour Science</span> 213:1–13.</li>
+<li>Taylor, K.D. &amp; Mills, D.S. (2007). The effect of the kennel environment
+on canine welfare: a critical review of experimental studies.
+<span class="j">Animal Welfare</span> 16:435–447.</li>
+<li>Kis, A., Klausz, B., Persa, E., Miklósi, Á. &amp; Gácsi, M. (2014). Timing
+and presence of an attachment person affect sensitivity of aggression tests in
+shelter dogs. <span class="j">Veterinary Record</span> 174:196.</li>
+<li>Bennett, S.L., Weng, H.Y., Walker, S.L., Placer, M. &amp; Litster, A.
+(2015). Comparison of SAFER behavior assessment results in shelter dogs at
+intake and after a 3-day acclimation period. <span class="j">Journal of Applied
+Animal Welfare Science</span> 18:153–168.</li>
+<li>Clay, L., Paterson, M., Bennett, P., Perry, G. &amp; Phillips, C. (2019).
+Early recognition of behaviour problems in shelter dogs by monitoring them in
+their kennels after admission to a shelter. <span class="j">Animals</span>
+9:875.</li>
+<li>Shiverdecker, M.D., Schiml, P.A. &amp; Hennessy, M.B. (2013). Human
+interaction moderates plasma cortisol and behavioral responses of dogs to
+shelter housing. <span class="j">Physiology &amp; Behavior</span> 109:75–79.</li>
+</ol>
+
+<h4>Análisis funcional de la conducta</h4>
+<ol start="24">
+<li>Winslow, T., Payne, S.W. &amp; Massoudi, K.A. (2018). Functional analysis
+and treatment of problem behavior in 3 animal shelter dogs. <span class="j">
+Journal of Veterinary Behavior</span> 26:27–37.
+doi:10.1016/j.jveb.2018.04.004</li>
+<li>Mehrkam, L.R., Perez, B.C., Self, V.N., Vollmer, T.R. &amp; Dorey, N.R.
+(2020). Functional analysis and operant treatment of food guarding in a pet
+dog. <span class="j">Journal of Applied Behavior Analysis</span>
+53(4):2139–2150. doi:10.1002/jaba.720</li>
+<li>Salzer, A.R., Dozier, C.L., DiGennaro Reed, F.D. &amp; Reed, D.D. (2025).
+Functional analysis and treatment of problem behavior by domesticated canines.
+<span class="j">Journal of Applied Behavior Analysis</span> 58(1):198–212.
+doi:10.1002/jaba.2921</li>
+<li>Rotta, K. et al. (2023). Functional analyses of undesirable behavior by
+nonhumans: a concise review. <span class="j">Journal of Applied Behavior
+Analysis</span>. doi:10.1002/jaba.990</li>
+<li>Pfaller-Sadovsky, N. et al. (2019). Using principles from applied behaviour
+analysis to address an undesired behaviour: functional analysis and treatment of
+jumping up in companion dogs. <span class="j">Animals</span> 9(12):1091.</li>
+<li>Beavers, G.A., Iwata, B.A. &amp; Lerman, D.C. (2013). Thirty years of
+research on the functional analysis of problem behavior. <span class="j">Journal
+of Applied Behavior Analysis</span> 46(1):1–21.</li>
+<li>Cooper, J.O., Heron, T.E. &amp; Heward, W.L. <span class="j">Applied
+Behavior Analysis</span> (referencia de método: definiciones operativas,
+medición y acuerdo inter-observador).</li>
+</ol>
+
+<h4>Adopción, devolución y adoptante</h4>
+<ol start="31">
+<li>Patronek, G.J., Glickman, L.T., Beck, A.M., McCabe, G.P. &amp; Ecker, C.
+(1996). Risk factors for relinquishment of dogs to an animal shelter.
+<span class="j">JAVMA</span> 209:572–581.</li>
+<li>Wells, D.L. &amp; Hepper, P.G. (2000). Prevalence of behaviour problems
+reported by owners of dogs purchased from an animal rescue shelter.
+<span class="j">Applied Animal Behaviour Science</span> 69:55–65.</li>
+<li>Mondelli, F., Prato Previde, E., Verga, M., Levi, D., Magistrelli, S. &amp;
+Valsecchi, P. (2004). The bond that never developed: adoption and
+relinquishment of dogs in a rescue shelter. <span class="j">Journal of Applied
+Animal Welfare Science</span> 7:253–266.</li>
+<li>Protopopova, A., Gilmour, A.J., Weiss, R.H., Shen, J.Y. &amp; Wynne, C.D.L.
+(2012). The effects of social training and other factors on adoption success of
+shelter dogs. <span class="j">Applied Animal Behaviour Science</span>
+142:61–68.</li>
+<li>Marston, L., Bennett, P. &amp; Coleman, G. (2004). What happens to shelter
+dogs? An analysis of data for one year from three Australian shelters.
+<span class="j">Journal of Applied Animal Welfare Science</span> 7:27–47.</li>
+</ol>
+
+<h4>Marco interpretativo</h4>
+<ol start="36">
+<li>Bussolini, J., Buchanan, B. &amp; Chrulew, M. (eds.) (2018).
+<span class="j">The Philosophical Ethology of Roberto Marchesini.</span>
+Routledge.</li>
+</ol>
+
+</div>
+
+<footer>
+Informe técnico · 11 de noviembre de 2026 · Documento para discusión. Las
+referencias se aportan completas para que cada afirmación pueda verificarse en
+su fuente original.
+</footer>
+
+</body>
+</html>

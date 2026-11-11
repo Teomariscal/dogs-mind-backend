@@ -85,11 +85,28 @@ code{ font-family:"SF Mono",Menlo,Consolas,monospace; font-size:8.8pt;
   conclusiones son revisables y los puntos donde la evidencia es contestada se
   señalan como tales.<br>
   <b>Nota sobre las fuentes:</b> toda afirmación empírica va acompañada de su
-  referencia completa en el apartado 12, de modo que cada punto pueda
+  referencia completa en el apartado 13, de modo que cada punto pueda
   comprobarse en origen.
 </div>
 
 <h2>1. Objeto</h2>
+
+<p>Conviene empezar por lo que no es objeto de discusión. Los documentos
+recibidos constituyen un trabajo serio, de considerable calidad y de interés
+evidente: plantean una arquitectura coherente, resuelven bien varios problemas
+que el sector suele dejar sin resolver —el apartado 2 los detalla— y proceden de
+un conocimiento clínico que este informe no está en condiciones de mejorar ni
+pretende discutir.</p>
+
+<p>El objeto de este informe es otro y es más estrecho: <strong>evaluar su
+operatividad dentro de un sistema de inteligencia artificial</strong> —el de
+The Dogs' Mind o cualquier otro—. Un sistema de ese tipo no hereda experiencia
+ni criterio clínico: funciona con datos concretos, definidos y verificables, y
+todo aquello que no pueda recibir en esa forma, sencillamente no lo tiene. Buena
+parte de lo que sigue no son objeciones al contenido de la propuesta, sino a
+<em>qué parte de ese contenido puede automatizarse sin desvirtuarse</em>, que es
+una pregunta distinta y que no se plantea cuando el instrumento lo maneja una
+persona.</p>
 
 <p>La propuesta recibida plantea un sistema de tres capas —ficha de ingreso,
 Scheda IDA y ficha de adoptante con matriz de emparejamiento— más una línea de
@@ -1826,7 +1843,87 @@ atribuida y sin capacidad decisoria; y la traducción de vocabulario al final de
 proceso y nunca al principio</strong> —apartado 8.</p>
 </div>
 
-<h2 class="pb">12. Bibliografía</h2>
+<h2>12. Síntesis y recomendaciones</h2>
+
+<p>Este apartado reúne lo anterior en forma utilizable. Cada recomendación
+indica en qué se apoya —dato publicado, argumento de método o juicio de quien
+firma— y cuál sería el primer paso, para que puedan discutirse y acometerse por
+separado.</p>
+
+<h3>12.1 Recomendaciones</h3>
+
+<table>
+<thead><tr><th style="width:5%"></th><th style="width:40%">Recomendación</th><th style="width:22%">Se apoya en</th><th>Primer paso</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:5%">1</td><td style="width:40%"><strong>Un solo motor de análisis, conductual y medible.</strong> La lectura cognitivo-relacional se conserva íntegra y atribuida, y no decide. La traducción de vocabulario va al final, nunca al principio.</td><td style="width:22%">Argumento de método (ap. 8.1, 8.4) y ausencia de alternativa auditable</td><td>Decidirlo y dejarlo escrito antes de construir nada.</td></tr>
+<tr><td class="k">2</td><td><strong>Encuadre: observación estructurada y prescripción de condiciones.</strong> Nunca pronóstico de conducta futura.</td><td>Dato publicado (ap. 6.2, 6.3)</td><td>Reescribir los encabezados y las fórmulas de salida de los informes.</td></tr>
+<tr><td class="k">3</td><td><strong>Operacionalizar los diez parámetros</strong> conservando su contenido clínico, con unidad de medida.</td><td>Argumento de método (ap. 3, 5.1)</td><td>Tres parámetros piloto según el modelo del ap. 10.1, no los diez a la vez.</td></tr>
+<tr><td class="k">4</td><td><strong>Protocolo temporal fijo</strong> para cada instrumento, referido al día de ingreso.</td><td>Dato publicado (ap. 5.4)</td><td>Fijar la ventana de administración y escribirla en el procedimiento.</td></tr>
+<tr><td class="k">5</td><td><strong>No-Mediación como restricción estructural</strong> y eventos críticos como campo que ningún paso de generación pueda omitir.</td><td>Seguridad</td><td>Es lo primero que se implementa, antes que cualquier cálculo.</td></tr>
+<tr><td class="k">6</td><td><strong>Regla de deterioro longitudinal</strong> con umbral explícito y aviso automático.</td><td>Dato publicado (ap. 5.5)</td><td>Definir el umbral de caída y a quién avisa.</td></tr>
+<tr><td class="k">7</td><td><strong>Emparejamiento sobre magnitudes medidas</strong>, marcando qué componentes descansan en medida y cuáles en declaración.</td><td>Argumento de método, y ausencia de validez predictiva publicada para cualquier sistema de <em>matching</em></td><td>La tabla de requisito contra oferta del ap. 10.5.</td></tr>
+<tr><td class="k">8</td><td><strong>Clasificación de dificultad de la intervención.</strong> Es la aportación que hoy no existe en ningún instrumento revisado.</td><td>Argumento de método, apoyado en los trabajos de análisis funcional del ap. 10.3</td><td>Definir los tres componentes —historia, repertorio, contexto— y registrarlos.</td></tr>
+<tr><td class="k">9</td><td><strong>Tipología construida sobre descriptores morfométricos y segmentos de la secuencia motora.</strong> El tipo es derivado, nunca un dato de entrada.</td><td>Coppinger 1987 para la secuencia; morfometría medible</td><td>Documentar la composición de los tipos con el criterio aplicado, no sólo el resultado.</td></tr>
+<tr><td class="k">10</td><td><strong>Seguimiento post-adopción como cierre del circuito</strong>, no como cortesía.</td><td>Argumento de método (ap. 10.3)</td><td>Definir qué se pregunta en cada ventana y qué se hace con la respuesta.</td></tr>
+</tbody>
+</table>
+
+<h3>12.2 Lo que no se negocia</h3>
+
+<p>Cuatro restricciones. No son preferencias de diseño: son las que impiden que
+el sistema produzca un daño que no se pueda deshacer.</p>
+
+<ol>
+<li>No existe la salida «no adoptable». Existen condiciones pendientes de
+cumplir.</li>
+<li>Una predisposición de grupo puede ampliar el diagnóstico diferencial;
+<strong>nunca</strong> puede reducir la valoración de gravedad de un evento.</li>
+<li>Ninguna salida se formula como predicción de la conducta futura en el
+hogar.</li>
+<li>Los eventos críticos viven en campos estructurados, fuera del alcance de
+cualquier resumen automático.</li>
+</ol>
+
+<h3>12.3 Qué haría cambiar esta recomendación</h3>
+
+<p>Se enuncia por adelantado, porque un informe que no dice bajo qué condiciones
+se equivocaría no está afirmando gran cosa:</p>
+
+<table>
+<thead><tr><th style="width:46%">Si ocurre esto</th><th>Entonces</th></tr></thead>
+<tbody>
+<tr><td style="width:46%">El estudio de acuerdo del ap. 11.1 arroja concordancia alta entre evaluadores</td><td>Los apartados 5.1 y 5.3 quedan sin fundamento y deben corregirse, y con ellos buena parte del ap. 8.</td></tr>
+<tr><td>Aparece bibliografía de fiabilidad y validez de los sistemas motivacionales como instrumento de medida</td><td>La capa interpretativa puede ascender a capa de cálculo sin rehacer nada, porque el registro medible seguirá completo.</td></tr>
+<tr><td>Los datos de seguimiento muestran que la dificultad prevista no guarda relación con el tiempo real hasta criterio</td><td>La recomendación 8 se revisa o se retira.</td></tr>
+<tr><td>El acuerdo sobre asignación de tipología resulta bajo incluso entre evaluadores expertos</td><td>La recomendación 9 pierde su base y la tipología queda reducida a descriptor administrativo.</td></tr>
+</tbody>
+</table>
+
+<p>Dicho en positivo: esta propuesta está construida para poder ser refutada por
+sus propios datos. Es la única garantía que, honestamente, puede ofrecerse —y es
+precisamente la que no puede ofrecer un sistema construido sobre categorías que
+ninguna observación es capaz de contradecir.</p>
+
+<h3>12.4 Cierre</h3>
+
+<p>La propuesta recibida contiene una parte considerable de lo que hace falta: la
+estructura de tres capas, las anclas descriptivas, la no mediación de los eventos
+críticos, la sociabilidad desdoblada, la observación repetida y la línea de
+seguimiento. Lo que le falta son tres cosas concretas —unidad de medida con
+fiabilidad calculada, hipótesis de función que convierta la descripción en plan
+de trabajo, y un encuadre que no prometa predicción— y ninguna de las tres exige
+renunciar al marco con el que se concibió.</p>
+
+<p>El reparto del trabajo que de aquí se desprende es razonablemente claro. El
+conocimiento clínico sobre qué observar, qué tipologías existen y qué significa
+lo observado procede de quien lleva años haciéndolo. La arquitectura que
+garantiza que eso quede registrado de forma medible, auditable y corregible es la
+que este informe propone. Son aportaciones distintas y ninguna sustituye a la
+otra: un sistema bien construido sobre criterios clínicos pobres no sirve, y un
+criterio clínico excelente que no se puede registrar ni comprobar no sobrevive a
+su automatización.</p>
+
+<h2 class="pb">13. Bibliografía</h2>
 
 <div class="refs">
 

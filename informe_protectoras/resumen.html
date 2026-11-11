@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Resumen ejecutivo — Sistema de evaluación de adoptabilidad</title>
+<style>
+@page { size: A4; margin: 22mm 20mm 20mm 20mm; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body{
+  font-family: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  font-size: 10.4pt; line-height: 1.52; color:#1b1b1b; margin:0;
+  hyphens:auto; -webkit-hyphens:auto;
+}
+h1,h2,h3,h4{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:#14302a; }
+h1{ font-size:19pt; line-height:1.22; margin:0 0 2mm 0; letter-spacing:-.2px; }
+.sub{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:11.5pt;
+      color:#3d5a52; line-height:1.35; margin:0 0 6mm 0; font-weight:400; }
+h2{ font-size:12.6pt; margin:9mm 0 2.5mm 0; padding-bottom:1.6mm;
+    border-bottom:.6pt solid #c6d4cf; page-break-after:avoid; }
+h3{ font-size:10.8pt; margin:6mm 0 1.6mm 0; page-break-after:avoid; }
+h4{ font-size:10pt; margin:4.5mm 0 1.2mm 0; color:#2a4a42; page-break-after:avoid;}
+p{ margin:0 0 2.6mm 0; text-align:justify; }
+ul,ol{ margin:0 0 2.8mm 0; padding-left:5.5mm; }
+li{ margin-bottom:1.3mm; text-align:justify; }
+
+.cover{ border-top:2.2pt solid #14302a; padding-top:5mm; margin-bottom:4mm; }
+.meta{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:8.6pt;
+       color:#5d6b66; line-height:1.6; margin-bottom:7mm; }
+.meta b{ color:#30453f; font-weight:600; }
+
+table{ border-collapse:collapse; width:100%; margin:2.5mm 0 4mm 0;
+       font-size:9.1pt; }
+/* Las tablas largas pueden partirse entre paginas: la cabecera se repite y
+   ninguna fila se corta por la mitad. Prohibir el corte dejaba paginas casi
+   en blanco cuando una tabla no cabia en el hueco restante. */
+thead{ display:table-header-group; }
+tr{ page-break-inside:avoid; }
+th,td{ border:.5pt solid #ccd8d4; padding:1.7mm 2.2mm; vertical-align:top;
+       text-align:left; line-height:1.4; }
+th{ background:#eef3f1; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:8.5pt; font-weight:600; color:#1d3b34; text-transform:uppercase;
+    letter-spacing:.3px; }
+tbody tr:nth-child(even) td{ background:#fafbfb; }
+td.k{ font-weight:600; color:#1d3b34; width:26%; }
+.yes{ color:#1d6a4f; font-weight:600; }
+.no{ color:#9a2f1f; font-weight:600; }
+.part{ color:#8a6a10; font-weight:600; }
+
+blockquote{ margin:2.5mm 0 3mm 0; padding:2.4mm 4mm; background:#f4f7f6;
+            border-left:2pt solid #6f9389; font-size:9.6pt; }
+blockquote p{ margin:0; }
+
+.note{ font-size:9.1pt; background:#fbf9f2; border:.5pt solid #e0d6b8;
+       padding:2.6mm 3.4mm; margin:3mm 0; }
+.note p{ margin:0 0 1.6mm 0; } .note p:last-child{ margin:0; }
+
+.refs{ font-size:8.8pt; line-height:1.42; }
+.refs ol{ padding-left:6mm; } .refs li{ margin-bottom:1.5mm; }
+.refs .j{ font-style:italic; }
+
+footer{ margin-top:9mm; padding-top:2.5mm; border-top:.5pt solid #c6d4cf;
+        font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+        font-size:8pt; color:#6b7975; }
+.pb{ page-break-before:always; }
+.tight{ margin-bottom:1mm; }
+code{ font-family:"SF Mono",Menlo,Consolas,monospace; font-size:8.8pt;
+      background:#f1f4f3; padding:.3mm 1mm; border-radius:2px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Sistema de evaluación de adoptabilidad para protectoras</h1>
+  <p class="sub">Resumen ejecutivo del informe técnico</p>
+</div>
+
+<div class="meta">
+  <b>Fecha:</b> 11 de noviembre de 2026<br>
+  <b>Documentos valorados:</b> Propuesta arquitectónica · Scheda d'Ingresso ·
+  Scheda IDA · Scheda Adottante y matriz de matching (14 folios)<br>
+  <b>Este documento</b> resume el informe técnico completo. Cada punto remite a
+  su apartado, donde está el desarrollo y las fuentes.
+</div>
+
+<h2>1. Objeto</h2>
+
+<p>Los documentos recibidos son un trabajo serio, de considerable calidad y de
+interés evidente, y proceden de un conocimiento clínico que este informe no
+pretende discutir. El objeto es más estrecho: <strong>evaluar su operatividad
+dentro de un sistema de inteligencia artificial</strong>, que no hereda
+experiencia ni criterio y funciona con datos concretos y verificables. La
+mayoría de lo que sigue no son objeciones al contenido de la propuesta, sino a
+qué parte de ese contenido puede automatizarse sin desvirtuarse.</p>
+
+<h2>2. Lo que la propuesta resuelve bien</h2>
+
+<table>
+<thead><tr><th style="width:34%">Decisión</th><th>Por qué cuenta</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:34%">Regla de No-Mediación</td><td>Que un evento crítico no se promedie con el resto es la decisión más importante del documento. El argumento es aritmético: promediar una mordedura con ocho parámetros favorables la hace desaparecer.</td></tr>
+<tr><td class="k">Anclas descriptivas por nivel</td><td>El evaluador elige una frase observable en lugar de puntuar por impresión. Es la base correcta sobre la que construir una definición operativa.</td></tr>
+<tr><td class="k">Sociabilidad desdoblada</td><td>Agregarla produciría una puntuación que no corresponde a ninguna situación real.</td></tr>
+<tr><td class="k">Observación repetida y en varios contextos</td><td>Coincide con lo que reclama la literatura más reciente.</td></tr>
+<tr><td class="k">Ficha de ingreso</td><td>La evidencia no establece que el historial del entregante prediga bien, pero sí que la prueba administrada en el refugio <em>no resulta superior a él</em>, costando mucho más. Merece más peso del que la propuesta le da.</td></tr>
+</tbody>
+</table>
+
+<h2>3. La cuestión central</h2>
+
+<blockquote>
+<p><strong>El motor del análisis es uno solo. La traducción a otro vocabulario,
+si hace falta, es una operación posterior y terminal, nunca un paso previo.</strong></p>
+</blockquote>
+
+<p>La cuestión terminológica no es el problema: traducir una salida ya calculada
+no altera el cálculo. Lo que no admite discusión es la dirección, y el motivo es
+de información:</p>
+
+<table>
+<thead><tr><th style="width:38%">Dirección</th><th>Qué ocurre con la información</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:38%">Medir y después interpretar</td><td><span class="yes">Reversible.</span> El registro se conserva; cualquier profesional puede releerlo con sus categorías y discrepar.</td></tr>
+<tr><td class="k">Interpretar y después medir</td><td><span class="no">Irreversible.</span> De una lectura interpretativa no se recupera la frecuencia, la latencia ni el antecedente: esa información nunca llegó a existir.</td></tr>
+</tbody>
+</table>
+
+<p>Por eso el modelo inverso queda descartado: el material que llegaría al motor
+sería heterogéneo entre evaluadores y no verificable. <em>(Apartado 8.1.)</em></p>
+
+<h2>4. Por qué el motor debe ser conductual</h2>
+
+<p>No porque prediga mejor la adoptabilidad —no hay evidencia de que ningún
+enfoque lo haga—, sino por tres razones específicas del medio:</p>
+
+<ol>
+<li><strong>Es auditable.</strong> Con medidas operativas el sistema lleva encima
+su refutación: la conducta bajó o no bajó, el criterio se alcanzó o no. Una
+hipótesis equivocada aflora sola en semanas. Con constructos no existe ningún
+mecanismo por el que su error pueda hacerse visible. <em>(Ap. 8.4.)</em></li>
+<li><strong>Lo que no se automatiza es el criterio.</strong> Buena parte de lo
+que sostiene un análisis cognitivo-relacional es la experiencia de quien lo hace,
+y eso no se transfiere. Un modelo de lenguaje al que se le pide atribuir
+intención no infiere nada: produce <em>la forma lingüística</em> de una
+atribución, indistinguible en apariencia de la de un profesional, sin el juicio
+clínico que la justificaba — y nada en el sistema puede notar la diferencia.
+<em>(Ap. 8.5.)</em></li>
+<li><strong>Una integración mixta se avería de cuatro formas,</strong> todas
+silenciosas: fusión de marcos, deriva terminológica, pérdida de trazabilidad y
+falso acuerdo. Ninguna emite aviso: el resultado es siempre un texto correcto en
+su forma. <em>(Ap. 7.2.)</em></li>
+</ol>
+
+<p>Conviene subrayar que esto <strong>no descalifica el enfoque
+cognitivo-relacional</strong>: lo sitúa. Es plenamente válido como lectura
+profesional; lo que no puede es sostener el motor.</p>
+
+<h2>5. Qué dice la evidencia</h2>
+
+<p>El estado de la cuestión no es favorable ni desfavorable en bloque: es
+específico por dimensión. Sobre 123 animales, con encuesta a los adoptantes al
+mes de la adopción:</p>
+
+<table>
+<thead><tr><th style="width:54%">Dimensión evaluada en el refugio</th><th>¿Predijo la conducta en el hogar?</th></tr></thead>
+<tbody>
+<tr><td style="width:54%">Sociabilidad, miedo, ansiedad</td><td><span class="yes">Sí, significativo</span></td></tr>
+<tr><td>Agresión, custodia de recursos, conducta de separación</td><td><span class="no">No</span></td></tr>
+<tr><td>Las otras trece conductas registradas</td><td><span class="no">No</span></td></tr>
+</tbody>
+</table>
+
+<p>Tres precisiones que el informe desarrolla. La validez para la agresión
+<strong>no es medible</strong> con los diseños disponibles, porque los animales
+que la muestran no se realojan. El trabajo más citado en contra de estas
+evaluaciones es un modelo estadístico, no un estudio empírico, y su título
+exagera lo que el propio modelo calcula. Y la revisión más reciente, de
+septiembre de 2026, concluye que las evaluaciones persiguen predecir la conducta
+futura <em>sin apenas evidencia de éxito</em>, y que lo que haría falta son
+instrumentos que midan la <strong>capacidad de afrontamiento</strong> presente
+para guiar la intervención. <em>(Apartado 6.)</em></p>
+
+<h2>6. La arquitectura propuesta</h2>
+
+<p>Cuatro capas con una regla de circulación entre ellas. Es lo que permite que
+ambos enfoques convivan sin mezclarse:</p>
+
+<table>
+<thead><tr><th style="width:8%">Capa</th><th style="width:28%">Contenido</th><th>Regla</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:8%">1</td><td class="k" style="width:28%">Registro observable común</td><td>Conducta operacionalizada con unidad de medida, más la historia del entregante en episodios concretos. Es la capa que ambos marcos suscriben, y se conserva íntegra.</td></tr>
+<tr><td class="k">2</td><td class="k">Análisis funcional</td><td>Hipótesis de función, plan derivado de ella y criterio de cierre fijado de antemano. Se alimenta sólo de la capa 1.</td></tr>
+<tr><td class="k">3</td><td class="k">Lectura interpretativa</td><td>El lugar del mapa de sistemas motivacionales y de la lectura del caso. Se conserva, se firma y se discute. No entra en ningún cálculo.</td></tr>
+<tr><td class="k">4</td><td class="k">Decisión y emparejamiento</td><td>Lee las capas 1 y 2 y los eventos críticos. Nunca la 3. Su salida son condiciones y necesidades, no un pronóstico.</td></tr>
+</tbody>
+</table>
+
+<p><strong>Dato común, presentación diferenciada; nunca dato diferenciado.</strong>
+Un único registro auditable y varias presentaciones según quién lo lea. Lo que se
+separa es la lectura, no la realidad registrada.</p>
+
+<h2>7. Recomendaciones</h2>
+
+<table>
+<thead><tr><th style="width:4%"></th><th style="width:52%">Recomendación</th><th>Se apoya en</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:4%">1</td><td style="width:52%">Un solo motor, conductual y medible. La lectura cognitivo-relacional se conserva íntegra, atribuida, y no decide.</td><td>Método</td></tr>
+<tr><td class="k">2</td><td>Encuadre de observación y prescripción de condiciones, nunca de pronóstico.</td><td>Dato publicado</td></tr>
+<tr><td class="k">3</td><td>Operacionalizar los diez parámetros conservando su contenido clínico.</td><td>Método</td></tr>
+<tr><td class="k">4</td><td>Protocolo temporal fijo referido al día de ingreso.</td><td>Dato publicado</td></tr>
+<tr><td class="k">5</td><td>No-Mediación como restricción estructural, no como recomendación escrita.</td><td><strong>Seguridad</strong></td></tr>
+<tr><td class="k">6</td><td>Regla de deterioro longitudinal con umbral y aviso.</td><td>Dato publicado</td></tr>
+<tr><td class="k">7</td><td>Emparejamiento sobre magnitudes medidas, marcando qué descansa en medida y qué en declaración.</td><td>Método</td></tr>
+<tr><td class="k">8</td><td>Clasificación de dificultad de la intervención: lo que hoy no existe en ningún instrumento revisado.</td><td>Método</td></tr>
+<tr><td class="k">9</td><td>Tipología sobre descriptores morfométricos y segmentos de la secuencia motora. El tipo es derivado, nunca un dato de entrada.</td><td>Coppinger 1987</td></tr>
+<tr><td class="k">10</td><td>Seguimiento post-adopción como cierre del circuito, no como cortesía.</td><td>Método</td></tr>
+</tbody>
+</table>
+
+<h3>Lo que no se negocia</h3>
+<ol>
+<li>No existe la salida «no adoptable». Existen condiciones pendientes.</li>
+<li>Una predisposición de grupo amplía el diagnóstico diferencial; <strong>nunca</strong> reduce la gravedad de un evento.</li>
+<li>Ninguna salida se formula como predicción de la conducta futura en el hogar.</li>
+<li>Los eventos críticos viven en campos estructurados, fuera del alcance de cualquier resumen automático.</li>
+</ol>
+
+<h2>8. Qué se solicita</h2>
+
+<p>Una comprobación, y cuatro materiales.</p>
+
+<div class="note">
+<p><strong>La comprobación.</strong> La objeción de la que depende buena parte
+del informe —que puntuar constructos produce divergencias notables entre
+evaluadores— está formulada como argumento de método, no como medición, y sería
+incoherente exigir fuentes y sostenerla sin una. Se puede zanjar en pocos días:
+diez animales, dos evaluadores, las mismas sesiones, puntuación independiente y
+simultánea, acuerdo calculado ítem por ítem, incluida la asignación de
+tipología.</p>
+<p>Y se dice por adelantado qué resultado refutaría el informe: <strong>si el
+acuerdo es alto, los apartados 5.1 y 5.3 quedan sin fundamento y deben
+corregirse</strong>. Dos condiciones: el registro conductual se somete a la misma
+prueba, y el criterio se fija antes de mirar los datos. Salga lo que salga, la
+protectora obtiene el coeficiente que hoy le falta al Índice de Confianza.</p>
+</div>
+
+<table>
+<thead><tr><th style="width:46%">Material</th><th>Motivo</th></tr></thead>
+<tbody>
+<tr><td class="k" style="width:46%">Bibliografía de los sistemas motivacionales <em>como instrumento de evaluación</em>: fiabilidad, validez, estudios de aplicación</td><td>Es la petición principal. No se ha localizado en la búsqueda realizada y es el punto que más modificaría el informe.</td></tr>
+<tr><td class="k">Origen de los diez parámetros de la IDA</td><td>Cambia cómo se documentan y cómo se defienden.</td></tr>
+<tr><td class="k">Cualquier dato de acuerdo entre evaluadores que exista</td><td>Si existe, resuelve buena parte de lo anterior.</td></tr>
+<tr><td class="k">Perfil formativo de quienes van a operar el sistema</td><td>Condiciona el diseño de las salidas.</td></tr>
+</tbody>
+</table>
+
+<h2>9. Cierre</h2>
+
+<p>La propuesta recibida contiene una parte considerable de lo que hace falta.
+Lo que le falta son tres cosas concretas —unidad de medida con fiabilidad
+calculada, hipótesis de función que convierta la descripción en plan de trabajo,
+y un encuadre que no prometa predicción— y ninguna de las tres exige renunciar
+al marco con el que se concibió.</p>
+
+<p>El reparto del trabajo es claro: el conocimiento clínico sobre qué observar y
+qué significa lo observado procede de quien lleva años haciéndolo; la
+arquitectura que garantiza que quede registrado de forma medible, auditable y
+corregible es lo que este informe propone. Ninguna de las dos sustituye a la
+otra. Un sistema bien construido sobre criterios clínicos pobres no sirve, y un
+criterio clínico excelente que no se puede registrar ni comprobar no sobrevive a
+su automatización.</p>
+
+<footer>
+Resumen ejecutivo · 11 de noviembre de 2026 · El informe técnico completo
+—38 páginas, 52 referencias— desarrolla cada punto y aporta las fuentes.
+</footer>
+
+</body>
+</html>

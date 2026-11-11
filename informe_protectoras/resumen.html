@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <title>Resumen ejecutivo — Sistema de evaluación de adoptabilidad</title>
 <style>
-@page { size: A4; margin: 22mm 20mm 20mm 20mm; }
+@page { size: A4; margin: 17mm 17mm 16mm 17mm; }
 
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body{
   font-family: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  font-size: 10.4pt; line-height: 1.52; color:#1b1b1b; margin:0;
+  font-size: 9.8pt; line-height: 1.42; color:#1b1b1b; margin:0;
   hyphens:auto; -webkit-hyphens:auto;
 }
 h1,h2,h3,h4{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:#14302a; }
 h1{ font-size:19pt; line-height:1.22; margin:0 0 2mm 0; letter-spacing:-.2px; }
 .sub{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:11.5pt;
       color:#3d5a52; line-height:1.35; margin:0 0 6mm 0; font-weight:400; }
-h2{ font-size:12.6pt; margin:9mm 0 2.5mm 0; padding-bottom:1.6mm;
+h2{ font-size:11.8pt; margin:7mm 0 2.2mm 0; padding-bottom:1.6mm;
     border-bottom:.6pt solid #c6d4cf; page-break-after:avoid; }
-h3{ font-size:10.8pt; margin:6mm 0 1.6mm 0; page-break-after:avoid; }
-h4{ font-size:10pt; margin:4.5mm 0 1.2mm 0; color:#2a4a42; page-break-after:avoid;}
-p{ margin:0 0 2.6mm 0; text-align:justify; }
-ul,ol{ margin:0 0 2.8mm 0; padding-left:5.5mm; }
-li{ margin-bottom:1.3mm; text-align:justify; }
+h3{ font-size:10.2pt; margin:4.6mm 0 1.4mm 0; page-break-after:avoid; }
+h4{ font-size:9.6pt; margin:3.6mm 0 1mm 0; color:#2a4a42; page-break-after:avoid;}
+p{ margin:0 0 2.1mm 0; text-align:justify; }
+ul,ol{ margin:0 0 2.2mm 0; padding-left:5.5mm; }
+li{ margin-bottom:1mm; text-align:justify; }
 
 .cover{ border-top:2.2pt solid #14302a; padding-top:5mm; margin-bottom:4mm; }
 .meta{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:8.6pt;
@@ -30,13 +30,13 @@ li{ margin-bottom:1.3mm; text-align:justify; }
 .meta b{ color:#30453f; font-weight:600; }
 
 table{ border-collapse:collapse; width:100%; margin:2.5mm 0 4mm 0;
-       font-size:9.1pt; }
+       font-size:8.6pt; }
 /* Las tablas largas pueden partirse entre paginas: la cabecera se repite y
    ninguna fila se corta por la mitad. Prohibir el corte dejaba paginas casi
    en blanco cuando una tabla no cabia en el hueco restante. */
 thead{ display:table-header-group; }
 tr{ page-break-inside:avoid; }
-th,td{ border:.5pt solid #ccd8d4; padding:1.7mm 2.2mm; vertical-align:top;
+th,td{ border:.5pt solid #ccd8d4; padding:1.3mm 1.9mm; vertical-align:top;
        text-align:left; line-height:1.4; }
 th{ background:#eef3f1; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
     font-size:8.5pt; font-weight:600; color:#1d3b34; text-transform:uppercase;
@@ -55,7 +55,9 @@ blockquote p{ margin:0; }
        padding:2.6mm 3.4mm; margin:3mm 0; }
 .note p{ margin:0 0 1.6mm 0; } .note p:last-child{ margin:0; }
 
-.refs{ font-size:8.8pt; line-height:1.42; }
+.refs{ font-size:8.3pt; line-height:1.36; }
+.refs ol, .refs h4{ column-span:none; }
+.refs-cols{ column-count:2; column-gap:7mm; }
 .refs ol{ padding-left:6mm; } .refs li{ margin-bottom:1.5mm; }
 .refs .j{ font-style:italic; }
 

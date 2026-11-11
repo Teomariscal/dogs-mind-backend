@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <title>Informe técnico — Sistema de evaluación de adoptabilidad en protectoras</title>
 <style>
-@page { size: A4; margin: 22mm 20mm 20mm 20mm; }
+@page { size: A4; margin: 17mm 17mm 16mm 17mm; }
 
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body{
   font-family: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  font-size: 10.4pt; line-height: 1.52; color:#1b1b1b; margin:0;
+  font-size: 9.8pt; line-height: 1.42; color:#1b1b1b; margin:0;
   hyphens:auto; -webkit-hyphens:auto;
 }
 h1,h2,h3,h4{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:#14302a; }
 h1{ font-size:19pt; line-height:1.22; margin:0 0 2mm 0; letter-spacing:-.2px; }
 .sub{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:11.5pt;
       color:#3d5a52; line-height:1.35; margin:0 0 6mm 0; font-weight:400; }
-h2{ font-size:12.6pt; margin:9mm 0 2.5mm 0; padding-bottom:1.6mm;
+h2{ font-size:11.8pt; margin:7mm 0 2.2mm 0; padding-bottom:1.6mm;
     border-bottom:.6pt solid #c6d4cf; page-break-after:avoid; }
-h3{ font-size:10.8pt; margin:6mm 0 1.6mm 0; page-break-after:avoid; }
-h4{ font-size:10pt; margin:4.5mm 0 1.2mm 0; color:#2a4a42; page-break-after:avoid;}
-p{ margin:0 0 2.6mm 0; text-align:justify; }
-ul,ol{ margin:0 0 2.8mm 0; padding-left:5.5mm; }
-li{ margin-bottom:1.3mm; text-align:justify; }
+h3{ font-size:10.2pt; margin:4.6mm 0 1.4mm 0; page-break-after:avoid; }
+h4{ font-size:9.6pt; margin:3.6mm 0 1mm 0; color:#2a4a42; page-break-after:avoid;}
+p{ margin:0 0 2.1mm 0; text-align:justify; }
+ul,ol{ margin:0 0 2.2mm 0; padding-left:5.5mm; }
+li{ margin-bottom:1mm; text-align:justify; }
 
 .cover{ border-top:2.2pt solid #14302a; padding-top:5mm; margin-bottom:4mm; }
 .meta{ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:8.6pt;
@@ -30,13 +30,13 @@ li{ margin-bottom:1.3mm; text-align:justify; }
 .meta b{ color:#30453f; font-weight:600; }
 
 table{ border-collapse:collapse; width:100%; margin:2.5mm 0 4mm 0;
-       font-size:9.1pt; }
+       font-size:8.6pt; }
 /* Las tablas largas pueden partirse entre paginas: la cabecera se repite y
    ninguna fila se corta por la mitad. Prohibir el corte dejaba paginas casi
    en blanco cuando una tabla no cabia en el hueco restante. */
 thead{ display:table-header-group; }
 tr{ page-break-inside:avoid; }
-th,td{ border:.5pt solid #ccd8d4; padding:1.7mm 2.2mm; vertical-align:top;
+th,td{ border:.5pt solid #ccd8d4; padding:1.3mm 1.9mm; vertical-align:top;
        text-align:left; line-height:1.4; }
 th{ background:#eef3f1; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
     font-size:8.5pt; font-weight:600; color:#1d3b34; text-transform:uppercase;
@@ -55,7 +55,9 @@ blockquote p{ margin:0; }
        padding:2.6mm 3.4mm; margin:3mm 0; }
 .note p{ margin:0 0 1.6mm 0; } .note p:last-child{ margin:0; }
 
-.refs{ font-size:8.8pt; line-height:1.42; }
+.refs{ font-size:8.3pt; line-height:1.36; }
+.refs ol, .refs h4{ column-span:none; }
+.refs-cols{ column-count:2; column-gap:7mm; }
 .refs ol{ padding-left:6mm; } .refs li{ margin-bottom:1.5mm; }
 .refs .j{ font-style:italic; }
 
@@ -180,7 +182,7 @@ que no corresponde a ninguna situación real, porque un animal puede comportarse
 de forma opuesta en cada una. No se afirma, porque no se ha comprobado, que cada
 una tenga predictores distintos.<em>)</em></td></tr>
 <tr><td class="k">Observación en varios contextos y de forma repetida</td>
-<td>Acertado, y coincide con lo que reclama la literatura reciente<sup>16,22</sup>.
+<td>Acertado, y coincide con lo que reclama la literatura reciente<sup>17,23</sup>.
 Lo que falta no es el criterio, es el instrumento que lo haga medible
 —apartado 5.3.</td></tr>
 </tbody>
@@ -397,9 +399,9 @@ informar, y un indicador que se ignora ya no protege de nada.</p>
 <p>La propuesta no fija cuándo se administra la IDA. La literatura indica que esa
 decisión altera el resultado de forma sustantiva: los animales mostraron
 <strong>más agresión evaluados dos semanas después del ingreso que en las
-primeras 24–48 horas</strong><sup>20</sup>, y la misma prueba administrada al
+primeras 24–48 horas</strong><sup>21</sup>, y la misma prueba administrada al
 ingreso y tras tres días de aclimatación arroja resultados
-distintos<sup>21</sup>.</p>
+distintos<sup>22</sup>.</p>
 
 <p>El mecanismo está documentado y es contraintuitivo: el estrés agudo de los
 primeros días puede empujar al animal a inhibición, evitación o apaciguamiento en
@@ -416,7 +418,7 @@ urgencia clínica y de bienestar aunque 2 siga figurando como aceptable. Y
 <em>burnout da canile / sovraccarico</em> aparece como opción marcable del estado
 emocional, sin ningún mecanismo que la vigile ni que se active con ella. Siendo
 el deterioro asociado a la estancia prolongada uno de los problemas mejor
-documentados del sector<sup>16,18,19</sup>, es la omisión más llamativa del
+documentados del sector<sup>17,19,20</sup>, es la omisión más llamativa del
 diseño.</p>
 
 <h3>5.6 La No-Mediación debe ser una restricción estructural</h3>
@@ -539,7 +541,7 @@ los dos son graves.</p>
 
 <h3>6.3 Hacia dónde se está moviendo el estado de la cuestión</h3>
 
-<p>La revisión más reciente disponible<sup>16</sup>, publicada en septiembre de
+<p>La revisión más reciente disponible<sup>17</sup>, publicada en septiembre de
 2026, formula tres conclusiones que resultan directamente aplicables a esta
 propuesta:</p>
 
@@ -559,7 +561,7 @@ existe no es una predicción mejor, es una <strong>medida del presente que guíe
 la intervención</strong>. Ahí es donde esta propuesta puede aportar algo
 original, y es la dirección que se plantea a continuación.</p>
 
-<h2 class="pb">7. Dificultades técnicas de una integración mixta en un sistema automatizado</h2>
+<h2>7. Dificultades técnicas de una integración mixta en un sistema automatizado</h2>
 
 <p>Este apartado es necesario porque el sistema no va a vivir en papel: va a
 funcionar dentro de una aplicación con inteligencia artificial y recuperación de
@@ -795,9 +797,9 @@ del apartado 7.2.</li>
 
 <p>La comparación se hace entre los dos cuerpos de referencia efectivos: el
 enfoque cognitivo-zooantropológico de Marchesini, que es el que sostiene la
-sección 4.2 de la propuesta<sup>37</sup>, y la modificación de conducta y el
+sección 4.2 de la propuesta<sup>38</sup>, y la modificación de conducta y el
 análisis aplicado de la conducta en su formulación de manual —Miltenberger,
-Cooper, Heron y Heward<sup>30,38</sup>.</p>
+Cooper, Heron y Heward<sup>31,39</sup>.</p>
 
 <table>
 <thead><tr><th style="width:9%"></th><th style="width:45%">Enfoque cognitivo-zooantropológico</th><th>Análisis aplicado de la conducta</th></tr></thead>
@@ -1172,7 +1174,7 @@ apartado 2, y modifica tres ejes y la arquitectura interna.</p>
 <td>Describir el presente, medir capacidad de afrontamiento y
 <strong>prescribir condiciones</strong></td>
 <td>Es la única pretensión que la evidencia sostiene, y es el hueco que la
-revisión de 2026 identifica como no cubierto<sup>16</sup>. Renunciar al
+revisión de 2026 identifica como no cubierto<sup>17</sup>. Renunciar al
 pronóstico no es renunciar a predecir: es cambiar la predicción disposicional,
 que nadie sostiene, por la condicional, que sí se sostiene —apartado 10.3.</td></tr>
 <tr><td class="k">Puntuar constructos</td>
@@ -1180,8 +1182,8 @@ que nadie sostiene, por la condicional, que sí se sostiene —apartado 10.3.</t
 <td>Es lo que permite intervenir y lo que permite demostrar mejora.</td></tr>
 <tr><td class="k">Prueba puntual</td>
 <td>Observación longitudinal integrada en la rutina</td>
-<td>El momento de la prueba altera el resultado<sup>20,21</sup>; la observación
-repetida en la rutina lo estabiliza y detecta antes los problemas<sup>22</sup>.</td></tr>
+<td>El momento de la prueba altera el resultado<sup>21,22</sup>; la observación
+repetida en la rutina lo estabiliza y detecta antes los problemas<sup>23</sup>.</td></tr>
 </tbody>
 </table>
 
@@ -1269,7 +1271,7 @@ o cinco categorías marcables, en lugar de una prueba de una hora. Es más barat
 produce más datos, resiste la rotación de personal —que es la verdadera
 diferencia operativa de una protectora frente a un hogar, más que el espacio— y
 hay precedente publicado de que la monitorización en box tras el ingreso detecta
-problemas de forma temprana<sup>22</sup>.</p>
+problemas de forma temprana<sup>23</sup>.</p>
 
 <p>Se señala una reserva honesta: no se ha evaluado todavía la carga de trabajo
 real que esto supone en un centro concreto. Es la primera cosa que habría que
@@ -1285,18 +1287,18 @@ contrario, en cuatro pasos:</p>
 <table>
 <thead><tr><th style="width:30%">Evidencia</th><th>Qué demuestra</th></tr></thead>
 <tbody>
-<tr><td class="k" style="width:30%">Análisis funcional con tres animales de protectora<sup>24</sup></td>
+<tr><td class="k" style="width:30%">Análisis funcional con tres animales de protectora<sup>25</sup></td>
 <td>Se identificó función en los tres casos —agresión en box y tracción de
 correa—: escape de otros animales, control múltiple y refuerzo automático. Es
 aplicable en el entorno real.</td></tr>
-<tr><td class="k">Análisis funcional y tratamiento operante de guarda de comida<sup>25</sup></td>
+<tr><td class="k">Análisis funcional y tratamiento operante de guarda de comida<sup>26</sup></td>
 <td>Precisamente la conducta que las pruebas de refugio no predicen (6.2) sí
 admite identificación funcional y tratamiento.</td></tr>
-<tr><td class="k">Análisis funcional implementado por los propios cuidadores<sup>28</sup></td>
+<tr><td class="k">Análisis funcional implementado por los propios cuidadores<sup>29</sup></td>
 <td>El procedimiento puede ejecutarlo personal no especialista con guía
 estructurada. Es la condición necesaria para que funcione con personal
 rotativo.</td></tr>
-<tr><td class="k">Análisis funcional por ensayos<sup>26</sup></td>
+<tr><td class="k">Análisis funcional por ensayos<sup>27</sup></td>
 <td>Variante con condiciones insertadas en el entorno natural: coincidió con el
 análisis estándar en todos los sujetos, y sus autores señalan explícitamente su
 viabilidad para animales al cuidado de protectoras.</td></tr>
@@ -1322,7 +1324,7 @@ dice que las pruebas al uso no predicen.</p>
 <p>Y hay un argumento positivo que conviene no dejar implícito. El análisis
 funcional <strong>no es específico de una especie ni de una conducta</strong>: es
 un método para identificar las variables que mantienen una respuesta, y está
-demostrado en topografías y especies muy distintas<sup>24,25,26,27,29</sup>.
+demostrado en topografías y especies muy distintas<sup>25,26,27,28,30</sup>.
 Aplicarlo al contexto de protectora no exige una teoría nueva; exige el trabajo
 de operacionalización del apartado 10.1 y la comprobación empírica que
 corresponda.</p>
@@ -1397,7 +1399,7 @@ problema de conducta: tiene un requisito de actividad que aquel hogar no cubría
 En otro hogar, el mismo requisito deja de ser un problema y pasa a ser una
 afinidad. Buena parte de las entregas a protectora son desajustes y no
 patologías, y la literatura sobre factores de riesgo de relinquishment apunta en
-esa dirección<sup>31,32,33,35</sup>.</p>
+esa dirección<sup>32,33,34,36</sup>.</p>
 
 <p>De ahí que el emparejamiento sea probablemente la parte de la propuesta con
 más valor potencial. Lo que hay que cambiar es en qué se basa el cruce. Dado que
@@ -1457,426 +1459,195 @@ centro real.</li>
 
 <h2 class="pb">11. Clasificación por tipología: qué entra en el motor y con qué peso</h2>
 
-<h3>11.1 Predisposiciones de grupo: qué son y en qué se distinguen de un rasgo</h3>
-
-<p>Queda una pieza por situar, y conviene hacerlo con cuidado porque es fácil
-confundirla con lo que el apartado 5.1 objeta, y <strong>no es lo mismo</strong>.</p>
-
-<p>Es práctica corriente agrupar animales por raza, edad o condición y atribuir
-al grupo una predisposición: un perro de una raza seleccionada para el pastoreo
-presenta, en promedio, un requisito de actividad mayor que un perro de una raza
-seleccionada para la guarda. Esto no es un constructo inferido por un evaluador:
-es una <strong>probabilidad de base</strong> derivada de datos de población, y se
-distingue del rasgo del apartado 5.1 en cuatro puntos que son decisivos:</p>
+<p>Agrupar animales por raza, tipo o edad y atribuir al grupo una predisposición
+es práctica corriente, y conviene situarla bien porque es fácil confundirla con
+el rasgo que el apartado 5.1 objeta. <strong>No son lo mismo.</strong></p>
 
 <table>
 <thead><tr><th style="width:42%">Rasgo puntuado por un evaluador</th><th>Predisposición de grupo</th></tr></thead>
 <tbody>
 <tr><td style="width:42%">Procede de la impresión de quien observa</td><td>Procede de datos de población</td></tr>
-<tr><td><strong>Varía entre evaluadores</strong>: el problema de 5.1</td><td><strong>No varía entre evaluadores</strong>: la pertenencia al grupo es la misma para todos</td></tr>
-<tr><td>Se atribuye al individuo como propiedad</td><td>Es una frecuencia en una clase, no una propiedad de un individuo</td></tr>
-<tr><td>No hay dato que la contradiga</td><td>La observación del individuo la confirma o la deja sin efecto</td></tr>
+<tr><td><strong>Varía entre evaluadores</strong>: el problema de 5.1</td><td><strong>No varía</strong>: la pertenencia al grupo es la misma para todos</td></tr>
+<tr><td>Se atribuye al individuo como propiedad</td><td>Es una frecuencia en una clase</td></tr>
+<tr><td>No hay dato que la contradiga</td><td>La observación del individuo la deja sin efecto</td></tr>
 </tbody>
 </table>
 
-<p>Y tiene respaldo publicado para el caso concreto que suele citarse. La
-predisposición racial a la conducta compulsiva está documentada a nivel genético:
-un locus en el cromosoma 7 asociado al trastorno compulsivo<sup>39</sup>, y
-cuatro genes candidatos identificados en razas susceptibles —Dóberman, Bull
-Terrier, Pastor de Shetland y Pastor Alemán<sup>40</sup>—. Esa literatura trata
-explícitamente a las razas como aislados genéticos con predisposiciones
-específicas. El mecanismo que suele describirse —requisito de actividad no
-cubierto, frustración, conducta alternativa mantenida por el alivio que produce—
-es además una hipótesis funcional, con antecedente y contingencia, no una
-atribución disposicional.</p>
+<p>Tiene además respaldo publicado para el caso que suele citarse: la
+predisposición racial a la conducta compulsiva está documentada a nivel
+genético<sup>40,41</sup>, y esa literatura trata explícitamente a las razas como
+aislados genéticos con predisposiciones específicas. Y su uso es legítimo por
+economía: no es viable administrar un análisis funcional completo a doscientos
+animales, y la probabilidad de base permite dirigir la evaluación cara a donde
+hace falta.</p>
 
-<p>Su uso es también legítimo por economía: no es viable administrar un análisis
-funcional completo a doscientos animales. La probabilidad de base estrecha el
-espacio de hipótesis y permite dirigir la evaluación cara a donde hace falta, que
-es como procede cualquier disciplina clínica.</p>
-
-<h3>11.2 Tres condiciones para que una predisposición entre en el motor</h3>
+<h3>11.1 Cinco condiciones para que entre en el motor</h3>
 
 <ol>
 <li><strong>Cede ante la medida individual; nunca se promedia con ella.</strong>
-Si el animal que se tiene delante muestra un requisito bajo medido durante dos
-semanas, la predisposición de grupo queda sin efecto. No se combinan. En un
-sistema con generación de lenguaje esta regla hay que escribirla de forma
-explícita, porque el riesgo es concreto: la predisposición vive en el corpus de
-texto —«esta raza es muy activa»— y la medida vive en la base de datos, y un
-modelo que redacta tiende a echar mano del enunciado del corpus porque es más
-decible. <strong>Habiendo medida individual, la predisposición no se consulta.</strong>
-Sólo rellena huecos.</li>
-<li><strong>Queda registrada como lo que es.</strong> Un campo que diga
+En un sistema que genera lenguaje hay que escribirlo explícito, porque el riesgo
+es concreto: la predisposición vive en el corpus de texto y la medida en la base
+de datos, y un modelo que redacta tiende a echar mano del enunciado del corpus
+porque es más decible. Habiendo medida individual, la predisposición no se
+consulta: sólo rellena huecos.</li>
+<li><strong>Queda registrada con su procedencia.</strong> Un campo que diga
 «requisito de actividad: alto» sin indicar si procede de una tabla de grupo o de
-catorce días de registro destruye la distinción entre dato e inferencia, que es
-lo que todo este informe trata de preservar. Es la condición 2 del apartado 7.5
-aplicada aquí.</li>
-<li><strong>Se expresa en forma probabilística y referida a la clase.</strong>
-«Los animales de este grupo presentan X con más frecuencia», no «este animal es
-X». En cuanto una frecuencia de clase se convierte en una atribución individual,
-vuelve a ser un rasgo.</li>
+catorce días de registro destruye la distinción entre dato e inferencia.</li>
+<li><strong>Se expresa como frecuencia de clase</strong>, no como atributo del
+individuo. En cuanto una frecuencia se convierte en atribución, vuelve a ser un
+rasgo.</li>
+<li><strong>Amplía el diagnóstico diferencial; nunca reduce la valoración de
+gravedad.</strong> El daño causado, la inhibición de la mordida y la
+previsibilidad no cambian según el tipo del animal. Atenuar un evento crítico
+porque «es esperable para su tipo» es lo que prohíbe la regla de No-Mediación, y
+además reproduce el sesgo de etiqueta que perjudica sistemáticamente a
+determinados tipos.</li>
+<li><strong>Las premisas concretas necesitan fuente.</strong> Afirmar que una
+conducta no aparece en individuos sanos de un tipo es una afirmación empírica.
+En el caso de la custodia de recursos conviene prudencia: la literatura revisada
+la trata como frecuente en la población general y no como especialidad de los
+tipos de guarda<sup>13,15,17</sup>.</li>
 </ol>
 
-<h3>11.3 Una advertencia empírica, y en protectora es la que más pesa</h3>
+<h3>11.2 La clase es la tipología, no la raza</h3>
 
-<p>Una predisposición de grupo sólo vale si el animal pertenece efectivamente al
-grupo. En una protectora, con frecuencia eso no se sabe. La identificación visual
-de la raza por parte del personal es poco fiable y está medida: en un estudio
-sobre 384 animales, la raza principal asignada visualmente coincidió con la raza
-mayoritaria del análisis genético en el <strong>56,7 %</strong> de los casos, y
-el acuerdo cayó al <strong>10,4 %</strong> cuando se pedía identificar más de una
-raza<sup>41</sup>. En un trabajo centrado en perros de tipo <em>pit bull</em>, el
-personal asignó esa categoría al 52 % de los animales mientras el análisis
-genético la identificaba en el 21 %<sup>42</sup>.</p>
+<p>Una predisposición sólo vale si el animal pertenece al grupo, y en protectora
+con frecuencia no se sabe. La identificación visual de raza por parte del
+personal está medida y es pobre: sobre 384 animales, la raza principal asignada
+coincidió con la mayoritaria del análisis genético en el <strong>56,7 %</strong>
+de los casos, y el acuerdo cayó al <strong>10,4 %</strong> al pedir más de una
+raza<sup>42</sup>; en perros de tipo <em>pit bull</em>, el personal asignó esa
+categoría al 52 % frente al 21 % genético<sup>43</sup>.</p>
 
-<p>La consecuencia de diseño es directa: <strong>raza documentada y raza
-asignada por aspecto no pueden ser el mismo campo</strong>. Con pedigrí
-acreditado la predisposición es aplicable. Con «parece de tal raza» —que es el
-caso habitual en protectora— se estaría aplicando una probabilidad de base
-tomada de una clase a la que el animal quizá no pertenece, y debe pesar poco o
-nada.</p>
+<p>De ahí tres decisiones:</p>
 
-<p>Esto tiene una consecuencia favorable que conviene no pasar por alto: cuanto
-menos fiable es la pertenencia al grupo, más valor tiene medir al individuo. En
-protectora, la medida individual suele ser la única información de clase
-realmente fiable de la que se dispone.</p>
-
-<h3>11.4 La unidad correcta no es la raza, es la tipología</h3>
-
-<p>Hay una corrección que mejora el diseño y que conviene adoptar: la clase
-pertinente no es la raza sino la <strong>tipología</strong> —molosoides,
-graioides, tipo pastor, cobradores y levantadores de caza, y las demás que
-proceda definir—. Tres razones, y la primera es la que más pesa y no suele
-enunciarse:</p>
-
-<ol>
-<li><strong>Una clasificación más gruesa concuerda mejor.</strong> Pedir a dos
-evaluadores que distingan entre siete u ocho tipos morfológicamente separados es
-una tarea muy distinta de pedirles que elijan entre doscientas razas. El
-problema del 56,7 % se atenúa por construcción al reducir el número de
-categorías y aumentar la distancia entre ellas. <em>(Es un principio de medición,
+<ul>
+<li><strong>Raza documentada y raza asignada por aspecto no son el mismo
+campo.</strong> Con «parece de tal raza» —el caso habitual— la predisposición
+debe pesar poco o nada.</li>
+<li><strong>La unidad pertinente es la tipología</strong>, no la raza. La razón
+de más peso no suele enunciarse: una clasificación más gruesa concuerda mejor,
+porque distinguir entre siete u ocho tipos morfológicamente separados no es la
+misma tarea que elegir entre doscientas razas. <em>(Es un principio de medición,
 no un dato: no se ha localizado un estudio de acuerdo sobre asignación de
 tipología, y por eso se incorpora como ítem al apartado 12.1.)</em></li>
-<li><strong>Se ajusta a la realidad de la población.</strong> Un animal de
-ascendencia desconocida puede no pertenecer a ninguna raza, pero casi siempre
-se sitúa de forma reconocible dentro de un tipo.</li>
-<li><strong>Encaja mejor en el entorno.</strong> En el ámbito de las protectoras
-el lenguaje de razas resulta con frecuencia incómodo, y un campo que incomoda se
-rellena mal o no se rellena.</li>
-</ol>
-
-<h3>11.5 Cómo se define una tipología, y por qué no basta con la morfología</h3>
-
-<p>Aquí hay que ser preciso, porque la definición intuitiva —morfología más
-función histórica— no resiste el examen. Dentro del conjunto nominalmente
-pastor conviven líneas que se comportan de forma muy distinta: hay razas
-seleccionadas para el trabajo de conducción de forma continuada hasta hoy, y
-razas con el mismo origen pastor cuya cría lleva generaciones orientada a la
-exposición y la compañía. Las segundas conservan la etiqueta histórica y no el
-patrón de trabajo. Y la distancia conductual entre dos razas pastoras de ese
-tipo puede ser mayor que entre una de ellas y una raza de otro grupo.</p>
-
-<p>De ahí se siguen dos consecuencias, y la segunda es incómoda pero hay que
-decirla:</p>
-
-<ol>
-<li><strong>El criterio no es la función ancestral, es la selección vigente.</strong>
-Lo que porta carga predictiva es para qué se ha venido criando la línea en las
-últimas generaciones, no de dónde procede el nombre de la raza. Una tipología
-útil separa, por tanto, «línea de trabajo» de «línea de exposición o compañía»
-aunque la raza de origen sea la misma, y agrupa por el patrón para el que la
-línea está siendo seleccionada hoy.</li>
-<li><strong>La morfología, por sí sola, no entrega la predisposición
-conductual.</strong> Dos animales pueden ser indistinguibles como «tipo pastor» a
-la vista y pertenecer a líneas con presiones de selección opuestas. Y la
-procedencia de la línea es justamente lo que no se conoce en un animal recogido
-sin historial.</li>
-</ol>
-
-<p>Esto no invalida la tipología: la sitúa. Significa que, en el caso habitual de
-protectora, <strong>la predisposición de grupo queda reducida a un peso muy
-bajo</strong>, y que lo que sostiene la valoración es la medida del individuo. Es
-la conclusión a la que este apartado venía llegando por otros caminos, ahora con
-una demostración concreta: incluso una clasificación bien construida se degrada
-casi por completo cuando falta el dato de procedencia, mientras que lo medido en
-el animal que se tiene delante no se degrada nunca.</p>
-
-<p>Una observación sobre la composición de los tipos. Qué líneas integran cada
-tipología y cuáles han dejado de responder a su etiqueta histórica es
-conocimiento profesional especializado, no algo que pueda derivarse de una
-clasificación general ni de un listado de grupos. Debe definirlo y documentarlo
-quien tenga ese conocimiento, y debe quedar escrito —con el criterio aplicado,
-no sólo el resultado—, porque de lo contrario la tipología se convierte en otro
-campo cuyo origen nadie puede auditar, que es precisamente lo que este informe
-trata de evitar.</p>
-
-<h3>11.6 El esquema de confirmación no es una predisposición de grupo</h3>
-
-<p>Dado que en una protectora prácticamente no habrá animales con pedigrí
-acreditado, la vía practicable es la de un esquema de confirmación en dos pasos:
-¿presenta la morfología del tipo?, y ¿presenta además el patrón conductual del
-tipo? Sólo si ambas respuestas son afirmativas se asigna la clase.</p>
-
-<p>Conviene identificar correctamente qué es esa operación, porque no es la que
-se ha descrito hasta aquí. Una predisposición de grupo <em>anticipa</em> conducta
-no observada a partir de la pertenencia a una clase. El esquema de confirmación
-hace lo contrario: emplea un subconjunto de criterios observados para asignar la
-clase, y la clase aporta después el resto del conocimiento acumulado sobre ella.
-Eso no es una probabilidad de base: es una <strong>clasificación
-sindrómica</strong>, y es el modo en que opera cualquier categoría diagnóstica en
-clínica —se observan algunos criterios, se asigna la categoría, y la categoría
-trae consigo lo demás que se sabe de ella.</p>
-
-<p>Y tiene una virtud que conviene subrayar porque resuelve el problema del
-apartado anterior: <strong>es más segura que la asignación por morfología
-sola</strong>. El segundo paso —la confirmación conductual— es precisamente lo
-que impide el modo de fallo principal, que consistía en aplicar el paquete
-conductual de un tipo a un animal que no lo presenta. Una raza nominalmente
-pastora cuya línea ya no trabaja queda excluida por la segunda pregunta. Y el
-problema del 56,7 % se reduce mucho, porque equivocarse en la morfología importa
-bastante menos cuando la conducta tiene que confirmar.</p>
-
-<p>La variación dentro de una misma raza es, de hecho, el argumento decisivo a
-favor de este esquema y en contra de clasificar por raza: dentro de una raza hay
-individuos que presentan el patrón y otros que no. Una predisposición de raza no
-puede distinguirlos; el esquema de confirmación sí.</p>
-
-<h3>11.7 Tres condiciones para que una clasificación sindrómica sea válida</h3>
-
-<ol>
-<li><strong>Los criterios de pertenencia tienen que ser operativos.</strong>
-«Se comporta como los de su tipo» no es un criterio, es un juicio: hay que decir
-qué conductas, medidas cómo y con qué umbral. Sin eso, dos evaluadores asignan
-clases distintas y el problema del apartado 5.1 reaparece un piso más arriba, en
-la clase en lugar del ítem. <strong>Éste es el riesgo real del esquema</strong>, y
-no es la circularidad: es la subespecificación.</li>
-<li><strong>La clase debe aportar información que no se usó para asignarla.</strong>
-Si todo lo que la clase predice es lo mismo que se empleó para construirla, no es
-una categoría: es un cambio de nombre. Es además comprobable, y conviene
-comprobarlo: los animales de una clase deberían compartir rasgos que no
-intervinieron en su clasificación.</li>
-<li><strong>La dirección inferencial se declara en el registro.</strong> Lo que
-se observó para asignar la clase no puede presentarse después como predicho por
-la clase. Es la regla de procedencia del apartado 7.5 aplicada aquí, y en un
-sistema que genera texto hay que escribirla explícita, porque la redacción tiende
-a producir justamente esa inversión: <em>«es de tipo pastor, por eso rodea»</em>,
-cuando rodear fue el criterio con el que se le asignó el tipo. Una clase nunca
-explica sus propios criterios.</li>
-</ol>
-
-<h3>11.8 Cómo hacer operativo el criterio conductual: la secuencia motora</h3>
-
-<p>La primera de las tres condiciones anteriores —criterios de pertenencia
-operativos— es el punto débil del esquema, y existe una forma consolidada de
-resolverlo que además encaja con todo lo demás de este informe.</p>
-
-<p>La conducta predatoria se describe como una <strong>secuencia de patrones
-motores</strong>: orientar, fijar la mirada, acechar, perseguir, morder para
-sujetar, morder para matar, desmembrar y consumir. Cada elemento es una acción
-observable, no una disposición. Y lo relevante aquí es que la selección de las
-distintas líneas ha exagerado unos segmentos e inhibido otros:</p>
-
-<ul>
-<li>Las líneas de conducción de ganado expresan de forma exagerada el segmento
-<em>mirada – acecho – persecución</em> y tienen inhibida la mordida.</li>
-<li>Las líneas de cobro expresan la mordida de sujeción con la mordida de
-matar inhibida.</li>
-<li>Las líneas de protección de ganado tienen inhibida la secuencia predatoria
-prácticamente completa.</li>
+<li><strong>La tipología se define por la selección vigente, no por la función
+ancestral.</strong> Dentro del conjunto nominalmente pastor conviven líneas
+seleccionadas para el trabajo hasta hoy y líneas con el mismo origen criadas
+desde hace generaciones para exposición: las segundas conservan la etiqueta y no
+el patrón, y la distancia conductual entre dos razas de ese conjunto puede ser
+mayor que entre una de ellas y otro grupo.</li>
 </ul>
 
-<p>El trabajo primario sobre esto es el de Coppinger y colaboradores
-(1987)<sup>50</sup>, que encontró que los perros adultos de conducción muestran
-el primer segmento de la secuencia predatoria igual que lo hacen los lobos o
-coyotes juveniles, mientras que los de protección muestran patrones sociales, de
-sumisión y de juego propios de los cachorros; y concluye que la explicación más
-parsimoniosa es un <strong>retraso diferencial seleccionado</strong> —neotenia—
-del desarrollo de los patrones motores ancestrales. Es decir: los tipos se
-distinguen por el <em>estadio de desarrollo en el que su repertorio motor queda
-detenido</em>.</p>
+<h3>11.3 La base morfométrica, y qué peso soporta</h3>
 
-<p>Para lo que aquí interesa, esto convierte la pregunta vaga «¿se comporta como
-los de su tipo?» en una pregunta contestable: <strong>¿qué segmentos de la
-secuencia expresa este animal y cuáles tiene inhibidos?</strong> Son elementos
-observables, contables y registrables, independientes de cualquier vocabulario
-de constructos, y satisfacen la condición 2 —la clase aporta información que no
-se usó para asignarla—, porque de la posición en la secuencia se siguen
-expectativas sobre elementos distintos de los que se observaron.</p>
+<p>Para construir las tipologías conviene partir de los descriptores
+morfológicos clásicos —perfil rectilíneo, concavilíneo o convexilíneo; cráneo
+dolicocéfalo, mesocéfalo o braquicéfalo; proporción longilínea, mesolínea o
+brevilínea— por una razón que encaja con todo lo anterior: <strong>son
+medibles</strong>. El índice cefálico es un cociente de medidas y la proporción
+corporal otro, de modo que cumplen lo que este informe exige en los demás
+apartados y son independientes de la conducta que se quiere anticipar.</p>
 
-<div class="note">
-<p><strong>Estado de la evidencia, con honestidad.</strong> El estudio de 1987 es
-la fuente primaria y sostiene el hallazgo sobre neotenia diferencial en líneas de
-conducción y de protección. Alrededor de este marco circula, sin embargo, mucho
-material divulgativo que lo repite sin someterlo a prueba, y existe al menos una
-revisión que sostiene que la evidencia es más delgada que el uso confiado que se
-hace de ella<sup>51</sup>; no se ha podido verificar en fuente primaria la
-objeción concreta —un etograma que identificaría cuatro fases funcionales donde
-la literatura aplicada describe ocho—, y se consigna como pendiente de
-comprobar. Conviene además no extender el argumento: la hipótesis paedomórfica
-en su versión <em>morfológica</em> está discutida, y hay trabajo que concluye que
-la morfología craneal del perro adulto no se explica simplemente como neomórfica
-ni como paedomórfica<sup>52</sup>. Lo que aquí se usa es el marco
-<strong>conductual</strong> de segmentos motores, que es el que tiene respaldo
-primario y, sobre todo, el que es observable.</p>
-</div>
+<p>De aquí una decisión de arquitectura: <strong>se registran los descriptores,
+no el tipo</strong>. El tipo es una etiqueta derivada, nunca un dato primitivo;
+si mañana cambia el esquema, se recalcula sin haber perdido nada.</p>
 
-<p>Que la morfología no baste para entregar la predisposición conductual no
-significa que no sirva: significa que su papel es otro. Es el sustrato
-descriptivo sobre el que se construye todo lo demás, y conviene empezar por
-ahí.</p>
+<p>La evidencia que liga morfología y conducta existe y es modesta. Sobre 8.301
+animales de 49 razas, 33 rasgos conductuales covariaron con la alzada (14), el
+peso (5) o el índice cefálico (3): <strong>la alzada resultó la variable más
+potente, no el cráneo</strong>, y los autores señalan que la base biológica queda
+por determinar<sup>45</sup>. Trabajos posteriores apuntan en la misma
+dirección<sup>46,47</sup>, y uno reciente advierte que en más de 5.000 animales
+parte de las diferencias atribuidas a la forma de la cabeza se explicaban por el
+tamaño corporal y la experiencia de adiestramiento<sup>48</sup>. Conclusión
+honesta: suficiente para registrar estos descriptores —incluidas alzada y peso
+absolutos, donde hay más señal—, insuficiente para que decidan nada.</p>
 
-<h3>11.9 Por dónde empezar: la base morfométrica</h3>
-
-<p>Para construir las tipologías conviene no partir de la raza sino de los
-descriptores morfológicos clásicos, que son tres ejes independientes:</p>
+<p>Con lo cual la descripción de un animal se compone de cuatro ejes
+independientes, registrados por separado y con pesos muy distintos:</p>
 
 <table>
-<thead><tr><th style="width:26%">Eje</th><th style="width:38%">Categorías</th><th>Naturaleza del dato</th></tr></thead>
+<thead><tr><th style="width:32%">Eje</th><th>Fiabilidad y peso</th></tr></thead>
 <tbody>
-<tr><td class="k" style="width:26%">Perfil</td><td style="width:38%">Rectilíneo · concavilíneo · convexilíneo</td><td>Observable con criterios definidos</td></tr>
-<tr><td class="k">Índice cefálico</td><td>Dolicocéfalo · mesocéfalo · braquicéfalo</td><td><strong>Medida</strong>: cociente entre anchura y longitud del cráneo</td></tr>
-<tr><td class="k">Proporción corporal</td><td>Longilíneo · mesolíneo · brevilíneo</td><td><strong>Medida</strong>: cociente entre alzada y longitud del cuerpo</td></tr>
+<tr><td class="k" style="width:32%">Morfometría</td><td>Medible, acuerdo alto, asociación con la conducta real pero modesta.</td></tr>
+<tr><td class="k">Selección vigente de la línea</td><td>Es lo que más carga predictiva tendría y es lo que no se conoce en un animal sin historial. Peso casi nulo en protectora.</td></tr>
+<tr><td class="k">Fenotipo conductual observado</td><td>El eje fuerte, y el único que no se degrada.</td></tr>
+<tr><td class="k">Origen geográfico y función histórica</td><td>Descriptor adicional<sup>49</sup>. Informativo, no decisorio.</td></tr>
 </tbody>
 </table>
 
-<p>La razón por la que esto es el punto de partida correcto no es la tradición
-zootécnica, es otra y encaja con todo lo anterior: <strong>son medibles</strong>.
-Cumplen exactamente lo que este informe exige en los demás apartados —definición
-operativa, unidad y acuerdo comprobable— y además son independientes de la
-conducta que se quiere anticipar, de modo que no arrastran circularidad alguna.
-Conviene registrar también <strong>alzada y peso absolutos</strong>, no sólo las
-proporciones, por la razón que se expone a continuación.</p>
+<h3>11.4 Cómo hacer operativo el criterio conductual: la secuencia motora</h3>
 
-<p>De aquí se sigue una decisión de arquitectura que importa más de lo que
-parece: <strong>se registran los descriptores, no el tipo</strong>. El tipo es una
-etiqueta <em>derivada</em>, nunca un dato primitivo. Si más adelante se modifica
-el esquema de tipologías —y se modificará—, se recalcula sin haber perdido nada.
-Es el mismo principio de la capa 1 del apartado 9.2. Y resuelve el problema del
-acuerdo mejor que preguntar «¿de qué tipo es este animal?»: en lugar de elegir
-entre categorías, se registran tres descriptores medibles y el tipo sale de
-ellos.</p>
+<p>Asignar un tipo preguntando «¿se comporta como los de su tipo?» tiene un
+riesgo evidente —no es un criterio, es un juicio— y existe una forma consolidada
+de resolverlo. La conducta predatoria se describe como una <strong>secuencia de
+patrones motores</strong>: orientar, fijar la mirada, acechar, perseguir, morder
+para sujetar, morder para matar, desmembrar y consumir. Cada elemento es una
+acción observable, y la selección de cada línea ha exagerado unos segmentos e
+inhibido otros: las líneas de conducción expresan de forma exagerada
+<em>mirada–acecho–persecución</em> con la mordida inhibida; las de cobro, la
+mordida de sujeción con la de matar inhibida; las de protección de ganado tienen
+inhibida la secuencia casi completa.</p>
 
-<h3>11.10 Qué dice la evidencia sobre morfología y conducta</h3>
+<p>El trabajo primario es el de Coppinger y colaboradores (1987)<sup>50</sup>,
+que encontró que los adultos de conducción muestran el primer segmento de la
+secuencia igual que lobos o coyotes juveniles, mientras que los de protección
+muestran patrones propios de cachorros, y concluye que la explicación más
+parsimoniosa es un <strong>retraso diferencial seleccionado</strong> del
+desarrollo de los patrones motores. Los tipos se distinguen, por tanto, por el
+estadio en que su repertorio motor queda detenido.</p>
 
-<p>Existe literatura que asocia morfología y conducta, y conviene presentarla con
-su fuerza real, que es modesta:</p>
+<p>La pregunta vaga se convierte así en una contestable: <strong>¿qué segmentos
+de la secuencia expresa este animal y cuáles tiene inhibidos?</strong>
+Observable, contable y registrable. Y tiene una consecuencia favorable: exigir
+confirmación conductual impide el fallo principal de clasificar por morfología
+—aplicar el paquete de un tipo a un animal que no lo presenta—, de modo que la
+raza nominalmente pastora cuya línea ya no trabaja queda excluida y el problema
+del 56,7 % se reduce mucho.</p>
 
-<ul>
-<li>Sobre 8.301 animales de 49 razas, 33 rasgos conductuales covariaron con la
-alzada (14), el peso (5) o el índice cefálico (3). <strong>La alzada resultó la
-variable más potente, no el cráneo</strong>, y los propios autores señalan que la
-base biológica de esas asociaciones queda por determinar<sup>45</sup>.</li>
-<li>En 45 razas evaluadas con una prueba de temperamento estandarizada, los
-animales más ligeros resultaron a la vez más excitables y más cautelosos y
-temerosos<sup>46</sup>.</li>
-<li>Tamaño, forma craneal y edad influyen en el temperamento<sup>47</sup>.</li>
-<li>Y la advertencia más útil: en más de 5.000 animales de 90 razas, parte de
-las diferencias atribuidas a la forma de la cabeza se explicaban en realidad por
-el <strong>tamaño corporal y la experiencia de adiestramiento</strong><sup>48</sup>.</li>
-</ul>
+<p><em>Estado de la evidencia:</em> el estudio de 1987 es la fuente primaria y
+sostiene el hallazgo; alrededor de ese marco circula material divulgativo que lo
+repite sin probarlo, y hay una revisión que sostiene que la evidencia es más
+delgada que su uso<sup>51</sup> —su objeción concreta no se ha podido verificar
+en fuente primaria—. Conviene además no extender el argumento: la hipótesis
+paedomórfica en su versión morfológica está discutida<sup>52</sup>. Lo que aquí
+se usa es el marco conductual de segmentos motores, que es el que tiene respaldo
+primario y es observable.</p>
 
-<p>La lectura honesta de este conjunto es doble. Las asociaciones existen, están
-publicadas y justifican que estos descriptores se registren. Son modestas y están
-confundidas con el tamaño, de modo que no justifican que decidan nada. Es
-exactamente el peso que este apartado les viene asignando: orientar dónde mirar.
-La consecuencia práctica es la ya indicada —registrar alzada y peso absolutos,
-que es donde hay más señal— y una cautela: no atribuir al cráneo lo que
-corresponde al tamaño.</p>
+<h3>11.5 El uso valioso: la anomalía como señal</h3>
 
-<h3>11.11 Cuatro ejes, registrados por separado</h3>
-
-<p>Reuniendo lo anterior, la descripción de un animal se compone de cuatro ejes
-independientes, cada uno con su procedencia y su peso, y ninguno de los cuales
-se funde con los demás en el registro:</p>
-
-<table>
-<thead><tr><th style="width:30%">Eje</th><th>Qué aporta y qué fiabilidad tiene</th></tr></thead>
-<tbody>
-<tr><td class="k" style="width:30%">Morfometría</td><td>Medible y con acuerdo alto. Asociación con la conducta real pero modesta.</td></tr>
-<tr><td class="k">Selección vigente de la línea</td><td>Es lo que más carga predictiva tendría, y es justamente lo que no se conoce en un animal sin historial. Peso casi nulo en protectora.</td></tr>
-<tr><td class="k">Fenotipo conductual observado</td><td>El eje fuerte, y el único que no se degrada. Es la medida del individuo.</td></tr>
-<tr><td class="k">Origen geográfico y función histórica</td><td>Descriptor adicional, separado de los anteriores. Hay por ejemplo una asociación publicada entre el peso medio de una raza y el clima de su país de origen<sup>49</sup>. Informativo, no decisorio.</td></tr>
-</tbody>
-</table>
-
-<p>El «tipo» es el resultado de combinar los cuatro, nunca un dato que se
-introduzca directamente.</p>
-
-<h3>11.12 El uso valioso: la anomalía como señal</h3>
-
-<p>Hay una forma de emplear la predisposición de tipología que es
-particularmente sólida, y conviene recogerla porque invierte el uso habitual.
-Lo corriente es usar el tipo para <em>explicar</em> una conducta —«es un perro de
-guarda, es normal que proteja el recurso»—. Lo valioso es lo contrario: usarlo
-para <strong>detectar lo que no encaja</strong>.</p>
-
-<p>Una conducta esperable dado el historial de selección del tipo admite como
-primera hipótesis una explicación por contingencias ordinarias. La misma
-conducta en un tipo donde resulta inesperada no es más grave por serlo, pero sí
-<strong>obliga a ampliar el diagnóstico diferencial</strong>, incluyendo causas
-médicas y alteraciones de la conducta que en el otro caso no encabezarían la
-lista. Es el mismo razonamiento que en clínica hace que un signo atípico abra el
-diferencial en lugar de cerrarlo, y es barato y seguro: su modo de fallo consiste
-en mirar de más.</p>
-
-<p>Formulado como regla utilizable:</p>
+<p>Lo corriente es usar el tipo para <em>explicar</em> una conducta —«es un perro
+de guarda, es normal que proteja el recurso»—. Lo valioso es lo contrario: usarlo
+para detectar lo que no encaja. Una conducta esperable dado el historial de
+selección admite como primera hipótesis una explicación por contingencias
+ordinarias; la misma conducta en un tipo donde resulta inesperada no es más
+grave, pero <strong>obliga a ampliar el diagnóstico diferencial</strong>,
+incluyendo causas médicas que en el otro caso no encabezarían la lista. Es el
+razonamiento que en clínica hace que un signo atípico abra el diferencial, y su
+modo de fallo consiste en mirar de más, que es barato y seguro.</p>
 
 <blockquote>
-<p>La tipología no se usa para explicar la conducta esperada. Se usa para
-señalar la inesperada, y lo que desencadena es <strong>más investigación</strong>,
-nunca una conclusión.</p>
+<p>La tipología no se usa para explicar la conducta esperada. Se usa para señalar
+la inesperada, y lo que desencadena es <strong>más investigación</strong>, nunca
+una conclusión.</p>
 </blockquote>
 
-<h3>11.13 Tres límites a esa regla, y el primero es de seguridad</h3>
+<p>Queda un apunte sobre la experiencia clínica. Una afirmación del tipo «esta
+conducta es más modificable en unos tipos que en otros» puede ser cierta y
+valiosa, y no puede entrar en el motor sin datos: es el mismo criterio que este
+informe aplica a la propuesta recibida, y aplicarlo sólo a una de las partes
+sería incoherente. Tiene salida: la clasificación de dificultad del apartado 10.4
+registra la dificultad prevista y el seguimiento registra el tiempo real hasta
+criterio, de modo que al cabo de un número suficiente de casos el sistema
+<strong>genera la evidencia de esa afirmación en lugar de suponerla</strong>.</p>
 
-<ol>
-<li><strong>La predisposición puede ampliar el diferencial; no puede reducir la
-valoración de gravedad.</strong> Nunca. El daño causado, la inhibición de la
-mordida, el contexto y la previsibilidad no cambian según el tipo del animal. Si
-una conducta esperable para el tipo se valorase como menos grave por serlo, se
-estaría atenuando un evento crítico por una probabilidad de base —exactamente lo
-que la regla de No-Mediación prohíbe—, y además se estaría reproduciendo el sesgo
-de etiqueta que perjudica de forma sistemática a los animales de determinados
-tipos. La predisposición entra en la hipótesis funcional; no entra en la
-gravedad.</li>
-<li><strong>Las premisas concretas necesitan fuente antes de codificarse.</strong>
-Afirmar que una conducta determinada no aparece en individuos sanos de un tipo es
-una afirmación empírica, y debe apoyarse en datos de prevalencia por tipología.
-En el caso de la custodia de recursos conviene ser prudente: la literatura
-revisada la trata como una conducta frecuente en la población general y no como
-una especialidad de los tipos de guarda<sup>13,15,16</sup>. El <em>mecanismo</em>
-de razonamiento es correcto; la premisa concreta hay que comprobarla, porque
-codificarla sin comprobar sería justo lo que este informe objeta en otros
-apartados.</li>
-<li><strong>La experiencia clínica entra como hipótesis, no como regla.</strong>
-Una afirmación del tipo «esta conducta es más modificable en unos tipos que en
-otros» puede ser cierta y ser valiosa, y no puede entrar en el motor sin datos:
-es el mismo criterio que este informe aplica a las categorías de la propuesta
-recibida, y aplicarlo sólo a una de las partes sería incoherente. Tiene además
-una salida elegante: la clasificación de dificultad del apartado 10.4 registra
-la dificultad prevista, y el seguimiento registra el tiempo real hasta
-criterio. Al cabo de un número suficiente de casos, el sistema <strong>genera la
-evidencia de esa afirmación en lugar de suponerla</strong>. Es la diferencia entre
-una intuición y una intuición que se ha vuelto comprobable.</li>
-</ol>
-
-<p>Una última precisión sobre el alcance. La predisposición racial está
-documentada para la <strong>susceptibilidad</strong> a la conducta compulsiva;
-predecir desde la raza <em>qué topografía concreta</em> aparecerá está menos
-respaldado —un estudio sobre persecución de la cola no halló asociación con el
-locus antes vinculado a otra compulsión, y documentó además que factores
-ambientales y de crianza temprana influyen en su aparición<sup>43</sup>—. La predisposición debe formularse, por tanto, al nivel
-que la evidencia sostiene: riesgo elevado de conducta compulsiva bajo condiciones
-de confinamiento o baja actividad, no una conducta concreta anunciada de antemano.</p>
-
-<p>Y con eso puede enunciarse la regla de forma simétrica, que es como debe
-quedar: <strong>un constructo no deja de serlo por estar formulado en lenguaje
+<p>Por último, y para cerrar la cuestión terminológica de forma simétrica:
+<strong>un constructo no deja de serlo por estar formulado en lenguaje
 conductual</strong>, y una probabilidad de base derivada de datos no es un
-constructo por llamarse disposición. Lo que decide a cuál de las dos cosas se
-parece un campo no es su nombre, sino de dónde salió y si la observación del
-individuo puede dejarlo sin efecto.</p>
-
+constructo por llamarse disposición. Lo que decide a cuál se parece un campo no
+es su nombre, sino de dónde salió y si la observación del individuo puede dejarlo
+sin efecto.</p>
 
 <h2>12. Qué se solicita</h2>
 
@@ -2063,13 +1834,15 @@ su automatización.</p>
 <p><strong>Alcance de la verificación.</strong> Todas las referencias se han
 comprobado en cuanto a autoría, año, publicación, volumen y páginas. Se han
 leído en texto completo las referencias <strong>3</strong> (de la que proceden
-la tabla del apartado 6.2 y sus citas literales) y <strong>16</strong>. Del
+la tabla del apartado 6.2 y sus citas literales) y <strong>17</strong>. Del
 resto se han consultado el resumen, la ficha de la publicación o fuentes
 secundarias que las citan. Los datos numéricos atribuidos a las referencias
 1, 2, 41, 42 y 45 proceden de resúmenes y no del artículo original: son
 verosímiles y están correctamente atribuidos, pero conviene contrastarlos en
 la fuente antes de citarlos fuera de este documento.</p>
 </div>
+<div class="refs-cols">
+
 
 <h4>Validez y límites de las evaluaciones conductuales en protectora</h4>
 <ol>
@@ -2135,9 +1908,8 @@ Defining and clarifying the terms canine possessive aggression and resource
 guarding: a study of expert opinion. <span class="j">Frontiers in Veterinary
 Science</span> 5:115.</li>
 </ol>
-
 <h4>Estrés, bienestar y momento de la evaluación</h4>
-<ol start="16">
+<ol start="17">
 <li>Breithaupt, A. &amp; Jacobs, J. (2026). Welfare under transient pressure:
 rethinking behavioral assessments and stress mitigation for shelter dogs.
 <span class="j">Animals</span> 16(18):2820. doi:10.3390/ani16182820</li>
@@ -2165,9 +1937,8 @@ their kennels after admission to a shelter. <span class="j">Animals</span>
 interaction moderates plasma cortisol and behavioral responses of dogs to
 shelter housing. <span class="j">Physiology &amp; Behavior</span> 109:75–79.</li>
 </ol>
-
 <h4>Análisis funcional de la conducta</h4>
-<ol start="24">
+<ol start="25">
 <li>Winslow, T., Payne, S.W. &amp; Massoudi, K.A. (2018). Functional analysis
 and treatment of problem behavior in 3 animal shelter dogs. <span class="j">
 Journal of Veterinary Behavior</span> 26:27–37.
@@ -2193,9 +1964,8 @@ of Applied Behavior Analysis</span> 46(1):1–21.</li>
 Behavior Analysis</span> (referencia de método: definiciones operativas,
 medición y acuerdo inter-observador).</li>
 </ol>
-
 <h4>Adopción, devolución y adoptante</h4>
-<ol start="31">
+<ol start="32">
 <li>Patronek, G.J., Glickman, L.T., Beck, A.M., McCabe, G.P. &amp; Ecker, C.
 (1996). Risk factors for relinquishment of dogs to an animal shelter.
 <span class="j">JAVMA</span> 209:572–581.</li>
@@ -2214,7 +1984,36 @@ shelter dogs. <span class="j">Applied Animal Behaviour Science</span>
 dogs? An analysis of data for one year from three Australian shelters.
 <span class="j">Journal of Applied Animal Welfare Science</span> 7:27–47.</li>
 </ol>
-
+<h4>Los dos marcos de referencia</h4>
+<ol start="37">
+<li>Bussolini, J., Buchanan, B. &amp; Chrulew, M. (eds.) (2018).
+<span class="j">The Philosophical Ethology of Roberto Marchesini.</span>
+Routledge.</li>
+<li>Marchesini, R. <span class="j">Pedagogia cinofila. Introduzione
+all'approccio cognitivo zooantropologico.</span> Perdisa Editore. (Obra de
+referencia del enfoque que sostiene la sección 4.2 de la propuesta; el autor
+dirige la Scuola di Interazione Uomo-Animale.)</li>
+<li>Miltenberger, R.G. <span class="j">Behavior Modification: Principles and
+Procedures.</span> 7.ª ed., Cengage, ©2024. ISBN 9780357796375.</li>
+</ol>
+<h4>Predisposiciones de grupo e identificación de raza</h4>
+<ol start="40">
+<li>Dodman, N.H., Karlsson, E.K., Moon-Fanelli, A. et al. (2010). A canine
+chromosome 7 locus confers compulsive disorder susceptibility.
+<span class="j">Molecular Psychiatry</span> 15:8–10.</li>
+<li>Tang, R., Noh, H.J. et al. (2014). Candidate genes and functional noncoding
+variants identified in a canine model of obsessive-compulsive disorder.
+<span class="j">Genome Biology</span> 15:R25.</li>
+<li>Gunter, L.M., Barber, R.T. &amp; Wynne, C.D.L. (2018). A canine identity
+crisis: genetic breed heritage testing of shelter dogs.
+<span class="j">PLOS ONE</span> 13(8):e0202633.</li>
+<li>Olson, K.R. et al. (2015). Inconsistent identification of pit bull-type dogs
+by shelter staff. <span class="j">The Veterinary Journal</span> 206(2):197–202.</li>
+<li>Tiira, K. et al. (2012). Environmental effects on compulsive tail chasing in
+dogs. <span class="j">PLoS ONE</span> 7(7):e41684. (Estudio en Pastor Belga
+Malinois: documenta efectos ambientales y de crianza temprana, y su parte
+genética no halló asociación con el locus CDH2.)</li>
+</ol>
 <h4>Morfología y conducta</h4>
 <ol start="45">
 <li>McGreevy, P.D., Georgevsky, D., Carrasco, J., Valenzuela, M., Duffy, D.L.
@@ -2232,7 +2031,6 @@ doi:10.3390/ani15152221</li>
 <li>Dog temperament is correlated with body weight and climate in country of
 origin. <span class="j">Current Zoology</span>. doi:10.1093/cz/zoaf044</li>
 </ol>
-
 <h4>Secuencia motora y neotenia diferencial</h4>
 <ol start="50">
 <li>Coppinger, R., Glendinning, J., Torop, E., Matthay, C., Sutherland, M.
@@ -2247,39 +2045,16 @@ doi:10.1016/j.applanim.2023.106026</li>
 <span class="j">Scientific Reports</span> 7:12866.</li>
 </ol>
 
-<h4>Los dos marcos de referencia</h4>
-<ol start="36">
-<li>Bussolini, J., Buchanan, B. &amp; Chrulew, M. (eds.) (2018).
-<span class="j">The Philosophical Ethology of Roberto Marchesini.</span>
-Routledge.</li>
-<li>Marchesini, R. <span class="j">Pedagogia cinofila. Introduzione
-all'approccio cognitivo zooantropologico.</span> Perdisa Editore. (Obra de
-referencia del enfoque que sostiene la sección 4.2 de la propuesta; el autor
-dirige la Scuola di Interazione Uomo-Animale.)</li>
-<li>Miltenberger, R.G. <span class="j">Behavior Modification: Principles and
-Procedures.</span> 7.ª ed., Cengage, ©2024. ISBN 9780357796375.</li>
-</ol>
-
-<h4>Predisposiciones de grupo e identificación de raza</h4>
-<ol start="39">
-<li>Dodman, N.H., Karlsson, E.K., Moon-Fanelli, A. et al. (2010). A canine
-chromosome 7 locus confers compulsive disorder susceptibility.
-<span class="j">Molecular Psychiatry</span> 15:8–10.</li>
-<li>Tang, R., Noh, H.J. et al. (2014). Candidate genes and functional noncoding
-variants identified in a canine model of obsessive-compulsive disorder.
-<span class="j">Genome Biology</span> 15:R25.</li>
-<li>Gunter, L.M., Barber, R.T. &amp; Wynne, C.D.L. (2018). A canine identity
-crisis: genetic breed heritage testing of shelter dogs.
-<span class="j">PLOS ONE</span> 13(8):e0202633.</li>
-<li>Olson, K.R. et al. (2015). Inconsistent identification of pit bull-type dogs
-by shelter staff. <span class="j">The Veterinary Journal</span> 206(2):197–202.</li>
-<li>Tiira, K. et al. (2012). Environmental effects on compulsive tail chasing in
-dogs. <span class="j">PLoS ONE</span> 7(7):e41684. (Estudio en Pastor Belga
-Malinois: documenta efectos ambientales y de crianza temprana, y su parte
-genética no halló asociación con el locus CDH2.)</li>
-</ol>
 
 
+
+
+
+
+
+
+
+</div>
 </div>
 
 <footer>

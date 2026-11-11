@@ -1292,19 +1292,109 @@ animal no llegó a aparecer durante la estancia. Una salida de emparejamiento
 honesta marca qué componentes descansan en medida y cuáles en declaración, en
 lugar de presentarlos todos con la misma autoridad.</p>
 
-<p><strong>Y una advertencia terminológica que afecta al diseño interno.</strong>
-Es habitual hablar de las «disposiciones» del animal —un animal activo, un animal
-tolerante—, y en la conversación profesional es una abreviatura cómoda y legítima.
-En el sistema no puede serlo. Si lo que se registra es «disposición: actividad
-alta», se ha vuelto a guardar un rasgo, con los mismos problemas del apartado
-5.1, sólo que ahora con vocabulario conductual: dos evaluadores pueden discrepar
-y no hay forma de dirimirlo. Lo que debe registrarse es el requisito expresado en
-unidades —minutos, latencias, frecuencias—, del que la abreviatura puede
-derivarse después para hablar con una persona. La precaución vale en los dos
-sentidos y conviene decirlo con claridad: <strong>un constructo no deja de serlo
-por estar formulado en lenguaje conductual</strong>.</p>
+<h3>10.6 Predisposiciones de grupo: qué son, y con qué condiciones entran en el motor</h3>
 
-<h3>10.6 Orden de trabajo propuesto</h3>
+<p>Queda una pieza por situar, y conviene hacerlo con cuidado porque es fácil
+confundirla con lo que el apartado 5.1 objeta, y <strong>no es lo mismo</strong>.</p>
+
+<p>Es práctica corriente agrupar animales por raza, edad o condición y atribuir
+al grupo una predisposición: un perro de una raza seleccionada para el pastoreo
+presenta, en promedio, un requisito de actividad mayor que un perro de una raza
+seleccionada para la guarda. Esto no es un constructo inferido por un evaluador:
+es una <strong>probabilidad de base</strong> derivada de datos de población, y se
+distingue del rasgo del apartado 5.1 en cuatro puntos que son decisivos:</p>
+
+<table>
+<thead><tr><th style="width:42%">Rasgo puntuado por un evaluador</th><th>Predisposición de grupo</th></tr></thead>
+<tbody>
+<tr><td style="width:42%">Procede de la impresión de quien observa</td><td>Procede de datos de población</td></tr>
+<tr><td><strong>Varía entre evaluadores</strong>: el problema de 5.1</td><td><strong>No varía entre evaluadores</strong>: la pertenencia al grupo es la misma para todos</td></tr>
+<tr><td>Se atribuye al individuo como propiedad</td><td>Es una frecuencia en una clase, no una propiedad de un individuo</td></tr>
+<tr><td>No hay dato que la contradiga</td><td>La observación del individuo la confirma o la deja sin efecto</td></tr>
+</tbody>
+</table>
+
+<p>Y tiene respaldo publicado para el caso concreto que suele citarse. La
+predisposición racial a la conducta compulsiva está documentada a nivel genético:
+un locus en el cromosoma 7 asociado al trastorno compulsivo<sup>39</sup>, y
+cuatro genes candidatos identificados en razas susceptibles —Dóberman, Bull
+Terrier, Pastor de Shetland y Pastor Alemán<sup>40</sup>—. Esa literatura trata
+explícitamente a las razas como aislados genéticos con predisposiciones
+específicas. El mecanismo que suele describirse —requisito de actividad no
+cubierto, frustración, conducta alternativa mantenida por el alivio que produce—
+es además una hipótesis funcional, con antecedente y contingencia, no una
+atribución disposicional.</p>
+
+<p>Su uso es también legítimo por economía: no es viable administrar un análisis
+funcional completo a doscientos animales. La probabilidad de base estrecha el
+espacio de hipótesis y permite dirigir la evaluación cara a donde hace falta, que
+es como procede cualquier disciplina clínica.</p>
+
+<h4>Tres condiciones para que una predisposición entre en el motor</h4>
+
+<ol>
+<li><strong>Cede ante la medida individual; nunca se promedia con ella.</strong>
+Si el animal que se tiene delante muestra un requisito bajo medido durante dos
+semanas, la predisposición de grupo queda sin efecto. No se combinan. En un
+sistema con generación de lenguaje esta regla hay que escribirla de forma
+explícita, porque el riesgo es concreto: la predisposición vive en el corpus de
+texto —«esta raza es muy activa»— y la medida vive en la base de datos, y un
+modelo que redacta tiende a echar mano del enunciado del corpus porque es más
+decible. <strong>Habiendo medida individual, la predisposición no se consulta.</strong>
+Sólo rellena huecos.</li>
+<li><strong>Queda registrada como lo que es.</strong> Un campo que diga
+«requisito de actividad: alto» sin indicar si procede de una tabla de grupo o de
+catorce días de registro destruye la distinción entre dato e inferencia, que es
+lo que todo este informe trata de preservar. Es la condición 2 del apartado 7.5
+aplicada aquí.</li>
+<li><strong>Se expresa en forma probabilística y referida a la clase.</strong>
+«Los animales de este grupo presentan X con más frecuencia», no «este animal es
+X». En cuanto una frecuencia de clase se convierte en una atribución individual,
+vuelve a ser un rasgo.</li>
+</ol>
+
+<h4>Una advertencia empírica, y en protectora es la que más pesa</h4>
+
+<p>Una predisposición de grupo sólo vale si el animal pertenece efectivamente al
+grupo. En una protectora, con frecuencia eso no se sabe. La identificación visual
+de la raza por parte del personal es poco fiable y está medida: en un estudio
+sobre 384 animales, la raza principal asignada visualmente coincidió con la raza
+mayoritaria del análisis genético en el <strong>56,7 %</strong> de los casos, y
+el acuerdo cayó al <strong>10,4 %</strong> cuando se pedía identificar más de una
+raza<sup>41</sup>. En un trabajo centrado en perros de tipo <em>pit bull</em>, el
+personal asignó esa categoría al 52 % de los animales mientras el análisis
+genético la identificaba en el 21 %<sup>42</sup>.</p>
+
+<p>La consecuencia de diseño es directa: <strong>raza documentada y raza
+asignada por aspecto no pueden ser el mismo campo</strong>. Con pedigrí
+acreditado la predisposición es aplicable. Con «parece de tal raza» —que es el
+caso habitual en protectora— se estaría aplicando una probabilidad de base
+tomada de una clase a la que el animal quizá no pertenece, y debe pesar poco o
+nada.</p>
+
+<p>Esto tiene una consecuencia favorable que conviene no pasar por alto: cuanto
+menos fiable es la pertenencia al grupo, más valor tiene medir al individuo. En
+protectora, la medida individual suele ser la única información de clase
+realmente fiable de la que se dispone.</p>
+
+<p>Una última precisión sobre el alcance. La predisposición racial está
+documentada para la <strong>susceptibilidad</strong> a la conducta compulsiva;
+predecir desde la raza <em>qué topografía concreta</em> aparecerá está menos
+respaldado —un estudio sobre persecución de la cola no halló asociación con el
+locus antes vinculado a otra compulsión, y documentó además que factores
+ambientales y de crianza temprana influyen en su aparición<sup>43</sup>—. La predisposición debe formularse, por tanto, al nivel
+que la evidencia sostiene: riesgo elevado de conducta compulsiva bajo condiciones
+de confinamiento o baja actividad, no una conducta concreta anunciada de antemano.</p>
+
+<p>Y con eso puede enunciarse la regla de forma simétrica, que es como debe
+quedar: <strong>un constructo no deja de serlo por estar formulado en lenguaje
+conductual</strong>, y una probabilidad de base derivada de datos no es un
+constructo por llamarse disposición. Lo que decide a cuál de las dos cosas se
+parece un campo no es su nombre, sino de dónde salió y si la observación del
+individuo puede dejarlo sin efecto.</p>
+
+
+<h3>10.7 Orden de trabajo propuesto</h3>
 
 <ol>
 <li>Operacionalizar los diez parámetros, conservando su contenido, según el
@@ -1570,6 +1660,26 @@ dirige la Scuola di Interazione Uomo-Animale.)</li>
 <li>Miltenberger, R.G. <span class="j">Behavior Modification: Principles and
 Procedures.</span> 7.ª ed., Cengage, ©2024. ISBN 9780357796375.</li>
 </ol>
+
+<h4>Predisposiciones de grupo e identificación de raza</h4>
+<ol start="39">
+<li>Dodman, N.H., Karlsson, E.K., Moon-Fanelli, A. et al. (2010). A canine
+chromosome 7 locus confers compulsive disorder susceptibility.
+<span class="j">Molecular Psychiatry</span> 15:8–10.</li>
+<li>Tang, R., Noh, H.J. et al. (2014). Candidate genes and functional noncoding
+variants identified in a canine model of obsessive-compulsive disorder.
+<span class="j">Genome Biology</span> 15:R25.</li>
+<li>Gunter, L.M., Barber, R.T. &amp; Wynne, C.D.L. (2018). A canine identity
+crisis: genetic breed heritage testing of shelter dogs.
+<span class="j">PLOS ONE</span> 13(8):e0202633.</li>
+<li>Olson, K.R. et al. (2015). Inconsistent identification of pit bull-type dogs
+by shelter staff. <span class="j">The Veterinary Journal</span> 206(2):197–202.</li>
+<li>Tiira, K. et al. (2012). Environmental effects on compulsive tail chasing in
+dogs. <span class="j">PLoS ONE</span> 7(7):e41684. (Estudio en Pastor Belga
+Malinois: documenta efectos ambientales y de crianza temprana, y su parte
+genética no halló asociación con el locus CDH2.)</li>
+</ol>
+
 
 </div>
 

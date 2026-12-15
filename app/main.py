@@ -1,6 +1,6 @@
 import os
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
@@ -357,6 +357,15 @@ async def lifespan(app: FastAPI):
     yield
 
 
+# ── EL MAPA DE LA CASA NO SE REGALA (15-dic-2026) ───────────────────────────
+# Un informatico externo con un codigo de invitacion vio en produccion /docs,
+# /openapi.json y /admin: todos los endpoints, los nombres de los campos y
+# donde estan las puertas de admin. Los datos pedian token, el mapa no.
+# En produccion los tres dejan de existir. En local siguen, que es donde sirven.
+_ES_PRODUCCION = (os.environ.get("ENV", "") or os.environ.get("RAILWAY_ENVIRONMENT", "")).lower() in (
+    "production", "produccion", "prod"
+) or bool(os.environ.get("RAILWAY_PUBLIC_DOMAIN") or os.environ.get("RAILWAY_PROJECT_ID"))
+
 app = FastAPI(
     title="Dogs Mind — Backend API",
     description=(
@@ -365,6 +374,9 @@ app = FastAPI(
     ),
     version="1.0.0",
     lifespan=lifespan,
+    docs_url=None if _ES_PRODUCCION else "/docs",
+    redoc_url=None if _ES_PRODUCCION else "/redoc",
+    openapi_url=None if _ES_PRODUCCION else "/openapi.json",
 )
 
 # ── CORS ─────────────────────────────────────────────────────────────────────
@@ -432,8 +444,88 @@ def serve_frontend():
 
 @app.get("/admin", include_in_schema=False)
 def serve_admin():
-    """Admin panel: RAG documents + user management."""
+    """La PUERTA del panel. En produccion un desconocido solo ve una caja de
+    entrada: ni un nombre de endpoint, ni la estructura del panel.
+
+    15-dic-2026: un informatico externo con un codigo de invitacion llego a
+    /admin y lo vio entero. Los datos pedian token, pero la pagina enseñaba
+    donde estaban las puertas. El panel de verdad vive ahora en /admin/panel y
+    solo se sirve con un token de admin."""
     from fastapi.responses import HTMLResponse
+    if not _ES_PRODUCCION:
+        return HTMLResponse(_panel_html())
+    return HTMLResponse(_PUERTA_HTML)
+
+
+def _get_db_panel():
+    from app.database import get_db as _g
+    yield from _g()
+
+
+_PUERTA_HTML = """<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Acceso</title>
+<style>
+ body{font-family:system-ui,sans-serif;background:#f5f5f0;margin:0;min-height:100vh;
+      display:flex;align-items:center;justify-content:center;color:#2c2a24}
+ .caja{background:#fff;border-radius:16px;padding:32px;width:320px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+ h1{font-size:17px;margin:0 0 18px}
+ input{width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+ button{width:100%;padding:11px;border:0;border-radius:8px;background:#2c4e50;color:#fff;font-size:14px;cursor:pointer}
+ .err{color:#c00;font-size:13px;min-height:18px;margin-top:8px}
+</style></head><body>
+<div class="caja">
+  <h1>Acceso</h1>
+  <input id="e" type="email" placeholder="Email" autocomplete="username">
+  <input id="p" type="password" placeholder="Contraseña" autocomplete="current-password">
+  <button id="b" onclick="entrar()">Entrar</button>
+  <div class="err" id="x"></div>
+</div>
+<script>
+async function entrar(){
+  var e=document.getElementById('e').value.trim(), p=document.getElementById('p').value;
+  var x=document.getElementById('x'), b=document.getElementById('b');
+  x.textContent=''; if(!e||!p){x.textContent='Rellena los dos campos.';return;}
+  b.disabled=true; b.textContent='Verificando…';
+  try{
+    var r=await fetch('/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},
+                                     body:JSON.stringify({email:e,password:p})});
+    var d=await r.json();
+    if(!r.ok||d.role!=='admin'){ x.textContent='No.'; return; }
+    var pr=await fetch('/admin/panel',{headers:{'Authorization':'Bearer '+d.token}});
+    if(!pr.ok){ x.textContent='No.'; return; }
+    var html=await pr.text();
+    var tok=d.token;
+    document.open(); document.write(html); document.close();
+    window.__TDM_TOKEN=tok;
+  }catch(err){ x.textContent='Error de red.'; }
+  finally{ b.disabled=false; b.textContent='Entrar'; }
+}
+document.getElementById('p').addEventListener('keydown',function(ev){ if(ev.key==='Enter') entrar(); });
+</script></body></html>"""
+
+
+@app.get("/admin/panel", include_in_schema=False)
+def serve_admin_panel(authorization: str = Header(None), db=Depends(_get_db_panel)):
+    """El panel entero. Solo con token de admin."""
+    from fastapi.responses import HTMLResponse
+    from app.api.routes.auth import decode_token as _dec
+    from app.models.user import User as _U
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="No.")
+    try:
+        uid = _dec(authorization.split(" ", 1)[1])
+        u = db.query(_U).filter(_U.id == uid).first()
+    except Exception:
+        raise HTTPException(status_code=401, detail="No.")
+    if not u or (u.role or "user") != "admin" or u.deleted_at is not None:
+        raise HTTPException(status_code=403, detail="No.")
+    return HTMLResponse(_panel_html())
+
+
+def _panel_html() -> str:
     html = """<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -591,7 +683,7 @@ async function uploadFile() {
   var fd = new FormData();
   fd.append('file', selectedFile);
   try {
-    var res = await fetch('/documents/upload', { method: 'POST', body: fd });
+    var res = await fetch('/documents/upload', { method: 'POST', body: fd, headers: { 'Authorization': 'Bearer ' + _jwt } });
     var data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Error al subir');
     status.innerHTML = '⏳ Indexando <strong>' + data.filename + '</strong>...';
@@ -610,7 +702,7 @@ async function pollJob(jobId) {
   var status = document.getElementById('status');
   var interval = setInterval(async function() {
     try {
-      var res = await fetch('/documents/jobs/' + jobId);
+      var res = await fetch('/documents/jobs/' + jobId, { headers: ah() });
       var data = await res.json();
       if (data.status === 'done') {
         clearInterval(interval);
@@ -627,7 +719,7 @@ async function pollJob(jobId) {
 async function loadDocs() {
   var list = document.getElementById('docs-list');
   try {
-    var res = await fetch('/documents');
+    var res = await fetch('/documents', { headers: ah() });
     var data = await res.json();
     if (!data.documents || data.documents.length === 0) {
       list.innerHTML = '<em style="color:#aaa;font-size:13px;">No hay documentos indexados aún</em>';
@@ -643,7 +735,7 @@ async function loadDocs() {
 
 async function deleteDoc(filename) {
   if (!confirm('¿Eliminar ' + filename + ' de la RAG?')) return;
-  await fetch('/documents/' + encodeURIComponent(filename), { method: 'DELETE' });
+  await fetch('/documents/' + encodeURIComponent(filename), { method: 'DELETE', headers: ah() });
   loadDocs();
 }
 
@@ -678,7 +770,7 @@ async function uploadFileB() {
   var dt = document.querySelector('input[name="doctype-b"]:checked');
   fd.append('doc_type', dt ? dt.value : 'book');
   try {
-    var res = await fetch('/documents/cognitive/upload', { method: 'POST', body: fd });
+    var res = await fetch('/documents/cognitive/upload', { method: 'POST', body: fd, headers: { 'Authorization': 'Bearer ' + _jwt } });
     var data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Error al subir');
     status.innerHTML = '⏳ Anonimizando e indexando <strong>' + data.filename + '</strong>... (la anonimización tarda ~1 min por caso)';
@@ -697,7 +789,7 @@ async function pollJobB(jobId) {
   var status = document.getElementById('status-b');
   var interval = setInterval(async function() {
     try {
-      var res = await fetch('/documents/jobs/' + jobId);
+      var res = await fetch('/documents/jobs/' + jobId, { headers: ah() });
       var data = await res.json();
       if (data.status === 'done') {
         clearInterval(interval);
@@ -714,7 +806,7 @@ async function pollJobB(jobId) {
 async function loadDocsB() {
   var list = document.getElementById('docs-list-b');
   try {
-    var res = await fetch('/documents/cognitive');
+    var res = await fetch('/documents/cognitive', { headers: ah() });
     var data = await res.json();
     if (!data.documents || data.documents.length === 0) {
       list.innerHTML = '<em style="color:#aaa;font-size:13px;">RAG B vacía — aún no hay corpus cognitivo</em>';
@@ -730,12 +822,12 @@ async function loadDocsB() {
 
 async function deleteDocB(filename) {
   if (!confirm('¿Eliminar ' + filename + ' de la RAG B (cognitiva)?')) return;
-  await fetch('/documents/cognitive/' + encodeURIComponent(filename), { method: 'DELETE' });
+  await fetch('/documents/cognitive/' + encodeURIComponent(filename), { method: 'DELETE', headers: ah() });
   loadDocsB();
 }
 
 // ── ADMIN AUTH ───────────────────────────────────────────────────────────────
-var _jwt = '';
+var _jwt = (window.__TDM_TOKEN || '');
 async function adminLogin() {
   var email = document.getElementById('adm-email').value.trim();
   var pass  = document.getElementById('adm-pass').value;
@@ -853,4 +945,4 @@ async function addTok(email) {
 </div><!-- /admin-content -->
 </body>
 </html>"""
-    return HTMLResponse(html)
+    return html

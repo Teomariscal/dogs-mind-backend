@@ -393,16 +393,55 @@ def validate_invite(
     return ValidateInviteResponse(valid=False)
 
 
+# ── FUERZA BRUTA EN LA ENTRADA (15-dic-2026) ────────────────────────────────
+# El mensaje de error ya era uniforme, asi que no se podia averiguar si un email
+# existe; lo que no habia era limite de intentos: se podian probar contraseñas
+# de una en una sin freno. Mismo patron que el limitador de invitaciones de
+# arriba, pero por IP **y** por email, para que ni una IP pueda recorrer muchas
+# cuentas ni muchas IPs machacar una sola.
+_LOGIN_FAILS: dict = _defaultdict_inv(list)
+LOGIN_MAX_FAILS = 10               # por ventana
+LOGIN_WINDOW_MIN = 15              # minutos
+
+
+def _login_bloqueado(clave: str) -> int:
+    """Segundos que faltan, o 0 si puede intentarlo."""
+    now = _dt_inv.utcnow()
+    corte = now - _td_inv(minutes=LOGIN_WINDOW_MIN)
+    fallos = [t for t in _LOGIN_FAILS.get(clave, []) if t > corte]
+    _LOGIN_FAILS[clave] = fallos
+    if len(fallos) >= LOGIN_MAX_FAILS:
+        return max(int((fallos[0] + _td_inv(minutes=LOGIN_WINDOW_MIN) - now).total_seconds()), 30)
+    return 0
+
+
 @router.post("/login", response_model=AuthResponse)
-def login(req: LoginRequest, db: Session = Depends(get_db)):
+def login(req: LoginRequest, request: _Request_inv, db: Session = Depends(get_db)):
     # Email normalizado lowercase + búsqueda case-insensitive — fix para usuarios
     # que se registraron con email en mayúscula vía autocomplete del navegador.
     from sqlalchemy import func
     email_norm = (req.email or "").strip().lower()
+
+    ip = _invite_client_ip(request)
+    for clave in ("ip:" + ip, "em:" + email_norm):
+        espera = _login_bloqueado(clave)
+        if espera:
+            raise HTTPException(
+                status_code=429,
+                detail="Demasiados intentos. Prueba otra vez en unos minutos.",
+                headers={"Retry-After": str(espera)},
+            )
+
     user = db.query(User).filter(func.lower(User.email) == email_norm).first()
     if not user or user.deleted_at is not None or not verify_password(req.password, user.password_hash):
+        ahora = _dt_inv.utcnow()
+        _LOGIN_FAILS["ip:" + ip].append(ahora)
+        _LOGIN_FAILS["em:" + email_norm].append(ahora)
         # Mensaje uniforme aunque la cuenta esté eliminada (no leak de existencia/estado)
         raise HTTPException(status_code=401, detail="Email o contraseña incorrectos")
+
+    # Entrada correcta: se limpia el contador de esa cuenta.
+    _LOGIN_FAILS.pop("em:" + email_norm, None)
 
     return AuthResponse(
         token=create_token(str(user.id)),

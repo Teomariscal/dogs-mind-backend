@@ -39,6 +39,23 @@ paso "Metiendo el frontend en las dos"
 npx cap sync ios >/dev/null && npx cap sync android >/dev/null
 ok "sincronizado"
 
+# ── SIN COMENTARIOS DENTRO DEL BINARIO (15-dic-2026) ────────────────────────
+# Lo mismo que en la web: `cap sync` copia `frontend/` tal cual, asi que las
+# notas de trabajo viajaban tambien dentro de la app instalada, donde se leen
+# descomprimiendo el paquete. Se limpian las DOS copias, no `frontend/`.
+paso "Quitando los comentarios de las dos copias"
+LIMPIA="$RAIZ/tools/publicacion"
+[ -d "$LIMPIA/node_modules/terser" ] || ( cd "$LIMPIA" && npm install terser --silent --no-audit --no-fund )
+for COPIA in ios/App/App/public android/app/src/main/assets/public; do
+  ABS="$RAIZ/mobile/$COPIA"
+  ( cd "$LIMPIA" && node limpiar_html.js "$ABS/index.html" "$ABS/index.tmp" >/dev/null )
+  mv "$ABS/index.tmp" "$ABS/index.html"
+  for J in "$ABS"/*.js; do ( cd "$LIMPIA" && node limpiar_js.js "$J" >/dev/null ); done
+  grep -q "__DM_VERSION__" "$COPIA/index.html" || malo "la limpieza se llevo el sello de version en $COPIA"
+  grep -qiE "palabras del founder|sus palabras" "$COPIA/index.html" && malo "quedan comentarios internos en $COPIA"
+done
+ok "las dos copias salen sin comentarios"
+
 # ── SELLO DE VERSION (17-sep-2026) ──────────────────────────────────────────
 # La app no enseñaba su version por ningun lado y eso costo TRES cacerias de
 # fallos inexistentes (6-sep muro de pago, 8-sep Niaz 2, 13-sep relazione): en

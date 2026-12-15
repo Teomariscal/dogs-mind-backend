@@ -153,12 +153,25 @@ def run_clinical_analysis(
             "Do NOT use Spanish at any point in the output.\n"
         )
     elif lang == "it":
+        # El prompt de arriba trae los titulos en castellano y antes aqui solo se
+        # pedia "traducelo todo": el modelo improvisaba cada vez y la app, que
+        # parte el informe por esos titulos, no siempre sabia donde cortar. Por
+        # eso el informe italiano salia a medias en castellano. Ahora se le dan
+        # los titulos EXACTOS que tiene que escribir. (15-dic-2026)
         lang_instruction = (
             "\nISTRUZIONE DI LINGUA: scrivi l'intera analisi in ITALIANO. "
             "Ogni intestazione, banner, etichetta, punto elenco e frase deve essere in "
-            "italiano, INCLUSI i titoli racchiusi tra linee decorative "
-            "(es. 'SÍNTESIS ABC' → 'SINTESI ABC', 'SÍNTESIS' → 'SINTESI'). "
-            "Non lasciare NESSUNA parola in spagnolo in nessun punto dell'output.\n"
+            "italiano. Non lasciare NESSUNA parola in spagnolo in nessun punto dell'output.\n"
+            "\nUSA ESATTAMENTE QUESTE INTESTAZIONI, senza cambiarle:\n"
+            "  'SÍNTESIS ABC' (tra le linee decorative) → 'SINTESI ABC'\n"
+            "  '## BLOQUE A — ANTECEDENTE'  → '## BLOCCO A — ANTECEDENTE'\n"
+            "  '## BLOQUE B — CONDUCTA'     → '## BLOCCO B — COMPORTAMENTO'\n"
+            "  '## BLOQUE C — HIPÓTESIS REFORZADORA' → '## BLOCCO C — IPOTESI DI RINFORZO'\n"
+            "  'ANÁLISIS COMPLETO' (tra le linee decorative) → 'ANALISI COMPLETA'\n"
+            "  '## HIPÓTESIS FUNCIONAL'     → '## IPOTESI FUNZIONALE'\n"
+            "  '## HIPÓTESIS DE CONDUCTA'   → '## IPOTESI COMPORTAMENTALE'\n"
+            "Le altre intestazioni traducile in italiano mantenendo il formato "
+            "'## TITOLO' e le linee decorative dove ci sono.\n"
             + _termino_it()
         )
     else:

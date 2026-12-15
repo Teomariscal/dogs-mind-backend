@@ -14926,7 +14926,7 @@ function activateVideoRecording() {
   var btn = document.getElementById("btn-add-video");
   var thumb = document.getElementById("video-thumb-wrap");
   if (btn) {
-    btn.innerHTML = "&#x2705; Video a&ntilde;adido &mdash; <span style=\"font-weight:400;\">toca para cambiar</span>";
+    btn.innerHTML = _i18nText('vid_anadido', "&#x2705; Video a&ntilde;adido &mdash; <span style=\"font-weight:400;\">toca para cambiar</span>");
     btn.style.background = "rgba(42,90,42,0.08)";
   }
   if (thumb) {
@@ -15317,7 +15317,7 @@ function registerUser() {
       goTo('s-home');
     }
   })
-  .catch(function() { alert('Error de conexión. Inténtalo de nuevo.'); });
+  .catch(function() { alert(_i18nText('err_conexion_reintenta', 'Error de conexión. Inténtalo de nuevo.')); });
 }
 
 // ── AVATAR DATA ──────────────────────────────
@@ -17740,7 +17740,7 @@ async function sendMsg() {
   } catch(e) {
     tyEl.remove();
     document.getElementById('send-btn').disabled = false;
-    showToast('Error de conexión.');
+    showToast(_i18nText('err_conexion', 'Error de conexión.'));
     _avatarHistory.pop();
   }
 }
@@ -20040,7 +20040,7 @@ function getVal(id, fallback) {
       localStorage.removeItem('dm_login_dest');
       goTo(dest);
     })
-    .catch(function() { alert('Error de conexión. Inténtalo de nuevo.'); });
+    .catch(function() { alert(_i18nText('err_conexion_reintenta', 'Error de conexión. Inténtalo de nuevo.')); });
   }
 
   // ── Fetch balance desde backend ───────────────────────────────────────────
@@ -21718,7 +21718,7 @@ function getVal(id, fallback) {
     // D-002: en iOS la compra de tokens va por IAP (RevenueCat), nunca por Stripe.
     if (dmIsNativeApp()) { dmRcBuyTokens(pack); return; }
     var jwt = getJWT();
-    if (!jwt) { alert('Inicia sesión para comprar créditos.'); goToLogin('s-tokens'); return; }
+    if (!jwt) { alert(_i18nText('err_login_creditos', 'Inicia sesión para comprar créditos.')); goToLogin('s-tokens'); return; }
 
     // Abrir ventana AHORA (en el click = síncrono = no bloqueada)
     var win = window.open('', '_blank');
@@ -21741,7 +21741,7 @@ function getVal(id, fallback) {
     })
     .catch(function() {
       if (win) win.close();
-      alert('Error de conexión.');
+      alert(_i18nText('err_conexion', 'Error de conexión.'));
     });
   }
 
@@ -21802,10 +21802,10 @@ function getVal(id, fallback) {
     var btn = document.getElementById('cp-modal-confirm-btn');
     err.style.display = 'none';
 
-    if (!cur || !nw || !cf) { err.textContent = 'Rellena todos los campos.'; err.style.display = 'block'; return; }
-    if (nw.length < 6) { err.textContent = 'La contraseña nueva debe tener al menos 6 caracteres.'; err.style.display = 'block'; return; }
-    if (nw !== cf) { err.textContent = 'Las dos contraseñas nuevas no coinciden.'; err.style.display = 'block'; return; }
-    if (nw === cur) { err.textContent = 'La nueva contraseña debe ser distinta de la actual.'; err.style.display = 'block'; return; }
+    if (!cur || !nw || !cf) { err.textContent = _i18nText('err_campos_vacios', 'Rellena todos los campos.'); err.style.display = 'block'; return; }
+    if (nw.length < 6) { err.textContent = _i18nText('err_pass_corta', 'La contraseña nueva debe tener al menos 6 caracteres.'); err.style.display = 'block'; return; }
+    if (nw !== cf) { err.textContent = _i18nText('err_pass_distintas', 'Las dos contraseñas nuevas no coinciden.'); err.style.display = 'block'; return; }
+    if (nw === cur) { err.textContent = _i18nText('err_pass_igual', 'La nueva contraseña debe ser distinta de la actual.'); err.style.display = 'block'; return; }
 
     btn.disabled = true; btn.textContent = '...';
     fetch(API_URL + '/auth/change-password', {
@@ -21822,10 +21822,10 @@ function getVal(id, fallback) {
         return;
       }
       closeChangePasswordModal();
-      showToast('Contraseña actualizada');
+      showToast(_i18nText('pass_actualizada', 'Contraseña actualizada'));
     })
     .catch(function() {
-      err.textContent = 'Error de conexión. Inténtalo más tarde.';
+      err.textContent = _i18nText('err_conexion_tarde', 'Error de conexión. Inténtalo más tarde.');
       err.style.display = 'block';
       btn.disabled = false; btn.textContent = 'Cambiar';
     });
@@ -21834,7 +21834,7 @@ function getVal(id, fallback) {
   // ── GDPR/CCPA: Descargar datos personales (DSAR) ──────────────────────────
   function downloadMyData() {
     var jwt = getJWT();
-    if (!jwt) { alert('Inicia sesión primero.'); return; }
+    if (!jwt) { alert(_i18nText('err_login_primero', 'Inicia sesión primero.')); return; }
     fetch(API_URL + '/auth/me/data-export', { headers: authHeaders() })
     .then(function(r) {
       if (!r.ok) throw new Error('export_failed');
@@ -21854,7 +21854,7 @@ function getVal(id, fallback) {
       }, 100);
       showToast('Datos exportados');
     })
-    .catch(function() { alert('No se pudo descargar el archivo. Inténtalo más tarde.'); });
+    .catch(function() { alert(_i18nText('err_descarga', 'No se pudo descargar el archivo. Inténtalo más tarde.')); });
   }
 
   // ── GDPR/CCPA + Apple 5.1.1(v): Eliminar cuenta ───────────────────────────
@@ -21934,7 +21934,7 @@ function getVal(id, fallback) {
       // Espera 2 seg y consulta el balance actualizado
       setTimeout(function() {
         fetchBalance();
-        showToast('¡Créditos añadidos a tu cuenta!');
+        showToast(_i18nText('creditos_anadidos', '¡Créditos añadidos a tu cuenta!'));
       }, 2000);
     }
   })();
@@ -22483,7 +22483,7 @@ function getVal(id, fallback) {
     if (!text) return;
 
     var jwt = getJWT();
-    if (!jwt) { showToast('Inicia sesión para usar el chat.'); goToLogin('s-chat'); return; }
+    if (!jwt) { showToast(_i18nText('err_login_chat', 'Inicia sesión para usar el chat.')); goToLogin('s-chat'); return; }
 
     var msgs = document.getElementById('refine-messages');
     var btn  = document.getElementById('refine-send-btn');
@@ -23231,7 +23231,7 @@ async function analyzeWithAI() {
 
     if (videoFile) {
       // ── Multipart request with video ──────────────────────────────────────
-      btn.textContent = '⏳ Procesando vídeo…';
+      btn.textContent = _i18nText('vid_procesando', '⏳ Procesando vídeo…');
       var fd = new FormData();
       fd.append('anamnesis_json', JSON.stringify(anamnesisPayload));
       fd.append('video', videoFile, videoFile.name);
@@ -23264,9 +23264,9 @@ async function analyzeWithAI() {
     }
 
     if (res.status === 401) {
-      showToast('Inicia sesión para analizar.');
+      showToast(_i18nText('err_login_analizar', 'Inicia sesión para analizar.'));
       goToLogin('s-anamnesis');
-      btn.textContent = 'Analizar con IA →';
+      btn.textContent = _i18nText('btn_analizar_ia', 'Analizar con IA →');
       btn.disabled = false;
       return;
     }
@@ -23276,7 +23276,7 @@ async function analyzeWithAI() {
       var _cost = window._attachedVideo ? 4 : 3;
       showRechargeNotice(_cost);
       goTo('s-planes');
-      btn.textContent = 'Analizar con IA →';
+      btn.textContent = _i18nText('btn_analizar_ia', 'Analizar con IA →');
       btn.disabled = false;
       return;
     }
@@ -23326,7 +23326,7 @@ async function analyzeWithAI() {
     goTo('s-anamnesis');
     console.warn('analyzeWithAI error:', e && e.message ? e.message : e);
   } finally {
-    btn.textContent = 'Analizar con IA →';
+    btn.textContent = _i18nText('btn_analizar_ia', 'Analizar con IA →');
     btn.disabled = false;
   }
 }
@@ -23337,8 +23337,8 @@ function splitAnalysisParts(text) {
   // Aceptar marcadores ES y EN (Sonnet a veces los traduce):
   // SÍNTESIS ABC / SINTESIS ABC / ABC SYNTHESIS
   // ANÁLISIS COMPLETO / ANALISIS COMPLETO / FULL ANALYSIS / COMPLETE ANALYSIS
-  var sMarkers = ['SÍNTESIS ABC', 'SINTESIS ABC', 'ABC SYNTHESIS', 'ABC SUMMARY'];
-  var cMarkers = ['ANÁLISIS COMPLETO', 'ANALISIS COMPLETO', 'FULL ANALYSIS', 'COMPLETE ANALYSIS'];
+  var sMarkers = ['SÍNTESIS ABC', 'SINTESIS ABC', 'SINTESI ABC', 'ABC SYNTHESIS', 'ABC SUMMARY'];
+  var cMarkers = ['ANÁLISIS COMPLETO', 'ANALISIS COMPLETO', 'ANALISI COMPLETA', 'FULL ANALYSIS', 'COMPLETE ANALYSIS'];
 
   var idxS = -1, lenS = 0;
   for (var i = 0; i < sMarkers.length; i++) {
@@ -23414,8 +23414,11 @@ function extractH2Sections(text) {
 
 function extractSectionByLetter(text, letter) {
   if (!text) return '';
-  // Acepta: ## [BLOQUE/BLOCK/SECTION ]?LETTER[separator|EOL]
-  var startRe = new RegExp('^[ \\t]*##[ \\t]+(?:BLOQUE[ \\t]+|BLOCK[ \\t]+|SECTION[ \\t]+)?' + letter + '(?:[ \\t]*$|[ \\t]*[\\-—–:][ \\t])', 'i');
+  // Acepta: ## [BLOQUE/BLOCCO/BLOCK/SECTION/SEZIONE ]?LETTER[separator|EOL]
+  // BLOCCO y SEZIONE faltaban: el informe italiano dice "## BLOCCO A — ANTECEDENTE"
+  // y esta funcion no casaba nada, asi que las tres tarjetas ABC salian VACIAS
+  // para el profesional italiano. Mismo fallo que tuvo Pet Owner. (15-dic-2026)
+  var startRe = new RegExp('^[ \\t]*##[ \\t]+(?:BLOQUE[ \\t]+|BLOCCO[ \\t]+|BLOCK[ \\t]+|SECTION[ \\t]+|SEZIONE[ \\t]+)?' + letter + '(?:[ \\t]*$|[ \\t]*[\\-—–:][ \\t])', 'i');
   var anyH2 = /^[ \t]*##[^#]/;
   var lines = text.split('\n');
   var inside = false;
@@ -23701,19 +23704,19 @@ function fillABCScreen(dogName, analysisText, sources) {
     }
   } else {
     // ── Formato antiguo: mapear secciones al diseño ABC ──
-    var oldA = extractSection(sintesis, 'A\s*[—–-]+\s*ANTECEDENT');
-    var oldPred = extractSubSection(sintesis, 'Predisposing|Predisponentes|Factores predisponentes');
-    var oldSett = extractSubSection(sintesis, 'Setting event|Eventos contextuales|Disposicionales');
-    var oldProx = extractSubSection(sintesis, 'Proximal|Discriminative|Discriminativo');
+    var oldA = extractSection(sintesis, 'antecedent');
+    var oldPred = extractSubSection(sintesis, 'Predisposing|Predisponentes|Factores predisponentes|Predisponenti|Fattori predisponenti');
+    var oldSett = extractSubSection(sintesis, 'Setting event|Eventos contextuales|Disposicionales|Eventi contestuali|Disposizionali');
+    var oldProx = extractSubSection(sintesis, 'Proximal|Discriminative|Discriminativo|Prossimale|Discriminativi');
     renderItems('abc-a-vars', oldPred || oldA);
     renderItems('abc-a-ec',   oldSett);
     renderItems('abc-a-ed',   oldProx);
-    renderItems('abc-b-items', extractSection(sintesis, 'B\s*[—–-]+\s*BEHAV|B\s*[—–-]+\s*CONDUCT'));
-    renderItems('abc-c-items', extractSection(sintesis, 'C\s*[—–-]+\s*CONSEQ|C\s*[—–-]+\s*CONSECUEN|C\s*[—–-]+\s*HIPÓTE|C\s*[—–-]+\s*MAINT'));
+    renderItems('abc-b-items', extractSection(sintesis, 'behav|conduct|comport'));
+    renderItems('abc-c-items', extractSection(sintesis, 'conseq|consecuen|consegu|hipóte|hipote|ipotes|manten|maint'));
   }
 
   // ── Summary: hipótesis funcional ──
-  var hypothesis = extractSection(completo, 'HIPÓTESIS FUNCIONAL|HIPOTESIS FUNCIONAL|FUNCTIONAL HYPOTHESIS');
+  var hypothesis = extractSection(completo, 'HIPÓTESIS FUNCIONAL|HIPOTESIS FUNCIONAL|IPOTESI FUNZIONALE|FUNCTIONAL HYPOTHESIS');
   // Pet Owner: la última sección ES el resumen. Antes caía al fallback de la
   // primera línea y pintaba el título del documento como si fuera la hipótesis.
   if (!hypothesis && window._abcPetOwnerSummary) hypothesis = window._abcPetOwnerSummary;
@@ -23723,7 +23726,7 @@ function fillABCScreen(dogName, analysisText, sources) {
 
   // ── Pantalla análisis completo ──
   var titleEl = document.getElementById('full-analysis-title');
-  if (titleEl) titleEl.textContent = 'Análisis completo — ' + dogName;
+  if (titleEl) titleEl.textContent = _i18nText('lbl_analisis_completo', 'Análisis completo — ') + dogName;
 
   var bodyEl = document.getElementById('full-analysis-body');
   if (bodyEl) bodyEl.innerHTML = markdownToHtml(completo);
@@ -26476,6 +26479,39 @@ function endTourIntro() {
       pp_l4_8:                 '<strong style="color:var(--text);">Stripe</strong> (USA/UE) — pagos en web. Los datos de tu tarjeta NO pasan por nuestros servidores; los gestiona Stripe directamente. <a href="https://stripe.com/privacy" target="_blank" style="color:var(--green);">Su política →</a>',
       pp_l4_9:                 '<strong style="color:var(--text);">Apple</strong> (USA/UE) — In-App Purchase en iOS cuando aplique. Los pagos en App Store los gestiona Apple. <a href="https://www.apple.com/legal/privacy/es-ww/" target="_blank" style="color:var(--green);">Su política →</a>',
       pp_l4_10:                '<strong style="color:var(--text);">RevenueCat</strong> (USA) — gestión de compras in-app y suscripciones en iOS; valida los recibos de compra de Apple. <a href="https://www.revenuecat.com/privacy" target="_blank" style="color:var(--green);">Su política →</a>',
+      pass_actualizada:        'Contraseña actualizada',
+      creditos_anadidos:       '¡Créditos añadidos a tu cuenta!',
+      err_login_chat:          'Inicia sesión para usar el chat.',
+      err_login_analizar:      'Inicia sesión para analizar.',
+      vid_anadido:             '&#x2705; Video a&ntilde;adido &mdash; <span style=\"font-weight:400;\">toca para cambiar</span>',
+      err_conexion_reintenta:  'Error de conexión. Inténtalo de nuevo.',
+      err_conexion:            'Error de conexión.',
+      err_conexion_tarde:      'Error de conexión. Inténtalo más tarde.',
+      err_login_creditos:      'Inicia sesión para comprar créditos.',
+      err_login_primero:       'Inicia sesión primero.',
+      err_campos_vacios:       'Rellena todos los campos.',
+      err_pass_corta:          'La contraseña nueva debe tener al menos 6 caracteres.',
+      err_pass_distintas:      'Las dos contraseñas nuevas no coinciden.',
+      err_pass_igual:          'La nueva contraseña debe ser distinta de la actual.',
+      err_descarga:            'No se pudo descargar el archivo. Inténtalo más tarde.',
+      vid_procesando:          '⏳ Procesando vídeo…',
+      btn_analizar_ia:         'Analizar con IA →',
+      lbl_analisis_completo:   'Análisis completo — ',
+      nueva_version:           'Nueva versión disponible',
+      rf_sin_perros:           'Todavía no hay perros dados de alta.',
+      rf_sin_perros_2:         'Cada perro del refugio tiene su ficha.',
+      rf_sin_hacer:            'sin hacer',
+      rf_sin_pruebas:          'Sin pruebas valoradas todavía.',
+      rf_sin_traslados:        'Sin traslados anotados.',
+      rf_sin_sanitarias:       'Sin entradas sanitarias.',
+      rf_codigo_no_existe:     'No hay ningún perro con ese código en este refugio.',
+      rf_codigo_otro:          'Ese código no corresponde a ningún perro de este refugio.',
+      ed_mete_codigo:          'Mete el código del perro para ver sus casos.',
+      ed_sin_casos:            'Sin casos abiertos. Puede empezar hasta tres.',
+      plan_escribiendo:        'Escribiendo el plan…',
+      plan_titulo:             'Plan de intervención',
+      plan_generando:          'Generando el plan…',
+      plan_generar:            'Generar el plan con el motor',
       pp_h4c:                  '4c. Transferencias internacionales de datos',
       pp_p4c_1:                'Algunos proveedores de la lista anterior están establecidos <strong style="color:var(--text);">fuera del Espacio Económico Europeo</strong>, en Estados Unidos: Anthropic, Voyage AI, Netlify, Resend y Stripe. El alojamiento del backend y la base de datos (Railway), el almacenamiento vectorial (Qdrant Cloud) y la analítica (Plausible) permanecen en la Unión Europea.',
       pp_p4c_2:                'Esas transferencias se amparan en los acuerdos de tratamiento suscritos con cada proveedor, que incorporan las <strong style="color:var(--text);">Cláusulas Contractuales Tipo</strong> aprobadas por la Comisión Europea (artículo 46.2.c del RGPD) y, cuando el proveedor está certificado, el <strong style="color:var(--text);">EU-U.S. Data Privacy Framework</strong>. Puedes pedir copia escribiendo a <a href="mailto:privacy@thedogsmind.net" style="color:var(--green);">privacy@thedogsmind.net</a>.',
@@ -27770,6 +27806,39 @@ function endTourIntro() {
       pp_l4_10:                '<strong style="color:var(--text);">RevenueCat</strong> (USA) — in-app purchase and subscription management on iOS; validates Apple purchase receipts. <a href="https://www.revenuecat.com/privacy" target="_blank" style="color:var(--green);">Their policy →</a>',
       pp_h_lawful:             '4b. Legal basis for processing (GDPR)',
       pp_p_lawful:             'We process your personal data based on (a) <strong>your consent</strong> upon registration and acceptance of this policy, (b) <strong>contract performance</strong> (account management, delivery of analyses and plans), and (c) <strong>legitimate interest</strong> in improving service quality, preventing fraud, and maintaining security. You can withdraw consent at any time by deleting your account.',
+      pass_actualizada:        'Password updated',
+      creditos_anadidos:       'Credits added to your account!',
+      err_login_chat:          'Sign in to use the chat.',
+      err_login_analizar:      'Sign in to analyze.',
+      vid_anadido:             '&#x2705; Video added &mdash; <span style=\"font-weight:400;\">tap to change</span>',
+      err_conexion_reintenta:  'Connection error. Please try again.',
+      err_conexion:            'Connection error.',
+      err_conexion_tarde:      'Connection error. Please try again later.',
+      err_login_creditos:      'Sign in to buy credits.',
+      err_login_primero:       'Sign in first.',
+      err_campos_vacios:       'Fill in every field.',
+      err_pass_corta:          'The new password must be at least 6 characters.',
+      err_pass_distintas:      'The two new passwords do not match.',
+      err_pass_igual:          'The new password must be different from the current one.',
+      err_descarga:            'The file could not be downloaded. Please try again later.',
+      vid_procesando:          '⏳ Processing video…',
+      btn_analizar_ia:         'Analyze with AI →',
+      lbl_analisis_completo:   'Full analysis — ',
+      nueva_version:           'New version available',
+      rf_sin_perros:           'No dogs registered yet.',
+      rf_sin_perros_2:         'Every dog in the shelter has its own record.',
+      rf_sin_hacer:            'not done',
+      rf_sin_pruebas:          'No tests rated yet.',
+      rf_sin_traslados:        'No transfers recorded.',
+      rf_sin_sanitarias:       'No health entries.',
+      rf_codigo_no_existe:     'No dog with that code in this shelter.',
+      rf_codigo_otro:          'That code does not match any dog in this shelter.',
+      ed_mete_codigo:          'Enter the dog\'s code to see its cases.',
+      ed_sin_casos:            'No open cases. Up to three can be started.',
+      plan_escribiendo:        'Writing the plan…',
+      plan_titulo:             'Intervention plan',
+      plan_generando:          'Generating the plan…',
+      plan_generar:            'Generate the plan with the engine',
       pp_h4c:                  '4c. International data transfers',
       pp_p4c_1:                'Some of the providers listed above are established <strong style="color:var(--text);">outside the European Economic Area</strong>, in the United States: Anthropic, Voyage AI, Netlify, Resend and Stripe. Backend and database hosting (Railway), vector storage (Qdrant Cloud) and analytics (Plausible) remain within the European Union.',
       pp_p4c_2:                'These transfers rely on the data processing agreements signed with each provider, which incorporate the <strong style="color:var(--text);">Standard Contractual Clauses</strong> approved by the European Commission (GDPR Article 46(2)(c)) and, where the provider is certified, the <strong style="color:var(--text);">EU-U.S. Data Privacy Framework</strong>. You can request a copy by writing to <a href="mailto:privacy@thedogsmind.net" style="color:var(--green);">privacy@thedogsmind.net</a>.',
@@ -29084,6 +29153,39 @@ function endTourIntro() {
           pp_l4_8:                 '<strong style="color:var(--text);">Stripe</strong> (USA/UE) — pagamenti sul web. I dati della tua carta NON passano dai nostri server; li gestisce Stripe direttamente. <a href="https://stripe.com/privacy" target="_blank" style="color:var(--green);">La loro informativa →</a>',
           pp_l4_9:                 "<strong style=\"color:var(--text);\">Apple</strong> (USA/UE) — In-App Purchase su iOS quando applicabile. I pagamenti sull'App Store li gestisce Apple. <a href=\"https://www.apple.com/legal/privacy/it/\" target=\"_blank\" style=\"color:var(--green);\">La loro informativa →</a>",
           pp_l4_10:                "<strong style=\"color:var(--text);\">RevenueCat</strong> (USA) — gestione degli acquisti in-app e degli abbonamenti su iOS; convalida le ricevute d'acquisto di Apple. <a href=\"https://www.revenuecat.com/privacy\" target=\"_blank\" style=\"color:var(--green);\">La loro informativa →</a>",
+      pass_actualizada:        'Password aggiornata',
+      creditos_anadidos:       'Crediti aggiunti al tuo account!',
+      err_login_chat:          'Accedi per usare la chat.',
+      err_login_analizar:      'Accedi per analizzare.',
+      vid_anadido:             '&#x2705; Video aggiunto &mdash; <span style=\"font-weight:400;\">tocca per cambiarlo</span>',
+      err_conexion_reintenta:  'Errore di connessione. Riprova.',
+      err_conexion:            'Errore di connessione.',
+      err_conexion_tarde:      'Errore di connessione. Riprova più tardi.',
+      err_login_creditos:      'Accedi per acquistare crediti.',
+      err_login_primero:       'Accedi prima.',
+      err_campos_vacios:       'Compila tutti i campi.',
+      err_pass_corta:          'La nuova password deve avere almeno 6 caratteri.',
+      err_pass_distintas:      'Le due nuove password non coincidono.',
+      err_pass_igual:          'La nuova password deve essere diversa da quella attuale.',
+      err_descarga:            'Non è stato possibile scaricare il file. Riprova più tardi.',
+      vid_procesando:          '⏳ Elaborazione del video…',
+      btn_analizar_ia:         'Analizza con IA →',
+      lbl_analisis_completo:   'Analisi completa — ',
+      nueva_version:           'Nuova versione disponibile',
+      rf_sin_perros:           'Non ci sono ancora cani registrati.',
+      rf_sin_perros_2:         'Ogni cane del canile ha la sua scheda.',
+      rf_sin_hacer:            'da fare',
+      rf_sin_pruebas:          'Nessuna prova ancora valutata.',
+      rf_sin_traslados:        'Nessun trasferimento annotato.',
+      rf_sin_sanitarias:       'Nessuna voce sanitaria.',
+      rf_codigo_no_existe:     'Nessun cane con questo codice in questo canile.',
+      rf_codigo_otro:          'Questo codice non corrisponde a nessun cane di questo canile.',
+      ed_mete_codigo:          'Inserisci il codice del cane per vedere i suoi casi.',
+      ed_sin_casos:            'Nessun caso aperto. Se ne possono aprire fino a tre.',
+      plan_escribiendo:        'Sto scrivendo il piano…',
+      plan_titulo:             'Piano d\'intervento',
+      plan_generando:          'Sto generando il piano…',
+      plan_generar:            'Genera il piano con il motore',
       pp_h4c:                  '4c. Trasferimenti internazionali di dati',
       pp_p4c_1:                'Alcuni fornitori dell’elenco precedente hanno sede <strong style="color:var(--text);">fuori dallo Spazio Economico Europeo</strong>, negli Stati Uniti: Anthropic, Voyage AI, Netlify, Resend e Stripe. L’hosting del backend e del database (Railway), l’archiviazione vettoriale (Qdrant Cloud) e le statistiche (Plausible) restano nell’Unione Europea.',
       pp_p4c_2:                'Tali trasferimenti si fondano sugli accordi sul trattamento dei dati sottoscritti con ciascun fornitore, che incorporano le <strong style="color:var(--text);">Clausole Contrattuali Standard</strong> approvate dalla Commissione Europea (articolo 46, paragrafo 2, lettera c, del GDPR) e, quando il fornitore è certificato, l’<strong style="color:var(--text);">EU-U.S. Data Privacy Framework</strong>. Puoi chiederne copia scrivendo a <a href="mailto:privacy@thedogsmind.net" style="color:var(--green);">privacy@thedogsmind.net</a>.',
@@ -33210,7 +33312,7 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
       'box-shadow:0 8px 28px rgba(0,0,0,0.3);z-index:99999;display:flex;align-items:center;' +
       'gap:10px;font-family:inherit;font-size:13px;line-height:1.3;max-width:calc(100% - 28px);';
     b.innerHTML =
-      '<span style="flex:1;min-width:0;">Nueva versión disponible</span>' +
+      '<span style="flex:1;min-width:0;">' + _i18nText('nueva_version', 'Nueva versión disponible') + '</span>' +
       '<button id="sw-update-btn-reload" style="background:#fff;color:#4a6741;border:none;padding:7px 14px;' +
       'border-radius:100px;font-weight:600;font-size:12.5px;font-family:inherit;cursor:pointer;flex-shrink:0;">Actualizar</button>' +
       '<button id="sw-update-btn-close" aria-label="Cerrar" style="background:transparent;color:rgba(255,255,255,0.7);border:none;' +
@@ -34633,8 +34735,8 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
     if (casos) casos.textContent = lista.length;
     if (!cont) return;
     if (!lista.length) {
-      cont.innerHTML = '<p class="rf-vacio">Todavía no hay perros dados de alta.<br>' +
-                       'Cada perro del refugio tiene su ficha.</p>';
+      cont.innerHTML = '<p class="rf-vacio">' + _i18nText('rf_sin_perros', 'Todavía no hay perros dados de alta.') + '<br>' +
+                       _i18nText('rf_sin_perros_2', 'Cada perro del refugio tiene su ficha.') + '</p>';
       return;
     }
     var html = '';
@@ -34860,7 +34962,7 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
       } else if (v) {
         hechas++;
         if (e) { e.textContent = 'hecha'; e.className = 'rf-sit-estado hecha'; }
-      } else if (e) { e.textContent = 'sin hacer'; e.className = 'rf-sit-estado'; }
+      } else if (e) { e.textContent = _i18nText('rf_sin_hacer', 'sin hacer'); e.className = 'rf-sit-estado'; }
     }
     var pr = document.getElementById('rf-progreso');
     if (pr) {
@@ -34904,7 +35006,7 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
     var r = calcularIndice(_perroActivo);
     if (!r.valoradas) {
       val.textContent = '\u2014';
-      conf.textContent = 'Sin pruebas valoradas todavía.';
+      conf.textContent = _i18nText('rf_sin_pruebas', 'Sin pruebas valoradas todavía.');
       crit.innerHTML = '';
       return;
     }
@@ -34956,7 +35058,7 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
     var cont = document.getElementById('rf-bit-lista');
     if (!cont) return;
     var ts = (_perroActivo && _perroActivo.traslados) || [];
-    if (!ts.length) { cont.innerHTML = '<div class="rf-bit-vacia">Sin traslados anotados.</div>'; return; }
+    if (!ts.length) { cont.innerHTML = '<div class="rf-bit-vacia">' + _i18nText('rf_sin_traslados', 'Sin traslados anotados.') + '</div>'; return; }
     cont.innerHTML = ts.map(function (t, i) {
       return '<div class="rf-bit-fila"><span class="rf-bit-n">' + (i + 1) + '</span>' +
              '<span class="rf-bit-f">' + (t.fecha || 'sin fecha') + '</span>' +
@@ -34978,7 +35080,7 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
     var cont = document.getElementById('rf-san-lista');
     if (!cont) return;
     var es = (_perroActivo && _perroActivo.sanitario) || [];
-    if (!es.length) { cont.innerHTML = '<div class="rf-bit-vacia">Sin entradas sanitarias.</div>'; return; }
+    if (!es.length) { cont.innerHTML = '<div class="rf-bit-vacia">' + _i18nText('rf_sin_sanitarias', 'Sin entradas sanitarias.') + '</div>'; return; }
     cont.innerHTML = es.map(function (e, i) {
       var lim = function (t) { return String(t || '').replace(/[<>]/g, ''); };
       return '<div class="rf-bit-fila"><span class="rf-bit-n">' + (i + 1) + '</span>' +
@@ -35749,7 +35851,7 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
         return;
       }
     }
-    res.textContent = 'No hay ningún perro con ese código en este refugio.';
+    res.textContent = _i18nText('rf_codigo_no_existe', 'No hay ningún perro con ese código en este refugio.');
     res.className = 'rf-buscar-res no';
   };
 
@@ -35827,7 +35929,7 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
         res.textContent = (p.nombre || 'Perro sin nombre') + (((localStorage.getItem('dm_lang')||'')==='it') ? ' · la sua scheda d\u2019ingresso \u00e8 gi\u00e0 dentro.' : ' · su ficha de ingreso ya está dentro.');
         res.className = 'rf-buscar-res ok';
       } else if (c.length === 5) {
-        res.textContent = 'No hay ningún perro con ese código en este refugio.';
+        res.textContent = _i18nText('rf_codigo_no_existe', 'No hay ningún perro con ese código en este refugio.');
         res.className = 'rf-buscar-res no';
       } else { res.textContent = ''; res.className = 'rf-buscar-res'; }
     }
@@ -35841,8 +35943,8 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
 
     var cajaAb = document.getElementById('ed-abiertos');
     if (cajaAb) {
-      if (!p) { cajaAb.innerHTML = '<p class="ed-sin">Mete el código del perro para ver sus casos.</p>'; }
-      else if (!ab.length) { cajaAb.innerHTML = '<p class="ed-sin">Sin casos abiertos. Puede empezar hasta tres.</p>'; }
+      if (!p) { cajaAb.innerHTML = '<p class="ed-sin">' + _i18nText('ed_mete_codigo', 'Mete el código del perro para ver sus casos.') + '</p>'; }
+      else if (!ab.length) { cajaAb.innerHTML = '<p class="ed-sin">' + _i18nText('ed_sin_casos', 'Sin casos abiertos. Puede empezar hasta tres.') + '</p>'; }
       else {
         var h = '';
         for (var i = 0; i < ab.length; i++) {
@@ -37179,7 +37281,7 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
                           (((localStorage.getItem('dm_lang')||'')==='it') ? (' · scheda con ' + hechas + ' di 10 prove') : (' · ficha con ' + hechas + ' de 10 pruebas'));
         res.className = 'rf-buscar-res ok';
       } else if (c.length === 5) {
-        res.textContent = 'Ese código no corresponde a ningún perro de este refugio.';
+        res.textContent = _i18nText('rf_codigo_otro', 'Ese código no corresponde a ningún perro de este refugio.');
         res.className = 'rf-buscar-res no';
       } else { res.textContent = ''; res.className = 'rf-buscar-res'; }
     }
@@ -37389,7 +37491,7 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
 
       /* El plan de intervencion es una segunda llamada, y es donde se ve la
          restriccion de los cuatro escenarios. */
-      btn.textContent = 'Escribiendo el plan…';
+      btn.textContent = _i18nText('plan_escribiendo', 'Escribiendo el plan…');
       try {
         var op2 = { method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + jwt() },
@@ -37404,7 +37506,7 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
               var sep = document.createElement('div');
               sep.className = 'rf-bloque';
               sep.style.padding = '0';
-              sep.textContent = 'Plan de intervención';
+              sep.textContent = _i18nText('plan_titulo', 'Plan de intervención');
               c.appendChild(sep);
               var caja2 = document.createElement('div');
               caja2.innerHTML = (typeof window._mdToHtml === 'function') ? window._mdToHtml(plan) : plan;
@@ -37590,11 +37692,11 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
     var p = perroPorCodigo(codigo);
     if (!p) return;
     var btn = document.getElementById('ed-generar');
-    if (btn) { btn.disabled = true; btn.textContent = 'Generando el plan…'; }
+    if (btn) { btn.disabled = true; btn.textContent = _i18nText('plan_generando', 'Generando el plan…'); }
     var aviso = document.getElementById('ed-plan-aviso');
     function fallo(m) {
       if (aviso) { aviso.textContent = m; aviso.style.display = 'block'; }
-      if (btn) { btn.disabled = false; btn.textContent = 'Generar el plan con el motor'; }
+      if (btn) { btn.disabled = false; btn.textContent = _i18nText('plan_generar', 'Generar el plan con el motor'); }
     }
     if (aviso) aviso.style.display = 'none';
     if (!jwt()) return fallo('Inicia sesión en la aplicación para generar el plan.');
@@ -37648,7 +37750,7 @@ if ('serviceWorker' in navigator && !__isCapacitor) {
     } catch (e) {
       return fallo('Error de conexión con el motor. ' + (e && e.message ? e.message : ''));
     }
-    if (btn) { btn.disabled = false; btn.textContent = 'Generar el plan con el motor'; }
+    if (btn) { btn.disabled = false; btn.textContent = _i18nText('plan_generar', 'Generar el plan con el motor'); }
   };
 })();
 

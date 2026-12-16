@@ -406,6 +406,29 @@ app.add_middleware(
 )
 
 # ── Routes ────────────────────────────────────────────────────────────────────
+# ── NADA DE FUERA CONFIRMA QUE LA ZONA DE ADMIN EXISTE (16-dic-2026) ──────
+# Founder: "que nadie pueda saber cuantos usuarios tenemos ni sus mails".
+# Varios endpoints de admin cuelgan de get_current_user, que responde 401 ANTES
+# de llegar a la comprobacion de rol: ese 401 ya confirma que la ruta existe.
+# Esto reescribe a 404 cualquier 401/403 de las zonas reservadas, pase donde
+# pase. No toca el resto de la app: un usuario normal sigue viendo su 401 de
+# "inicia sesion" en las pantallas de siempre.
+from fastapi.exceptions import HTTPException as _HTTPExc
+from fastapi.responses import JSONResponse as _JSONResp
+from fastapi.requests import Request as _Req
+
+_ZONAS_MUDAS = ("/admin", "/documents")
+
+
+@app.exception_handler(_HTTPExc)
+async def _callar_zonas_reservadas(request: _Req, exc: _HTTPExc):
+    ruta = request.url.path
+    if exc.status_code in (401, 403) and any(z in ruta for z in _ZONAS_MUDAS):
+        return _JSONResp(status_code=404, content={"detail": "Not Found"})
+    return _JSONResp(status_code=exc.status_code, content={"detail": exc.detail},
+                     headers=getattr(exc, "headers", None))
+
+
 app.include_router(health.router)
 app.include_router(auth.router)
 app.include_router(payments_router.router)

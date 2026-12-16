@@ -31,7 +31,12 @@ AAB="${AAB:-mobile/android/app/build/outputs/bundle/release/app-release.aab}"
 # esta puerta da siempre "las dos tiendas llevan cosas distintas" y se convierte
 # en un grito falso que acaba ignorandose. Se normaliza igual que en
 # compilar-apps.sh, para que la comparacion siga siendo byte a byte en el resto.
-sin_sello() { sed -E "s/DM_VERSION_SELLO = '[^']*'/DM_VERSION_SELLO = '__DM_VERSION__'/g"; }
+# 16-dic-2026: el sello salia con comillas SIMPLES cuando lo escribiamos a mano,
+# pero desde el 15-dic la copia que entra en los binarios pasa por terser, que
+# normaliza las cadenas a comillas DOBLES. El patron de aqui solo miraba las
+# simples, no borraba el sello, y la puerta cantaba "las dos tiendas llevan
+# cosas distintas" cuando lo unico que cambiaba era 1.0.41 (76) contra (64).
+sin_sello() { sed -E "s/DM_VERSION_SELLO = ('[^']*'|\"[^\"]*\")/DM_VERSION_SELLO = '__DM_VERSION__'/g"; }
 
 huella_ios() {
   [ -f "$IPA" ] || { echo "SIN_IPA"; return; }

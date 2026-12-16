@@ -1,16 +1,34 @@
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, BackgroundTasks, Form
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, BackgroundTasks, Form, Header
+from app.database import get_db as _db_docs
 
 from app.api.routes.auth import get_current_user
 from app.models.user import User
 
 
-def _solo_admin(current_user: User = Depends(get_current_user)) -> User:
+def _solo_admin(authorization: str = Header(None), db=Depends(_db_docs)) -> User:
+    """16-dic-2026: antes colgaba de get_current_user, asi que sin sesion
+    respondia 401 ("Inicia sesion") y con sesion normal 403 ("Solo admin").
+    Las dos respuestas confirmaban que estos endpoints existen. Ahora todo lo
+    que no sea un admin de verdad recibe 404, igual que una ruta inventada."""
+    from app.api.routes.auth import decode_token as _dec
+    u = None
+    try:
+        if authorization and authorization.startswith("Bearer "):
+            u = db.query(User).filter(User.id == _dec(authorization.split(" ", 1)[1])).first()
+    except Exception:
+        u = None
+    if not u or u.deleted_at is not None or (getattr(u, "role", None) or "user") != "admin":
+        raise HTTPException(status_code=404, detail="Not Found")
+    return u
+
+
+def _solo_admin_viejo(current_user: User = Depends(get_current_user)) -> User:
     """Estos endpoints subian, listaban y BORRABAN el corpus de la RAG sin pedir
     nada: cualquiera en internet podia leer los nombres de los documentos y
     borrarlos. Medido el 15-dic-2026 contra produccion: `GET /documents/cognitive`
     devolvia 200 con la lista entera. Ahora exigen admin."""
     if (getattr(current_user, "role", None) or "user") != "admin":
-        raise HTTPException(status_code=403, detail="Solo admin.")
+        raise HTTPException(status_code=404, detail="Not Found")
     return current_user
 from app.models.documents import DocumentUploadResponse, DocumentListResponse, DocumentListItem
 from app.services.document_ingestion import ingest_pdf, list_indexed_documents

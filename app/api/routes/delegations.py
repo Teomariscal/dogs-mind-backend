@@ -107,10 +107,8 @@ class ReportResponse(BaseModel):
 # ── Helper de autorización ──────────────────────────────────────────────────
 def _require_admin(user: User) -> None:
     if (user.role or "").lower() != "admin":
-        raise HTTPException(
-            status_code=403,
-            detail="Acceso restringido a administradores.",
-        )
+        # 16-dic-2026: 403 -> 404. Un 403 confirma que la ruta existe.
+        raise HTTPException(status_code=404, detail="Not Found")
 
 
 def _to_delegation_response(d: Delegation) -> DelegationResponse:

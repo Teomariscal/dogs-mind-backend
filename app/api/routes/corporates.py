@@ -142,7 +142,7 @@ class CorporateIn(BaseModel):
 
 def _solo_admin(user: User):
     if (user.role or "user") != "admin":
-        raise HTTPException(status_code=403, detail="Solo admin.")
+        raise HTTPException(status_code=404, detail="Not Found")
 
 
 @router.post("/admin/corporates", status_code=201)

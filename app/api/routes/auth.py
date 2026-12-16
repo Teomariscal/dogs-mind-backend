@@ -170,13 +170,49 @@ async def get_current_user(
 
 
 # ── Endpoints ─────────────────────────────────────────────────────────────────
+from collections import defaultdict as _defaultdict_inv
+from datetime import datetime as _dt_inv, timedelta as _td_inv
+from fastapi import Request as _Request_inv
+
+# ── ENUMERACION DE CORREOS (cerrado el 16-dic-2026) ───────────────────────
+# Founder: "que nadie pueda saber cuantos usuarios tenemos ni sus mails".
+# /register respondia "Email ya registrado", asi que cualquiera podia ir
+# probando direcciones y averiguar cuales son clientes nuestros, una a una y
+# sin freno. El mensaje se queda —quitarlo deja al usuario legitimo sin saber
+# por que no puede registrarse—, pero cada acierto cuenta como intento y a los
+# 5 en media hora esa IP deja de recibir respuesta util. Un alta de verdad son
+# uno o dos intentos; un barrido son miles.
+_REG_CHOQUES: dict = _defaultdict_inv(list)
+REG_MAX_CHOQUES = 5
+REG_VENTANA_MIN = 30
+
+
+def _reg_bloqueado(ip: str) -> int:
+    now = _dt_inv.utcnow()
+    corte = now - _td_inv(minutes=REG_VENTANA_MIN)
+    hits = [t for t in _REG_CHOQUES.get(ip, []) if t > corte]
+    _REG_CHOQUES[ip] = hits
+    if len(hits) >= REG_MAX_CHOQUES:
+        return max(int((hits[0] + _td_inv(minutes=REG_VENTANA_MIN) - now).total_seconds()), 60)
+    return 0
+
+
 @router.post("/register", response_model=AuthResponse)
-def register(req: RegisterRequest, db: Session = Depends(get_db)):
+def register(req: RegisterRequest, request: _Request_inv, db: Session = Depends(get_db)):
     # Normalizar email para evitar bugs case-sensitive (autocomplete navegador
     # puede mandar emails con mayúsculas que rompen logins posteriores).
     from sqlalchemy import func
     email_norm = str(req.email).strip().lower()
+    _ip_reg = _invite_client_ip(request)
+    _espera_reg = _reg_bloqueado(_ip_reg)
+    if _espera_reg:
+        raise HTTPException(
+            status_code=429,
+            detail="Demasiados intentos. Prueba otra vez en unos minutos.",
+            headers={"Retry-After": str(_espera_reg)},
+        )
     if db.query(User).filter(func.lower(User.email) == email_norm).first():
+        _REG_CHOQUES[_ip_reg].append(_dt_inv.utcnow())
         raise HTTPException(status_code=400, detail="Email ya registrado")
     if len(req.password) < 6:
         raise HTTPException(status_code=400, detail="La contraseña debe tener al menos 6 caracteres")
@@ -275,9 +311,6 @@ def register(req: RegisterRequest, db: Session = Depends(get_db)):
 # Sliding window in-memory por IP (mismo patrón que payments.pro-activate-cortesia
 # pero con tope más alto porque la UI llama on-blur del input — usuarios pueden
 # corregir varias veces). Se limpia al reiniciar Railway (aceptable para 1 worker).
-from collections import defaultdict as _defaultdict_inv
-from datetime import datetime as _dt_inv, timedelta as _td_inv
-from fastapi import Request as _Request_inv
 
 _INVITE_VALIDATE_FAILS: dict = _defaultdict_inv(list)
 INVITE_VALIDATE_MAX_FAILS_PER_HOUR = 30

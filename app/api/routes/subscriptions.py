@@ -337,7 +337,7 @@ def set_partner(
     ya usaba sería una regresión para él; eso se decide aparte.
     """
     if (current_user.role or "user") != "admin":
-        raise HTTPException(status_code=403, detail="Solo admin.")
+        raise HTTPException(status_code=404, detail="Not Found")
 
     u = db.query(User).filter(User.email == body.email.strip().lower()).first()
     if not u:

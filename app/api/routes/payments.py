@@ -862,7 +862,7 @@ def set_role(
     db: Session = Depends(get_db),
 ):
     if current_user.role != "admin":
-        raise HTTPException(status_code=403, detail="Solo los administradores pueden cambiar roles.")
+        raise HTTPException(status_code=404, detail="Not Found")
     if req.role not in VALID_ROLES:
         raise HTTPException(status_code=400, detail=f"Rol inválido. Usa: {', '.join(VALID_ROLES)}.")
     target = db.query(User).filter(User.email == req.email).first()
@@ -889,7 +889,7 @@ def add_tokens(
     db: Session = Depends(get_db),
 ):
     if current_user.role != "admin":
-        raise HTTPException(status_code=403, detail="Solo los administradores pueden añadir tokens.")
+        raise HTTPException(status_code=404, detail="Not Found")
     if req.amount <= 0:
         raise HTTPException(status_code=400, detail="La cantidad debe ser mayor que 0.")
     target = db.query(User).filter(User.email == req.email).first()
@@ -919,7 +919,7 @@ def list_users(
     `?incluir_internos=1` las devuelve todas, para cuando haga falta mirarlas.
     """
     if current_user.role != "admin":
-        raise HTTPException(status_code=403, detail="Acceso restringido.")
+        raise HTTPException(status_code=404, detail="Not Found")
 
     q = db.query(User)
     if not incluir_internos:

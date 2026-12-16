@@ -442,7 +442,21 @@ def serve_frontend():
     return RedirectResponse(url="https://thedogsmind.net", status_code=302)
 
 
+# Si existe la variable de entorno ADMIN_DOOR, la caja de entrada deja de estar
+# en /admin y pasa a estar en /<ADMIN_DOOR>; /admin responde 404 como cualquier
+# ruta inventada. Mientras la variable no exista, todo sigue igual: asi nadie se
+# queda fuera por un despliegue. Founder, 16-dic: "que sea totalmente imposible
+# entrar".
+ADMIN_DOOR = (os.environ.get("ADMIN_DOOR") or "").strip().strip("/")
+
+
 @app.get("/admin", include_in_schema=False)
+def serve_admin_default():
+    if ADMIN_DOOR:
+        raise HTTPException(status_code=404, detail="Not Found")
+    return serve_admin()
+
+
 def serve_admin():
     """La PUERTA del panel. En produccion un desconocido solo ve una caja de
     entrada: ni un nombre de endpoint, ni la estructura del panel.
@@ -507,21 +521,31 @@ document.getElementById('p').addEventListener('keydown',function(ev){ if(ev.key=
 </script></body></html>"""
 
 
+if ADMIN_DOOR:
+    # Ruta concreta, no comodin: un "/{algo}" se tragaria cualquier otra ruta de
+    # un solo tramo que se registre despues.
+    app.add_api_route("/" + ADMIN_DOOR, serve_admin, methods=["GET"],
+                      include_in_schema=False)
+
+
 @app.get("/admin/panel", include_in_schema=False)
 def serve_admin_panel(authorization: str = Header(None), db=Depends(_get_db_panel)):
     """El panel entero. Solo con token de admin."""
     from fastapi.responses import HTMLResponse
     from app.api.routes.auth import decode_token as _dec
     from app.models.user import User as _U
+    # 16-dic-2026: todo lo que no sea un admin de verdad recibe 404. Antes un
+    # 401 y un 403 distintos contaban dos cosas: que la ruta existe y que el
+    # token valia pero el rol no. Ahora no se distingue nada desde fuera.
     if not authorization or not authorization.startswith("Bearer "):
-        raise HTTPException(status_code=401, detail="No.")
+        raise HTTPException(status_code=404, detail="Not Found")
     try:
         uid = _dec(authorization.split(" ", 1)[1])
         u = db.query(_U).filter(_U.id == uid).first()
     except Exception:
-        raise HTTPException(status_code=401, detail="No.")
+        raise HTTPException(status_code=404, detail="Not Found")
     if not u or (u.role or "user") != "admin" or u.deleted_at is not None:
-        raise HTTPException(status_code=403, detail="No.")
+        raise HTTPException(status_code=404, detail="Not Found")
     return HTMLResponse(_panel_html())
 
 

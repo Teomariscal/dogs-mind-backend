@@ -242,7 +242,7 @@ def generar(
     db: Session = Depends(get_db),
 ):
     if (current_user.role or "user") != "admin":
-        raise HTTPException(status_code=403, detail="Solo admin.")
+        raise HTTPException(status_code=404, detail="Not Found")
     plan_id = body.plan_id or ("medio" if body.tipo == "embajador" else "basico")
     if not subs.plan_by_id(plan_id):
         raise HTTPException(status_code=400, detail="Plan desconocido.")
@@ -270,7 +270,7 @@ def listar(
     db: Session = Depends(get_db),
 ):
     if (current_user.role or "user") != "admin":
-        raise HTTPException(status_code=403, detail="Solo admin.")
+        raise HTTPException(status_code=404, detail="Not Found")
     filas = []
     for i in db.query(Invite).order_by(Invite.created_at.desc()).limit(200).all():
         u = db.query(User).filter(User.id == i.used_by_id).first() if i.used_by_id else None

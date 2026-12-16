@@ -232,13 +232,17 @@ analysis. Follow the output format defined in your instructions exactly.
 
     # Legend Pet Owner (CTA a Profesional) — determinista, en código, solo accesible.
     if is_petowner and analysis_text.strip():
-        _legend = (
-            "\n\n———\nVersión Pet Owner · Para un análisis clínico más profundo, "
-            "activa la versión Profesional."
-            if lang != "en" else
-            "\n\n———\nPet Owner version · For a deeper clinical analysis, "
-            "activate the Professional version."
-        )
+        # 16-dic-2026: la condicion estaba al reves ("si NO es ingles, castellano"),
+        # asi que el informe italiano terminaba con una frase en castellano pegada
+        # desde el codigo. No era el modelo improvisando: lo escribiamos nosotros.
+        _legend = {
+            "en": "\n\n———\nPet Owner version · For a deeper clinical analysis, "
+                  "activate the Professional version.",
+            "it": "\n\n———\nVersione Pet Owner · Per un'analisi clinica più approfondita, "
+                  "attiva la versione Professionale.",
+        }.get((lang or "es").lower(),
+              "\n\n———\nVersión Pet Owner · Para un análisis clínico más profundo, "
+              "activa la versión Profesional.")
         analysis_text = analysis_text.rstrip() + _legend
 
     # ── PASADA 2 (solo italiano) ─────────────────────────────────────────────

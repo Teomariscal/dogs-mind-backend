@@ -13,6 +13,7 @@ The minimum cacheable prefix for claude-sonnet-4-6 is 2 048 tokens.
 from app.config import get_settings
 from app.core.anthropic_client import get_anthropic_client, create_message_resilient
 from app.core.prompts.intervention import INTERVENTION_SYSTEM_PROMPT
+from app.core.prompts.terminologia_it import bloque as _termino_it
 from app.core.prompts.petowner_intervention import PETOWNER_INTERVENTION_SYSTEM_PROMPT
 from app.services.tea_pilot import apply_tea_override
 from app.models.intervention import InterventionRequest, InterventionResponse
@@ -84,6 +85,12 @@ def run_intervention_plan(request: InterventionRequest, account_type=None) -> In
             "decorative lines, e.g. 'SÍNTESIS'→'SINTESI'), phases, exercises, "
             "instructions, examples and clinical commentary must be in Italian. The "
             "model tends to reply in Spanish — explicitly use Italian throughout.\n"
+            # 16-dic-2026: el glosario italiano existia desde el 22-oct y estaba
+            # enchufado SOLO a clinical_ai y abc_explained. El plan de intervencion
+            # —uno de los dos documentos largos que lee el founder— salia en
+            # italiano con el vocabulario tecnico en castellano: "castigo",
+            # "refuerzo", "conducta", "correa". Aqui se pega.
+            + _termino_it()
         )
     else:
         lang_instruction = (
@@ -138,13 +145,17 @@ Follow the output format defined in your instructions exactly. Produce the full 
 
     # Legend Pet Owner (CTA a Profesional) — determinista, solo versión accesible.
     if is_petowner and plan_text.strip():
-        _legend = (
-            "\n\n———\nVersión Pet Owner · Para un plan más detallado y profundo, "
-            "activa la versión Profesional."
-            if lang != "en" else
-            "\n\n———\nPet Owner version · For a more detailed, in-depth plan, "
-            "activate the Professional version."
-        )
+        # 16-dic-2026: la condicion estaba al reves ("si NO es ingles, castellano"),
+        # asi que el informe italiano terminaba con una frase en castellano pegada
+        # desde el codigo. No era el modelo improvisando: lo escribiamos nosotros.
+        _legend = {
+            "en": "\n\n———\nPet Owner version · For a more detailed, in-depth plan, "
+                  "activate the Professional version.",
+            "it": "\n\n———\nVersione Pet Owner · Per un piano più dettagliato e approfondito, "
+                  "attiva la versione Professionale.",
+        }.get((lang or "es").lower(),
+              "\n\n———\nVersión Pet Owner · Para un plan más detallado y profundo, "
+              "activa la versión Profesional.")
         plan_text = plan_text.rstrip() + _legend
 
     # ── PASADA 2 (solo italiano) — ver nota en clinical_ai.py ────────────────

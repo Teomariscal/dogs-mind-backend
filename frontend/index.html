@@ -23686,14 +23686,19 @@ function fillABCScreen(dogName, analysisText, sources) {
           if (t) t.style.display = '';
         }
       });
-    var aVars     = extractSubSection(bloqueA || sintesis, 'Variables disposicionales');
-    var aEc       = extractSubSection(bloqueA || sintesis, 'Estímulos condicionados|Estimulos condicionados|EC[^a-z]');
+    // 16-dic-2026: solo buscaba los titulillos en CASTELLANO. En italiano el
+    // informe dice '### Variabili disposizionali', '### Stimoli condizionati'
+    // y '### Stimolo discriminativo', asi que no casaba ninguno: el bloque A
+    // entero caia en la primera tarjeta por el respaldo de abajo y las otras
+    // dos quedaban VACIAS. Mismo fallo que tuvieron los titulos grandes.
+    var aVars     = extractSubSection(bloqueA || sintesis, 'variables disposicionales|variabili disposizionali|dispositional variables|disposicionales|disposizionali');
+    var aEc       = extractSubSection(bloqueA || sintesis, 'estímulos condicionados|estimulos condicionados|stimoli condizionati|conditioned stimuli|condizionati|ec[^a-z]');
     // extractSubSection compara SUBCADENAS LITERALES (indexOf), no regex. Los
     // patrones 'ED[\s...]' y '[Dd]iscriminativo' nunca podían coincidir con
     // "### ED — Estímulo Discriminativo (detonador)", así que la tarjeta del ED
     // salía SIEMPRE vacía en la versión profesional — justo la que el prompt
     // declara obligatoria. Aquí van subcadenas de verdad, en minúsculas.
-    var aEd       = extractSubSection(bloqueA || sintesis, 'estímulo discriminativo|estimulo discriminativo|ed —|ed –|ed -|detonador');
+    var aEd       = extractSubSection(bloqueA || sintesis, 'estímulo discriminativo|estimulo discriminativo|stimolo discriminativo|discriminative stimulus|discriminativo|ed —|ed –|ed -|detonador|detonatore|innesco|trigger');
     // Fallback: if sub-sections not parsed, put full bloque A in vars
     if (!aVars && !aEc && !aEd && bloqueA) aVars = bloqueA;
     renderItems('abc-a-vars',  aVars);

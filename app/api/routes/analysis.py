@@ -462,6 +462,7 @@ Sé conciso y útil. {LANG_INSTRUCTION}"""
 
 LANG_INSTRUCTION_ES = "Responde en español por defecto. Si el usuario te escribe en otro idioma, cambia a ese idioma."
 LANG_INSTRUCTION_EN = "Respond in English by default. If the user writes to you in another language, switch to that language."
+LANG_INSTRUCTION_IT = "Rispondi in ITALIANO per impostazione predefinita. Se l'utente ti scrive in un'altra lingua, passa a quella lingua. Non usare MAI parole spagnole: scrivi 'comportamento', non 'conducta'; 'rinforzo', non 'refuerzo'; 'punizione', non 'castigo'; 'guinzaglio', non 'correa'."
 
 
 @router.post("/chat", response_model=ChatResponse)
@@ -546,7 +547,9 @@ def analysis_chat(
     user_id_for_logs = _extract_user_id(authorization)
     # Inject UI language so Sonnet responds in the right language
     lang = (req.lang or "es").lower()
-    lang_instr = LANG_INSTRUCTION_EN if lang == "en" else LANG_INSTRUCTION_ES
+    # 16-dic-2026: no habia rama italiana. Un profesional italiano abria el chat
+    # de refinamiento y el sistema le ORDENABA responder en castellano.
+    lang_instr = {"en": LANG_INSTRUCTION_EN, "it": LANG_INSTRUCTION_IT}.get(lang, LANG_INSTRUCTION_ES)
     system_prompt_localized = CHAT_SYSTEM_PROMPT.replace("{LANG_INSTRUCTION}", lang_instr)
     from app.services.tea_pilot import apply_tea_override
     system_prompt_localized = apply_tea_override(
